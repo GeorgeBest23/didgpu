@@ -1,13 +1,10 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.10">
-
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
-<title>9&nbsp; GPU &amp; performance – didgpu</title>
+<title>11&nbsp; GPU and performance – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -63,7 +60,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
-
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -72,22 +68,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../chapters/09-sensitivity-honestdid.html" rel="next">
 <link href="../chapters/07-continuous-treatment.html" rel="prev">
+<link href="../assets/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8739823ce1d2a7eab04e1925ee00857f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c856aa4febfc46026f949555e3287ac.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8739823ce1d2a7eab04e1925ee00857f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3f243055657a58d4388027c255b55ba4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-cbcbb9966ca0e6c70aa2a472977812ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5fdc99681337bdbcc050434afd4d40af.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-cbcbb9966ca0e6c70aa2a472977812ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -99,7 +94,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -113,13 +107,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-
-
-<link rel="stylesheet" href="../styles.css">
+}</script><link rel="stylesheet" href="../assets/fonts/fonts.css">
+<meta property="og:title" content="11&nbsp; GPU and performance – didgpu">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
+<meta property="og:site_name" content="didgpu">
+<meta name="twitter:title" content="11&nbsp; GPU and performance – didgpu">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-
-<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,7 +140,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -172,19 +169,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -269,7 +260,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -278,11 +270,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -292,20 +291,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">didgpu</span>
-    </a>
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo light-content"><img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo dark-content"></a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
+<li class="nav-item">
     <a class="nav-link active" href="../chapters/01-installation.html" aria-current="page"> 
 <span class="menu-text">Get Started</span></a>
   </li>  
@@ -313,29 +310,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-estimators" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Estimators</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-estimators">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-estimators">
+<li>
+    <a class="dropdown-item" href="../chapters/02b-choosing-estimator.html">
+ <span class="dropdown-text">Choosing an estimator</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../chapters/03-dynamic-did.html">
- <span class="dropdown-text">Dynamic DID (didgpu)</span></a>
+ <span class="dropdown-text">Dynamic DiD: didgpu()</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/04-callaway-santanna.html">
- <span class="dropdown-text">Callaway-Sant’Anna (didgpu_cs)</span></a>
+ <span class="dropdown-text">Callaway-Sant’Anna: didgpu_cs()</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/05-fect-ifect-mc.html">
- <span class="dropdown-text">FEct / IFEct / MC (didgpu_fect)</span></a>
+ <span class="dropdown-text">Counterfactual estimators: didgpu_fect()</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/06-static-did.html">
- <span class="dropdown-text">Static DID_M (didgpu_did_static)</span></a>
+ <span class="dropdown-text">Instantaneous effects: didgpu_did_static()</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/07-continuous-treatment.html">
- <span class="dropdown-text">Continuous (didgpu_did_continuous)</span></a>
+ <span class="dropdown-text">Continuous treatments</span></a>
   </li>  
     </ul>
-  </li>
+</li>
+  <li class="nav-item">
+    <a class="nav-link" href="../reference/index.html"> 
+<span class="menu-text">Reference</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
 <span class="menu-text">GPU</span></a>
@@ -344,57 +349,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../chapters/13-faq.html"> 
 <span class="menu-text">FAQ</span></a>
   </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/JoshuaAmmons/didgpu"> <i class="bi bi-github" role="img" aria-label="GitHub repo">
-</i> 
-<span class="menu-text"></span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/14-changelog.html"> 
+<span class="menu-text">Changelog</span></a>
   </li>  
 </ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools tools-wide">
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
     <a href="https://github.com/JoshuaAmmons/didgpu" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html">Advanced</a></li><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">GPU &amp; performance</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html">Advanced</a></li><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Welcome</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">didgpu</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Getting Started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Getting Started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/01-installation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Installation</span></span></a>
@@ -406,131 +399,203 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Quick start</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Estimators</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/02a-key-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Key terms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02b-choosing-estimator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Choosing an estimator</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estimators</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Dynamic DiD — <code>didgpu()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna — <code>didgpu_cs()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FEct / IFEct / MC — <code>didgpu_fect()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Static DID_M — <code>didgpu_did_static()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Continuous treatment — <code>didgpu_did_continuous()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Advanced</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Advanced</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">GPU &amp; performance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Reproducibility &amp; checkpointing</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bootstrap variants &amp; clustering</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#gpu-performance" id="toc-gpu-performance" class="nav-link active" data-scroll-target="#gpu-performance"><span class="header-section-number">10</span> GPU &amp; performance</a>
-  <ul class="collapse">
-  <li><a href="#when-a-gpu-pays-for-itself" id="toc-when-a-gpu-pays-for-itself" class="nav-link" data-scroll-target="#when-a-gpu-pays-for-itself"><span class="header-section-number">10.1</span> When a GPU pays for itself</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">10.2</span> Setup</a></li>
-  <li><a href="#picking-a-backend" id="toc-picking-a-backend" class="nav-link" data-scroll-target="#picking-a-backend"><span class="header-section-number">10.3</span> Picking a backend</a></li>
-  <li><a href="#bookkeeping-which-blackwell-card" id="toc-bookkeeping-which-blackwell-card" class="nav-link" data-scroll-target="#bookkeeping-which-blackwell-card"><span class="header-section-number">10.4</span> Bookkeeping: which Blackwell card?</a></li>
-  </ul></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/08-gpu-and-performance.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<li><a href="#when-a-gpu-pays-for-itself" id="toc-when-a-gpu-pays-for-itself" class="nav-link active" data-scroll-target="#when-a-gpu-pays-for-itself"><span class="header-section-number">11.1</span> When a GPU pays for itself</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">11.2</span> Setup</a></li>
+  <li><a href="#picking-a-backend" id="toc-picking-a-backend" class="nav-link" data-scroll-target="#picking-a-backend"><span class="header-section-number">11.3</span> Picking a backend</a></li>
+  <li><a href="#blackwell-cards" id="toc-blackwell-cards" class="nav-link" data-scroll-target="#blackwell-cards"><span class="header-section-number">11.4</span> Blackwell cards</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/08-gpu-and-performance.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html">Advanced</a></li><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">GPU &amp; performance</span></a></li></ol></nav>
-<div class="quarto-title">
-<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">GPU &amp; performance</span></h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html">Advanced</a></li><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span>
+</h1>
 </div>
 
 
@@ -544,12 +609,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header>
-
-
-<section id="gpu-performance" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> GPU &amp; performance</h1>
-<p>Measured times and memory, against the packages didgpu follows:</p>
+</header><p>Measured times and memory, against the packages didgpu follows. They were measured on 20 December 2026, before version 0.2.2. Every number in this table is read from the benchmark results file when the book is built.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -557,185 +617,208 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <col style="width: 25%">
 <col style="width: 25%">
 </colgroup>
-<thead>
-<tr class="header">
-<th>Task (staggered panel, 12 periods)</th>
+<thead><tr class="header">
+<th>Task</th>
 <th>Original package</th>
 <th>didgpu, no GPU</th>
 <th>didgpu, GPU</th>
-</tr>
-</thead>
+</tr></thead>
 <tbody>
 <tr class="odd">
-<td><code>didgpu()</code>, 1,000 units</td>
+<td>
+<code>didgpu()</code>, 1,000 units</td>
 <td>1.9 s, 6.6 GB</td>
 <td>0.5 s, 0.6 GB</td>
 <td>0.5 s, 0.9 GB</td>
 </tr>
 <tr class="even">
-<td><code>didgpu()</code>, 20,000 units</td>
+<td>
+<code>didgpu()</code>, 20,000 units</td>
 <td>5.4 s, 9.0 GB</td>
 <td>4.1 s, 0.7 GB</td>
 <td>7.1 s, 1.0 GB</td>
 </tr>
 <tr class="odd">
-<td><code>didgpu()</code>, 100,000 units</td>
+<td>
+<code>didgpu()</code>, 100,000 units</td>
 <td>20 s, 22 GB</td>
 <td>26 s, 1.3 GB</td>
 <td>29 s, 1.8 GB</td>
 </tr>
 <tr class="even">
-<td><code>didgpu()</code>, 1,000 units, 100 bootstrap draws</td>
+<td>
+<code>didgpu()</code>, 1,000 units, 100 bootstrap draws</td>
 <td>538 s</td>
 <td>28 s (5.6 s with 12 workers)</td>
 <td>49 s</td>
 </tr>
 <tr class="odd">
-<td><code>didgpu()</code>, <code>continuous = 1</code>, 400 units</td>
+<td>
+<code>didgpu()</code>, <code>continuous = 1</code>, 400 units</td>
 <td>8.3 s, 25 GB</td>
 <td>0.6 s, 0.6 GB</td>
 <td>-</td>
 </tr>
 <tr class="even">
-<td><code>didgpu_cs()</code>, 100,000 units</td>
+<td>
+<code>didgpu_cs()</code>, 100,000 units</td>
 <td>4.0 s</td>
 <td>11 s</td>
 <td>11 s</td>
 </tr>
 <tr class="odd">
-<td><code>didgpu_cs()</code>, 5,000 units, 1,000 bootstrap draws</td>
+<td>
+<code>didgpu_cs()</code>, 5,000 units, 1,000 bootstrap draws</td>
 <td>0.8 s</td>
 <td>27 s</td>
 <td>1.4 s</td>
 </tr>
 <tr class="even">
-<td><code>didgpu_cs()</code>, 100,000 units, 1,000 bootstrap draws</td>
+<td>
+<code>didgpu_cs()</code>, 100,000 units, 1,000 bootstrap draws</td>
 <td>15 s</td>
 <td>689 s</td>
 <td>9.3 s</td>
 </tr>
 <tr class="odd">
-<td><code>didgpu_cs_continuous()</code>, 100,000 units, 1,000 draws</td>
+<td>
+<code>didgpu_cs_continuous()</code>, 100,000 units, 1,000 draws</td>
 <td>54 s</td>
 <td>6.8 s</td>
 <td>-</td>
 </tr>
-<tr class="even">
-<td><code>didgpu_fect()</code>, <code>mc</code>, 5,000 units, 30 periods</td>
-<td>587 s</td>
-<td>11 s</td>
-<td>-</td>
-</tr>
-<tr class="odd">
-<td><code>didgpu_fect()</code>, <code>ife</code>, 5,000 units, 30 periods</td>
-<td>1.2 s</td>
-<td>2.0 s</td>
-<td>-</td>
-</tr>
 </tbody>
 </table>
-<p>Median times on one laptop (Core Ultra 9 275HX, RTX PRO 5000 Blackwell, R 4.6.0, December 2026) against ‘DIDmultiplegtDYN’ 2.4.1, ‘did’ 2.5.1, ‘fect’ 2.4.1 and ‘contdid’ 0.1.3, at matched settings. GB is the peak memory the R process reserved. The packages gave the same estimates in every comparison.</p>
-<section id="when-a-gpu-pays-for-itself" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="when-a-gpu-pays-for-itself"><span class="header-section-number">10.1</span> When a GPU pays for itself</h2>
-<ul>
-<li><strong><code>didgpu_cs()</code> with <code>bootstrap_reps</code> above zero.</strong> Without a GPU this is much slower than <code>did</code>; with one it is about level, and faster from 100,000 units.</li>
-<li><strong><code>didgpu_fect(method = "mc")</code></strong> on very large panels (90 s instead of 123 s at 20,000 units and 30 periods).</li>
-</ul>
-<p>For <code>didgpu()</code> use <code>n_workers</code> rather than the GPU to speed up a bootstrap.</p>
-</section>
-<section id="setup" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">10.2</span> Setup</h2>
+<p>Median times on one laptop (Core Ultra 9 275HX, RTX PRO 5000 Blackwell, R 4.6.0) against <code>DIDmultiplegtDYN</code> 2.4.1, <code>did</code> 2.5.1 and <code>contdid</code> 0.1.3, at matched settings, on simulated staggered panels with 12 periods (2 periods for <code>didgpu_cs_continuous()</code>, which, like <code>contdid</code>, needs exactly two). GB is the peak memory the R process reserved. In every <code>didgpu()</code>, <code>didgpu_cs()</code> and <code>didgpu_cs_continuous()</code> run in the results file, the estimates differed from the original package’s by at most 1e-14. The script is <a href="https://github.com/JoshuaAmmons/didgpu/tree/main/paper/benchmarks"><code>paper/benchmarks/run.R</code></a>, and every result is in <code>results.csv</code> in the same folder.</p>
+<p>Timings for <code>didgpu_fect()</code> are not shown. Version 0.2.2 replaced its fitting algorithm with fect’s own, which runs on the CPU, and it has not been timed against <code>fect</code> since.</p>
+<section id="when-a-gpu-pays-for-itself" class="level2" data-number="11.1"><h2 data-number="11.1" class="anchored" data-anchor-id="when-a-gpu-pays-for-itself">
+<span class="header-section-number">11.1</span> When a GPU pays for itself</h2>
+<p>One job gains from a GPU: <code>didgpu_cs()</code> with <code>bootstrap_reps</code> above zero. Without a GPU this bootstrap is much slower than <code>did</code>’s; with one it is about as fast, and faster from 100,000 units.</p>
+<p>For <code>didgpu()</code>, use <code>n_workers</code> rather than the GPU to speed up a bootstrap. <code>didgpu_fect()</code> runs on the CPU even when a GPU is available.</p>
+</section><section id="setup" class="level2" data-number="11.2"><h2 data-number="11.2" class="anchored" data-anchor-id="setup">
+<span class="header-section-number">11.2</span> Setup</h2>
 <p>Detailed CUDA setup instructions (Windows + Linux, including the “DLL relocation” workaround for CUDA 13) live in <a href="https://github.com/JoshuaAmmons/didgpu/blob/main/inst/doc/cuda_setup.md"><code>inst/doc/cuda_setup.md</code></a>. The short version:</p>
 <ul>
 <li>Install the NVIDIA CUDA Toolkit (≥ 12.0).</li>
 <li>On Linux: nothing else.</li>
 <li>On Windows: install Rtools45 + the MSVC Build Tools (nvcc on Windows invokes cl.exe internally), then either set <code>CUDA_PATH</code> or rely on the default <code>Program Files</code> install location.</li>
-<li>Reinstall didgpu from source. Verify with <code>didgpu::didgpu_has_cuda_support()</code>.</li>
-</ul>
-</section>
-<section id="picking-a-backend" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="picking-a-backend"><span class="header-section-number">10.3</span> Picking a backend</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu</span>(panel, ..., <span class="at">backend =</span> <span class="st">"auto"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<li>Reinstall didgpu from source. Verify with <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu_has_cuda_support.html">didgpu::didgpu_has_cuda_support()</a></code>.</li>
+</ul></section><section id="picking-a-backend" class="level2" data-number="11.3"><h2 data-number="11.3" class="anchored" data-anchor-id="picking-a-backend">
+<span class="header-section-number">11.3</span> Picking a backend</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">didgpu</span><span class="op">(</span><span class="va">panel</span>, <span class="va">...</span>, backend <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>backend = "auto"</code> does the right thing:</p>
+<p>With <code>backend = "auto"</code>, the default:</p>
 <ol type="1">
-<li>If CUDA is compiled in, it uses CUDA where a GPU kernel exists;</li>
-<li>otherwise it falls back to the Rcpp backend (<code>cpu</code>);</li>
-<li>and if that path doesn’t support a feature you asked for (controls, continuous treatment, normalized estimator), it falls back further to the pure-R backend.</li>
+<li>
+<code>didgpu()</code> uses CUDA where a GPU kernel exists, if the CUDA backend was built;</li>
+<li>otherwise it uses the C++ backend (<code>cpu</code>);</li>
+<li>and if that backend does not support an option you asked for (controls, a continuous treatment, normalized effects), it uses the R backend.</li>
 </ol>
-<p>You can force a backend explicitly with <code>backend = "r"</code>, <code>"cpu"</code>, or <code>"cuda"</code>. The output of any backend is bit-for-bit identical on the deterministic point estimate; only the bootstrap RNG stream differs between the GPU and CPU bootstraps (the SEs converge as B → ∞).</p>
-</section>
-<section id="bookkeeping-which-blackwell-card" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="bookkeeping-which-blackwell-card"><span class="header-section-number">10.4</span> Bookkeeping: which Blackwell card?</h2>
-<p>If you have a current-generation Blackwell card (RTX PRO Blackwell, RTX 50-series), make sure you’re on <strong>didgpu ≥ 0.1.1</strong> — earlier versions silently returned all-zero CUDA results on Blackwell because the kernels were compiled only for sm_75–sm_90. The fix added <code>sm_120</code> and a <code>compute_120</code> PTX fallback; this is in every release from 0.1.1 onward.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A full benchmark chapter with reproducible bench scripts and per-method profiling output is in progress.</p>
-</div>
-</div>
+<p><code>didgpu_cs(backend = "auto")</code> always runs in R, so its bootstrap standard errors for a given <code>seed</code> are the same on every machine; ask for <code>backend = "cuda"</code> to bootstrap on the GPU.</p>
+<p>You can choose a backend with <code>backend = "r"</code>, <code>"cpu"</code> or <code>"cuda"</code>. Every backend gives the same point estimates. Only GPU bootstraps differ, because they draw their own random numbers; their standard errors differ from the CPU’s by simulation noise.</p>
+</section><section id="blackwell-cards" class="level2" data-number="11.4"><h2 data-number="11.4" class="anchored" data-anchor-id="blackwell-cards">
+<span class="header-section-number">11.4</span> Blackwell cards</h2>
+<p>On a Blackwell card (RTX 50 series, RTX PRO Blackwell), use didgpu 0.1.1 or later. Earlier versions compiled the kernels only for <code>sm_75</code> to <code>sm_90</code>, and returned zeros on Blackwell without an error. 0.1.1 added <code>sm_120</code> and a <code>compute_120</code> PTX target.</p>
 
 
-</section>
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script>
+// "Copy page as Markdown": copies this page's content for pasting into an
+// editor or an AI assistant. Uses the page's .llms.md file when the site has
+// one, and otherwise converts the rendered page.
+(function () {
+  function txt(n) { return (n.textContent || "").replace(/\s+/g, " ").trim(); }
+  function inline(n) {
+    var out = "";
+    n.childNodes.forEach(function (c) {
+      if (c.nodeType === 3) { out += c.textContent.replace(/\s+/g, " "); return; }
+      if (c.nodeType !== 1) return;
+      var t = c.tagName;
+      if (t === "CODE") out += "`" + c.textContent + "`";
+      else if (t === "A") { var h = c.getAttribute("href") || ""; var s = inline(c);
+        out += (h && !h.startsWith("#") && s) ? "[" + s + "](" + new URL(h, location.href).href + ")" : s; }
+      else if (t === "STRONG" || t === "B") out += "**" + inline(c) + "**";
+      else if (t === "EM" || t === "I") out += "*" + inline(c) + "*";
+      else if (c.classList.contains("math")) out += c.textContent;
+      else if (t !== "BUTTON" && t !== "SCRIPT") out += inline(c);
+    });
+    return out;
+  }
+  function block(n, out) {
+    n.childNodes.forEach(function (c) {
+      if (c.nodeType !== 1) return;
+      var t = c.tagName;
+      if (c.matches(".didgpu-copy-md, script, style, nav, .anchorjs-link, .code-copy-button")) return;
+      if (/^H[1-6]$/.test(t)) {
+        var h = c.cloneNode(true); h.querySelectorAll(".header-section-number, .anchorjs-link").forEach(function (x) { x.remove(); });
+        out.push("#".repeat(+t[1]) + " " + txt(h)); out.push("");
+      }
+      else if (t === "P") { out.push(inline(c).trim()); out.push(""); }
+      else if (t === "PRE") {
+        var lang = c.classList.contains("r") || c.querySelector(".r") ? "r" : "";
+        out.push("```" + lang); out.push(c.textContent.replace(/\n$/, "")); out.push("```"); out.push("");
+      }
+      else if (t === "UL" || t === "OL") {
+        var i = 0;
+        c.querySelectorAll(":scope > li").forEach(function (li) { i++; out.push((t === "OL" ? i + ". " : "- ") + inline(li).trim()); });
+        out.push("");
+      }
+      else if (t === "TABLE") {
+        var rows = Array.from(c.querySelectorAll("tr")).map(function (r) {
+          return "| " + Array.from(r.children).map(function (td) { return inline(td).trim().replace(/\|/g, "\\|"); }).join(" | ") + " |";
+        });
+        if (rows.length) { var k = c.querySelector("tr").children.length;
+          rows.splice(1, 0, "|" + " --- |".repeat(k)); out.push(rows.join("\n")); out.push(""); }
+      }
+      else if (t === "IMG") { out.push("![" + (c.getAttribute("alt") || "") + "](" + c.src + ")"); out.push(""); }
+      else block(c, out);
+    });
+  }
+  function pageMarkdown() {
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    var out = ["Source: " + location.href, ""];
+    block(main, out);
+    return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  }
+  function copy(text, btn, status) {
+    var done = function () { status.textContent = "Copied"; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy page as Markdown"; status.textContent = ""; }, 2000); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+    else { fallback(text); done(); }
+  }
+  function fallback(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var host = document.querySelector("#quarto-margin-sidebar") || document.querySelector("main");
+    if (!host) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "didgpu-copy-md"; btn.textContent = "Copy page as Markdown";
+    var status = document.createElement("span"); status.className = "visually-hidden"; status.setAttribute("aria-live", "polite");
+    btn.addEventListener("click", function () {
+      var mdUrl = location.pathname.replace(/\/$/, "/index.html").replace(/\.html$/, ".llms.md");
+      fetch(mdUrl).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) { copy(t, btn, status); })
+        .catch(function () { copy(pageMarkdown(), btn, status); });
+    });
+    var wrap = document.createElement("div"); wrap.appendChild(btn); wrap.appendChild(status);
+    if (host.id === "quarto-margin-sidebar") host.insertBefore(wrap, host.firstChild); else host.appendChild(wrap);
+  });
+})();
+</script><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -809,13 +892,12 @@ Tip
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/didgpu\.joshuadammons\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -824,69 +906,8 @@ Tip
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -900,7 +921,6 @@ Tip
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1063,54 +1083,44 @@ Tip
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1208,24 +1218,18 @@ Tip
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
-      <a href="../chapters/07-continuous-treatment.html" class="pagination-link" aria-label="Continuous treatment — `didgpu_did_continuous()`">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Continuous treatment — <code>didgpu_did_continuous()</code></span></span>
+  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+      <a href="../chapters/07-continuous-treatment.html" class="pagination-link" aria-label="Continuous treatments">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/09-sensitivity-honestdid.html" class="pagination-link" aria-label="Sensitivity analysis">
-        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
-
 
 
 

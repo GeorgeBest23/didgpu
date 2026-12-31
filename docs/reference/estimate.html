@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; Estimators – didgpu</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../reference/results.html" rel="next">
+<link href="../reference/index.html" rel="prev">
+<link href="../assets/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3f243055657a58d4388027c255b55ba4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<meta property="og:title" content="20&nbsp; Estimators – didgpu">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://didgpu.joshuadammons.com/reference/assets/social-card.png">
+<meta property="og:site_name" content="didgpu">
+<meta name="twitter:title" content="20&nbsp; Estimators – didgpu">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://didgpu.joshuadammons.com/reference/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo light-content">
+    <img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../chapters/01-installation.html" aria-current="page"> 
+<span class="menu-text">Get Started</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-estimators" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Estimators</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-estimators">    
+        <li>
+    <a class="dropdown-item" href="../chapters/02b-choosing-estimator.html">
+ <span class="dropdown-text">Choosing an estimator</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/03-dynamic-did.html">
+ <span class="dropdown-text">Dynamic DiD: didgpu()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/04-callaway-santanna.html">
+ <span class="dropdown-text">Callaway-Sant’Anna: didgpu_cs()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/05-fect-ifect-mc.html">
+ <span class="dropdown-text">Counterfactual estimators: didgpu_fect()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/06-static-did.html">
+ <span class="dropdown-text">Instantaneous effects: didgpu_did_static()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/07-continuous-treatment.html">
+ <span class="dropdown-text">Continuous treatments</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../reference/index.html"> 
+<span class="menu-text">Reference</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
+<span class="menu-text">GPU</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/13-faq.html"> 
+<span class="menu-text">FAQ</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/14-changelog.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/JoshuaAmmons/didgpu" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/estimate.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">didgpu</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Getting Started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Installation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-quickstart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Quick start</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02a-key-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Key terms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02b-choosing-estimator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Choosing an estimator</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estimators</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Advanced</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#didgpu" id="toc-didgpu" class="nav-link active" data-scroll-target="#didgpu"><span class="header-section-number">20.1</span> <code>didgpu()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage"><span class="header-section-number">20.1.1</span> Usage</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments"><span class="header-section-number">20.1.2</span> Arguments</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details"><span class="header-section-number">20.1.3</span> Details</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value"><span class="header-section-number">20.1.4</span> Value</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">20.1.5</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-cs" id="toc-didgpu-cs" class="nav-link" data-scroll-target="#didgpu-cs"><span class="header-section-number">20.2</span> <code>didgpu_cs()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-1" id="toc-usage-1" class="nav-link" data-scroll-target="#usage-1"><span class="header-section-number">20.2.1</span> Usage</a></li>
+  <li><a href="#arguments-1" id="toc-arguments-1" class="nav-link" data-scroll-target="#arguments-1"><span class="header-section-number">20.2.2</span> Arguments</a></li>
+  <li><a href="#details-1" id="toc-details-1" class="nav-link" data-scroll-target="#details-1"><span class="header-section-number">20.2.3</span> Details</a></li>
+  <li><a href="#value-1" id="toc-value-1" class="nav-link" data-scroll-target="#value-1"><span class="header-section-number">20.2.4</span> Value</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">20.2.5</span> References</a></li>
+  <li><a href="#examples-1" id="toc-examples-1" class="nav-link" data-scroll-target="#examples-1"><span class="header-section-number">20.2.6</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-cs-aggregate" id="toc-didgpu-cs-aggregate" class="nav-link" data-scroll-target="#didgpu-cs-aggregate"><span class="header-section-number">20.3</span> <code>didgpu_cs_aggregate()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-2" id="toc-usage-2" class="nav-link" data-scroll-target="#usage-2"><span class="header-section-number">20.3.1</span> Usage</a></li>
+  <li><a href="#arguments-2" id="toc-arguments-2" class="nav-link" data-scroll-target="#arguments-2"><span class="header-section-number">20.3.2</span> Arguments</a></li>
+  <li><a href="#details-2" id="toc-details-2" class="nav-link" data-scroll-target="#details-2"><span class="header-section-number">20.3.3</span> Details</a></li>
+  <li><a href="#value-2" id="toc-value-2" class="nav-link" data-scroll-target="#value-2"><span class="header-section-number">20.3.4</span> Value</a></li>
+  <li><a href="#examples-2" id="toc-examples-2" class="nav-link" data-scroll-target="#examples-2"><span class="header-section-number">20.3.5</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-fect" id="toc-didgpu-fect" class="nav-link" data-scroll-target="#didgpu-fect"><span class="header-section-number">20.4</span> <code>didgpu_fect()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-3" id="toc-usage-3" class="nav-link" data-scroll-target="#usage-3"><span class="header-section-number">20.4.1</span> Usage</a></li>
+  <li><a href="#arguments-3" id="toc-arguments-3" class="nav-link" data-scroll-target="#arguments-3"><span class="header-section-number">20.4.2</span> Arguments</a></li>
+  <li><a href="#details-3" id="toc-details-3" class="nav-link" data-scroll-target="#details-3"><span class="header-section-number">20.4.3</span> Details</a></li>
+  <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3"><span class="header-section-number">20.4.4</span> Value</a></li>
+  <li><a href="#references-1" id="toc-references-1" class="nav-link" data-scroll-target="#references-1"><span class="header-section-number">20.4.5</span> References</a></li>
+  <li><a href="#examples-3" id="toc-examples-3" class="nav-link" data-scroll-target="#examples-3"><span class="header-section-number">20.4.6</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-did-static" id="toc-didgpu-did-static" class="nav-link" data-scroll-target="#didgpu-did-static"><span class="header-section-number">20.5</span> <code>didgpu_did_static()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4"><span class="header-section-number">20.5.1</span> Usage</a></li>
+  <li><a href="#arguments-4" id="toc-arguments-4" class="nav-link" data-scroll-target="#arguments-4"><span class="header-section-number">20.5.2</span> Arguments</a></li>
+  <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4"><span class="header-section-number">20.5.3</span> Value</a></li>
+  <li><a href="#references-2" id="toc-references-2" class="nav-link" data-scroll-target="#references-2"><span class="header-section-number">20.5.4</span> References</a></li>
+  <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also"><span class="header-section-number">20.5.5</span> See also</a></li>
+  <li><a href="#examples-4" id="toc-examples-4" class="nav-link" data-scroll-target="#examples-4"><span class="header-section-number">20.5.6</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-cs-continuous" id="toc-didgpu-cs-continuous" class="nav-link" data-scroll-target="#didgpu-cs-continuous"><span class="header-section-number">20.6</span> <code>didgpu_cs_continuous()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-5" id="toc-usage-5" class="nav-link" data-scroll-target="#usage-5"><span class="header-section-number">20.6.1</span> Usage</a></li>
+  <li><a href="#arguments-5" id="toc-arguments-5" class="nav-link" data-scroll-target="#arguments-5"><span class="header-section-number">20.6.2</span> Arguments</a></li>
+  <li><a href="#details-4" id="toc-details-4" class="nav-link" data-scroll-target="#details-4"><span class="header-section-number">20.6.3</span> Details</a></li>
+  <li><a href="#value-5" id="toc-value-5" class="nav-link" data-scroll-target="#value-5"><span class="header-section-number">20.6.4</span> Value</a></li>
+  <li><a href="#references-3" id="toc-references-3" class="nav-link" data-scroll-target="#references-3"><span class="header-section-number">20.6.5</span> References</a></li>
+  <li><a href="#see-also-1" id="toc-see-also-1" class="nav-link" data-scroll-target="#see-also-1"><span class="header-section-number">20.6.6</span> See also</a></li>
+  <li><a href="#examples-5" id="toc-examples-5" class="nav-link" data-scroll-target="#examples-5"><span class="header-section-number">20.6.7</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-did-continuous" id="toc-didgpu-did-continuous" class="nav-link" data-scroll-target="#didgpu-did-continuous"><span class="header-section-number">20.7</span> <code>didgpu_did_continuous()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-6" id="toc-usage-6" class="nav-link" data-scroll-target="#usage-6"><span class="header-section-number">20.7.1</span> Usage</a></li>
+  <li><a href="#arguments-6" id="toc-arguments-6" class="nav-link" data-scroll-target="#arguments-6"><span class="header-section-number">20.7.2</span> Arguments</a></li>
+  <li><a href="#details-5" id="toc-details-5" class="nav-link" data-scroll-target="#details-5"><span class="header-section-number">20.7.3</span> Details</a></li>
+  <li><a href="#value-6" id="toc-value-6" class="nav-link" data-scroll-target="#value-6"><span class="header-section-number">20.7.4</span> Value</a></li>
+  <li><a href="#references-4" id="toc-references-4" class="nav-link" data-scroll-target="#references-4"><span class="header-section-number">20.7.5</span> References</a></li>
+  <li><a href="#see-also-2" id="toc-see-also-2" class="nav-link" data-scroll-target="#see-also-2"><span class="header-section-number">20.7.6</span> See also</a></li>
+  <li><a href="#examples-6" id="toc-examples-6" class="nav-link" data-scroll-target="#examples-6"><span class="header-section-number">20.7.7</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-twfe" id="toc-didgpu-twfe" class="nav-link" data-scroll-target="#didgpu-twfe"><span class="header-section-number">20.8</span> <code>didgpu_twfe()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-7" id="toc-usage-7" class="nav-link" data-scroll-target="#usage-7"><span class="header-section-number">20.8.1</span> Usage</a></li>
+  <li><a href="#arguments-7" id="toc-arguments-7" class="nav-link" data-scroll-target="#arguments-7"><span class="header-section-number">20.8.2</span> Arguments</a></li>
+  <li><a href="#details-6" id="toc-details-6" class="nav-link" data-scroll-target="#details-6"><span class="header-section-number">20.8.3</span> Details</a></li>
+  <li><a href="#value-7" id="toc-value-7" class="nav-link" data-scroll-target="#value-7"><span class="header-section-number">20.8.4</span> Value</a></li>
+  <li><a href="#see-also-3" id="toc-see-also-3" class="nav-link" data-scroll-target="#see-also-3"><span class="header-section-number">20.8.5</span> See also</a></li>
+  <li><a href="#examples-7" id="toc-examples-7" class="nav-link" data-scroll-target="#examples-7"><span class="header-section-number">20.8.6</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-freyaldenhoven" id="toc-didgpu-freyaldenhoven" class="nav-link" data-scroll-target="#didgpu-freyaldenhoven"><span class="header-section-number">20.9</span> <code>didgpu_freyaldenhoven()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-8" id="toc-usage-8" class="nav-link" data-scroll-target="#usage-8"><span class="header-section-number">20.9.1</span> Usage</a></li>
+  <li><a href="#arguments-8" id="toc-arguments-8" class="nav-link" data-scroll-target="#arguments-8"><span class="header-section-number">20.9.2</span> Arguments</a></li>
+  <li><a href="#details-7" id="toc-details-7" class="nav-link" data-scroll-target="#details-7"><span class="header-section-number">20.9.3</span> Details</a></li>
+  <li><a href="#value-8" id="toc-value-8" class="nav-link" data-scroll-target="#value-8"><span class="header-section-number">20.9.4</span> Value</a></li>
+  <li><a href="#references-5" id="toc-references-5" class="nav-link" data-scroll-target="#references-5"><span class="header-section-number">20.9.5</span> References</a></li>
+  <li><a href="#examples-8" id="toc-examples-8" class="nav-link" data-scroll-target="#examples-8"><span class="header-section-number">20.9.6</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-bacon" id="toc-didgpu-bacon" class="nav-link" data-scroll-target="#didgpu-bacon"><span class="header-section-number">20.10</span> <code>didgpu_bacon()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-9" id="toc-usage-9" class="nav-link" data-scroll-target="#usage-9"><span class="header-section-number">20.10.1</span> Usage</a></li>
+  <li><a href="#arguments-9" id="toc-arguments-9" class="nav-link" data-scroll-target="#arguments-9"><span class="header-section-number">20.10.2</span> Arguments</a></li>
+  <li><a href="#details-8" id="toc-details-8" class="nav-link" data-scroll-target="#details-8"><span class="header-section-number">20.10.3</span> Details</a></li>
+  <li><a href="#value-9" id="toc-value-9" class="nav-link" data-scroll-target="#value-9"><span class="header-section-number">20.10.4</span> Value</a></li>
+  <li><a href="#see-also-4" id="toc-see-also-4" class="nav-link" data-scroll-target="#see-also-4"><span class="header-section-number">20.10.5</span> See also</a></li>
+  <li><a href="#examples-9" id="toc-examples-9" class="nav-link" data-scroll-target="#examples-9"><span class="header-section-number">20.10.6</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-by" id="toc-didgpu-by" class="nav-link" data-scroll-target="#didgpu-by"><span class="header-section-number">20.11</span> <code>didgpu_by()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-10" id="toc-usage-10" class="nav-link" data-scroll-target="#usage-10"><span class="header-section-number">20.11.1</span> Usage</a></li>
+  <li><a href="#arguments-10" id="toc-arguments-10" class="nav-link" data-scroll-target="#arguments-10"><span class="header-section-number">20.11.2</span> Arguments</a></li>
+  <li><a href="#details-9" id="toc-details-9" class="nav-link" data-scroll-target="#details-9"><span class="header-section-number">20.11.3</span> Details</a></li>
+  <li><a href="#value-10" id="toc-value-10" class="nav-link" data-scroll-target="#value-10"><span class="header-section-number">20.11.4</span> Value</a></li>
+  <li><a href="#examples-10" id="toc-examples-10" class="nav-link" data-scroll-target="#examples-10"><span class="header-section-number">20.11.5</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-by-path" id="toc-didgpu-by-path" class="nav-link" data-scroll-target="#didgpu-by-path"><span class="header-section-number">20.12</span> <code>didgpu_by_path()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-11" id="toc-usage-11" class="nav-link" data-scroll-target="#usage-11"><span class="header-section-number">20.12.1</span> Usage</a></li>
+  <li><a href="#arguments-11" id="toc-arguments-11" class="nav-link" data-scroll-target="#arguments-11"><span class="header-section-number">20.12.2</span> Arguments</a></li>
+  <li><a href="#value-11" id="toc-value-11" class="nav-link" data-scroll-target="#value-11"><span class="header-section-number">20.12.3</span> Value</a></li>
+  <li><a href="#examples-11" id="toc-examples-11" class="nav-link" data-scroll-target="#examples-11"><span class="header-section-number">20.12.4</span> Examples</a></li>
+  </ul></li>
+  <li><a href="#didgpu-compute-paths" id="toc-didgpu-compute-paths" class="nav-link" data-scroll-target="#didgpu-compute-paths"><span class="header-section-number">20.13</span> <code>didgpu_compute_paths()</code></a>
+  <ul class="collapse">
+  <li><a href="#usage-12" id="toc-usage-12" class="nav-link" data-scroll-target="#usage-12"><span class="header-section-number">20.13.1</span> Usage</a></li>
+  <li><a href="#arguments-12" id="toc-arguments-12" class="nav-link" data-scroll-target="#arguments-12"><span class="header-section-number">20.13.2</span> Arguments</a></li>
+  <li><a href="#details-10" id="toc-details-10" class="nav-link" data-scroll-target="#details-10"><span class="header-section-number">20.13.3</span> Details</a></li>
+  <li><a href="#value-12" id="toc-value-12" class="nav-link" data-scroll-target="#value-12"><span class="header-section-number">20.13.4</span> Value</a></li>
+  <li><a href="#examples-12" id="toc-examples-12" class="nav-link" data-scroll-target="#examples-12"><span class="header-section-number">20.13.5</span> Examples</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/reference/estimate.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/estimate.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Generated by tools/build-reference.R from man/*.Rd. Do not edit by hand. -->
+<p>Functions that fit a model. The chapters in Part II explain when to use each.</p>
+<section id="didgpu" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="didgpu"><span class="header-section-number">20.1</span> <code>didgpu()</code></h2>
+<p><strong>Run a checkpointed, GPU-capable dynamic DiD estimation</strong></p>
+<p>Reimplementation entry point. See <a href="https://github.com/JoshuaAmmons/didgpu/blob/main/inst/doc/reference_internals.md" class="uri">https://github.com/JoshuaAmmons/didgpu/blob/main/inst/doc/reference_internals.md</a> for the design spec and <a href="../reference/backends.html#didgpu-backend-info"><code>didgpu_backend_info()</code></a> for what’s available on this machine.</p>
+<section id="usage" class="level3" data-number="20.1.1">
+<h3 data-number="20.1.1" class="anchored" data-anchor-id="usage"><span class="header-section-number">20.1.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  df,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  outcome,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  group,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  time,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  treatment,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">effects =</span> <span class="dv">1</span>L,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">placebo =</span> <span class="dv">0</span>L,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">cluster =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">controls =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">continuous =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">trends_nonparam =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">trends_lin =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">predict_het =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">only_never_switchers =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">same_switchers =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">same_switchers_pl =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">dont_drop_larger_lower =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">switchers =</span> <span class="st">""</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">normalized =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap_reps =</span> <span class="dv">0</span>L,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">ci_level =</span> <span class="dv">95</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1</span>L,</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">checkpoint_dir =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">resume =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">backend =</span> <span class="st">"auto"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_workers =</span> <span class="dv">1</span>L,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">on_iter =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">graph_off =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">ggplot_args =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">less_conservative_se =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">more_granular_demeaning =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">drop_if_d_miss_before_first_switch =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">effects_equal =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">predict_het_hc2bm =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">normalized_weights =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">save_results =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">save_sample =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">design =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">date_first_switch =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">by_path =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">reset =</span> <span class="dv">0</span>,</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">avg_time_periods =</span> <span class="cn">FALSE</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments" class="level3" data-number="20.1.2">
+<h3 data-number="20.1.2" class="anchored" data-anchor-id="arguments"><span class="header-section-number">20.1.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A data.frame (or data.table) panel. Must contain the columns named by <code>outcome</code>, <code>group</code>, <code>time</code>, <code>treatment</code>.
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Character. Column names.
+</dd>
+<dt><code>effects</code></dt>
+<dd>
+Integer. Number of post-treatment event-times to estimate (e = 1..effects). Must be &gt;= 1.
+</dd>
+<dt><code>placebo</code></dt>
+<dd>
+Integer. Number of pre-treatment placebos. 0 to skip.
+</dd>
+<dt><code>cluster</code></dt>
+<dd>
+Character or NULL. Column to cluster the standard errors on (the analytic SEs and the bootstrap draws); default NULL clusters by <code>group</code>.
+</dd>
+<dt><code>controls</code></dt>
+<dd>
+Character vector or NULL. Names of covariate columns to control for. The point estimate adjusts diff_y by the FWL projection on these covariates’ first differences, restricted to never-switcher rows within each baseline-treatment cohort.
+</dd>
+<dt><code>weight</code></dt>
+<dd>
+Character or NULL. Name of a per-row weight column. If NULL, every observation gets weight 1 (the binary case).
+</dd>
+<dt><code>continuous</code></dt>
+<dd>
+Integer or NULL. If set (typically <code>1</code> for linear continuous treatment), collapses cohorts to a single one (<code>d_sq = 0</code> for all units) and adds polynomial features <code>(baseline_D)^1, ..., (baseline_D)^continuous</code> as auto-controls in the FWL projection. Use when the treatment column is genuinely continuous (e.g., dosage, tax rate) so that no two units share an identical baseline value.
+</dd>
+<dt><code>trends_nonparam</code></dt>
+<dd>
+Character or NULL. Name of a categorical column to extend the cohort grouping by. With this set, cohort averages are computed per <code>(time, d_sq, trends_nonparam)</code> instead of per <code>(time, d_sq)</code>, allowing time trends to vary by the extra grouping (e.g., industry).
+</dd>
+<dt><code>trends_lin</code></dt>
+<dd>
+Logical. If TRUE, allow group-specific linear trends: the estimator runs on the first-difference of the outcome (and any user controls), then for each k = 1..effects returns the cumulative sum of per-event-time first-difference DIDs (mapping back to a level effect). Forces <code>same_switchers = TRUE</code> and suppresses ATE. Reference: Section 1.3 of the Web Appendix of de Chaisemartin and D’Haultfoeuille (2024).
+</dd>
+<dt><code>predict_het</code></dt>
+<dd>
+Optional list of length 2: <code>list(covariates, event_times)</code>, where <code>covariates</code> is a character vector of time-invariant column names and <code>event_times</code> is an integer vector of which event-times to do the heterogeneity regression for (use <code>-1</code> for all). Regresses the per-group ATE contribution at each event-time on the covariates (with cohort interaction dummies and HC1 robust SEs), to characterise effect heterogeneity. Returns the regression in <code>result$results$predict_het</code>. Not compatible with <code>normalized = TRUE</code> (the regression target is the unnormalised DID) or with <code>controls</code>, as in the reference.
+</dd>
+<dt><code>only_never_switchers</code></dt>
+<dd>
+Logical. If TRUE, restrict controls to strictly never-switched units (drop pre-switch rows of units that eventually switch).
+</dd>
+<dt><code>same_switchers</code></dt>
+<dd>
+Logical. If TRUE, restrict switcher rows to units that have valid controls at every event-time <code>q</code> in <code>1..effects</code>. Mirrors the reference’s same_switchers option.
+</dd>
+<dt><code>same_switchers_pl</code></dt>
+<dd>
+Logical. If TRUE, additionally restrict the placebo computations to units that have valid pre-period diff_y at every placebo horizon <code>q</code> in <code>1..placebo</code>. Mirrors the reference’s same_switchers_pl option.
+</dd>
+<dt><code>dont_drop_larger_lower</code></dt>
+<dd>
+Logical. By default (FALSE), drop the post-non-monotone rows of any unit whose treatment both increases strictly above and decreases strictly below the baseline. Set TRUE to keep those rows.
+</dd>
+<dt><code>switchers</code></dt>
+<dd>
+One of <code>""</code> (default — both directions), <code>"in"</code> (only switcher-in units), or <code>"out"</code> (only switcher-out units). Mirrors the <code>switchers</code> arg in DIDmultiplegtDYN.
+</dd>
+<dt><code>normalized</code></dt>
+<dd>
+Logical. If TRUE, divide each per-event-time DID estimate by its pooled cumulative treatment-change magnitude <code>delta_D_k</code>, so the reported number is a per-unit-of-treatment effect. For binary on/off treatment this divides the k-th effect by <code>k</code> (so cumulative ATTs become per-period). For continuous or multivalued treatment, divides by the average per-switcher cumulative change in actual treatment magnitude over event-times <code>1..k</code>. Mirrors <code>normalized</code> in DIDmultiplegtDYN.
+</dd>
+<dt><code>bootstrap_reps</code></dt>
+<dd>
+Integer. Number of bootstrap iterations, default <code>0</code>: standard errors and confidence intervals are analytic. Above zero they come from a bootstrap of the groups (or of <code>cluster</code>), as with <code>bootstrap</code> in <code>DIDmultiplegtDYN</code>, and with the same <code>seed</code> they are the same. The joint tests are analytic either way. The bootstrap is recommended only with <code>continuous</code>, where the analytic standard errors can be too small.
+</dd>
+<dt><code>ci_level</code></dt>
+<dd>
+Confidence level of the CIs in percent: a whole number between 1 and 99, as <code>DIDmultiplegtDYN</code> requires. Default 95.
+</dd>
+<dt><code>seed</code></dt>
+<dd>
+Integer. RNG seed for bootstrap iter 1 onward (iter 0 is the deterministic point estimate). Per-iter seed is <code>seed + iter</code>.
+</dd>
+<dt><code>checkpoint_dir</code></dt>
+<dd>
+Character or NULL. If non-NULL, every cell is saved here and the run is resumable. If NULL, all work is in-memory and is lost on crash.
+</dd>
+<dt><code>resume</code></dt>
+<dd>
+Logical. If TRUE and the manifest exists, skip cells already in it. If FALSE, the checkpoint in <code>checkpoint_dir</code> is discarded (its cells, manifest and metadata deleted) and every cell recomputed.
+</dd>
+<dt><code>backend</code></dt>
+<dd>
+One of <code>"auto"</code>, <code>"reference"</code>, <code>"r"</code>, <code>"cpu"</code>, <code>"cuda"</code>. See <a href="../reference/backends.html#didgpu-backend-info"><code>didgpu_backend_info()</code></a>.
+</dd>
+<dt><code>n_workers</code></dt>
+<dd>
+Integer &gt;= 1. Number of parallel worker processes for the bootstrap loop. 1 = sequential (default). With n_workers &gt; 1, uses <code>parallel::makeCluster()</code> to distribute bootstrap iters across cores. The cells are saved when all the workers have finished, so an interrupted parallel run recomputes its bootstrap cells on resume. The point estimate (cell 0) always runs sequentially first.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical. Print one line per completed cell. Default <code>FALSE</code>, so that a fit prints what <code>DIDmultiplegtDYN</code> prints and nothing else.
+</dd>
+<dt><code>on_iter</code></dt>
+<dd>
+Optional function called as <code>on_iter(iter, value)</code> after each cell save. Useful for emailing/logging.
+</dd>
+<dt><code>bootstrap</code></dt>
+<dd>
+<code>DIDmultiplegtDYN</code>’s way of asking for a bootstrap: the number of replications, <code>c(reps, seed)</code>, <code>c(reps = , seed = )</code> or <code>list(reps, seed)</code>. When given it sets <code>bootstrap_reps</code> (and <code>seed</code>).
+</dd>
+<dt><code>graph_off</code></dt>
+<dd>
+Logical. As in <code>DIDmultiplegtDYN</code>, the event-study graph is drawn after the fit unless this is <code>TRUE</code>; either way it is returned in <code>$plot</code> (a ggplot, when ggplot2 and cowplot are installed).
+</dd>
+<dt><code>ggplot_args</code></dt>
+<dd>
+A list of ggplot2 layers added to that graph.
+</dd>
+<dt><code>less_conservative_se</code></dt>
+<dd>
+Logical. As in <code>DIDmultiplegtDYN</code>: demean each switcher’s outcome change within switchers sharing its full treatment path, rather than its (baseline, switch date, dose) cell, which gives smaller standard errors.
+</dd>
+<dt><code>more_granular_demeaning</code></dt>
+<dd>
+Logical. Turns <code>less_conservative_se</code> on, as in <code>DIDmultiplegtDYN</code>.
+</dd>
+<dt><code>drop_if_d_miss_before_first_switch</code></dt>
+<dd>
+Logical. Drop a group’s outcomes from the first period, before its first switch, at which its treatment is missing.
+</dd>
+<dt><code>effects_equal</code></dt>
+<dd>
+<code>TRUE</code>, <code>"all"</code> or <code>"lb, ub"</code>: test that all effects, or effects <code>lb</code> to <code>ub</code>, are equal. Reported in <code>$results$p_equality_effects</code>.
+</dd>
+<dt><code>predict_het_hc2bm</code></dt>
+<dd>
+Logical. With <code>predict_het</code>, cluster its HC2 standard errors (by <code>cluster</code>, or by group) with the Bell-McCaffrey small-sample adjustment.
+</dd>
+<dt><code>normalized_weights</code></dt>
+<dd>
+Logical, requires <code>normalized = TRUE</code>. Report the weight each normalized effect puts on the current treatment and on each of its lags, in <code>$normalized_weights</code>.
+</dd>
+<dt><code>save_results</code></dt>
+<dd>
+Path of a CSV file to which the estimates, standard errors, confidence intervals and counts are written.
+</dd>
+<dt><code>save_sample</code></dt>
+<dd>
+Logical. Return, in <code>$save_sample</code>, the data with <code>did_sample</code> (control, switcher-in or switcher-out) and <code>did_effect</code> (the effect a switcher’s cell is used for).
+</dd>
+<dt><code>design</code></dt>
+<dd>
+<code>c(p, path)</code>: tabulate the switchers’ treatment paths over the effects’ window, the most common paths that together cover share <code>p</code> of switchers, in <code>$design</code>; <code>path</code> is <code>"console"</code> or an Excel file. Not with <code>continuous</code>, as in the reference.
+</dd>
+<dt><code>date_first_switch</code></dt>
+<dd>
+<code>c(option, path)</code>: tabulate the switchers’ first switch dates, overall (<code>option = ""</code>) or by baseline treatment (<code>"by_baseline_treat"</code>), in <code>$date_first_switch</code>; <code>path</code> is <code>"console"</code> or an Excel file.
+</dd>
+<dt><code>by</code></dt>
+<dd>
+Name of a group-level, time-invariant variable: the estimation is run separately for each of its levels, in <code>$by_level_1</code>, <code>$by_level_2</code>, …, with a combined plot.
+</dd>
+<dt><code>by_path</code></dt>
+<dd>
+A positive integer, <code>-1</code> or <code>"all"</code>: the estimation is run separately for the switchers following each of the most common <code>by_path</code> treatment paths (all of them with <code>-1</code> or <code>"all"</code>), with the not-yet-switched groups of the same baseline as controls.
+</dd>
+<dt><code>reset</code></dt>
+<dd>
+Non-negative integer, as in <code>DIDmultiplegtDYN</code> 2.4.0. With <code>reset = k &gt; 0</code>, the panel is restricted to the groups with the most non-missing treatment observations, and a group is split into a new sub-group whenever its treatment has stayed unchanged for <code>k</code> periods after a change; standard errors are then clustered by the original groups unless <code>cluster</code> is given.
+</dd>
+<dt><code>avg_time_periods</code></dt>
+<dd>
+Logical, as in <code>DIDmultiplegtDYN</code> 2.4.0: report the average number of periods over which the effect of a dose is accumulated, in <code>$avg_time_periods</code> and <code>$avg_cumul</code>.
+</dd>
+</dl>
+</section>
+<section id="details" class="level3" data-number="20.1.3">
+<h3 data-number="20.1.3" class="anchored" data-anchor-id="details"><span class="header-section-number">20.1.3</span> Details</h3>
+<p><a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> behaves as <code>DIDmultiplegtDYN::did_multiplegt_dyn()</code> does around the estimates too: it stops with the reference’s error when no effect can be estimated, prints the reference’s messages (horizons cut to what the data allow, effects or placebos that cannot be estimated, fixest’s note on rows dropped from the control regressions), records the joint tests’ caveats in <code>$results$vcov_warnings</code>, and prints the same tables.</p>
+</section>
+<section id="value" class="level3" data-number="20.1.4">
+<h3 data-number="20.1.4" class="anchored" data-anchor-id="value"><span class="header-section-number">20.1.4</span> Value</h3>
+<p>An object of class <code>didgpu_result</code> (see <a href="../reference/results.html#print-didgpu-result"><code>print.didgpu_result()</code></a>). Its <code>$results</code> holds three matrices, each laid out exactly as <code>DIDmultiplegtDYN::did_multiplegt_dyn()</code> lays out its own:</p>
+<ul>
+<li><strong><code>Effects</code></strong>: one row per event-time <code>k</code>: the cumulative DID estimate, its SE, CI bounds and switcher / observation counts.</li>
+<li><strong><code>ATE</code></strong>: a single row, the reference’s <code>Av_tot_eff</code>: the average total effect <strong>per unit of treatment</strong>, namely <code>sum_k (N_k * DID_k) / sum_k (N_k * delta_k)</code>, where <code>N_k</code> is the switcher mass at event-time <code>k</code> and <code>delta_k</code> the average treatment change among those switchers. That denominator is what makes it a per-unit quantity, so the ATE is <strong>not</strong> in general the switcher-weighted mean of the <code>Effects</code> column: the two coincide only when treatment is binary and absorbing, where every <code>delta_k</code> is 1. <code>normalized</code> does not affect it, and it is suppressed (<code>NA</code>) under <code>trends_lin</code>.</li>
+<li><strong><code>Placebos</code></strong>: one row per placebo, same columns as <code>Effects</code> (absent when <code>placebo = 0</code>).</li>
+</ul>
+<p><code>$results</code> also holds the reference’s other entries (<code>N_Effects</code>, <code>N_Placebos</code>, <code>p_jointeffects</code>, <code>p_jointplacebo</code>, <code>delta_D_avg_total</code>, …). The result also has <code>$coef</code> (<code>b</code> and <code>vcov</code>, as the reference’s <code>coef</code>), <code>$args</code>, <code>$plot</code> (the event-study graph; <code>graph_off</code> only stops it being drawn), the <code>N_switchers_effect_k</code> counts, and when asked <code>$design</code>, <code>$save_sample</code> and <code>$normalized_weights</code>. With <code>by</code> or <code>by_path</code> it is instead, as in the reference, a list with <code>by_levels</code> and one result per level (<code>by_level_1</code>, …).</p>
+</section>
+<section id="examples" class="level3" data-number="20.1.5">
+<h3 data-number="20.1.5" class="anchored" data-anchor-id="examples"><span class="header-section-number">20.1.5</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate a small panel with a known event-time profile.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_units =</span> <span class="dv">40</span>L, <span class="at">n_periods =</span> <span class="dv">10</span>L,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">frac_treated =</span> <span class="fl">0.6</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>, <span class="fl">1.2</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sigma =</span> <span class="fl">0.4</span>, <span class="at">seed =</span> <span class="dv">17</span>L</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Point estimate only (no bootstrap), pure-R backend.</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>               <span class="at">effects =</span> <span class="dv">3</span>L, <span class="at">placebo =</span> <span class="dv">1</span>L,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>               <span class="at">bootstrap_reps =</span> <span class="dv">0</span>L, <span class="at">backend =</span> <span class="st">"r"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>               <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># With a small bootstrap for SEs / CIs.</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>fit_boot <span class="ot">&lt;-</span> <span class="fu">didgpu</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                    <span class="at">effects =</span> <span class="dv">3</span>L, <span class="at">placebo =</span> <span class="dv">1</span>L,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                    <span class="at">bootstrap_reps =</span> <span class="dv">20</span>L, <span class="at">seed =</span> <span class="dv">1</span>L,</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>                    <span class="at">backend =</span> <span class="st">"r"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(fit_boot)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(fit_boot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-cs" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="didgpu-cs"><span class="header-section-number">20.2</span> <code>didgpu_cs()</code></h2>
+<p><strong>Estimate Callaway-Sant’Anna (2021) staggered-treatment DiD</strong></p>
+<p>Estimates group-time average treatment effects ATT(g, t) for each cohort g (defined by first-treatment period) and each post-treatment time t &gt;= g, then aggregates into the requested summary.</p>
+<section id="usage-1" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="usage-1"><span class="header-section-number">20.2.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_cs</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  df,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  outcome,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  group,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  time,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  treatment,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">control_group =</span> <span class="fu">c</span>(<span class="st">"never"</span>, <span class="st">"notyet"</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">est_method =</span> <span class="fu">c</span>(<span class="st">"OR"</span>, <span class="st">"IPW"</span>, <span class="st">"DR"</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">aggregation =</span> <span class="fu">c</span>(<span class="st">"event"</span>, <span class="st">"group"</span>, <span class="st">"calendar"</span>, <span class="st">"overall"</span>),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates =</span> <span class="cn">NULL</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap_reps =</span> <span class="dv">0</span>L,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap_kind =</span> <span class="fu">c</span>(<span class="st">"cluster"</span>, <span class="st">"multiplier"</span>),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">ci_level =</span> <span class="dv">95</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1</span>L,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">backend =</span> <span class="st">"auto"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">base_period =</span> <span class="fu">c</span>(<span class="st">"varying"</span>, <span class="st">"universal"</span>),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">allow_unbalanced_panel =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">first_treat =</span> <span class="cn">NULL</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">anticipation =</span> <span class="dv">0</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> <span class="cn">NULL</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-1" class="level3" data-number="20.2.2">
+<h3 data-number="20.2.2" class="anchored" data-anchor-id="arguments-1"><span class="header-section-number">20.2.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A panel data.frame.
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Column names. <code>treatment</code> must be binary (0/1).
+</dd>
+<dt><code>control_group</code></dt>
+<dd>
+Either <code>"never"</code> (never-treated; default) or <code>"notyet"</code> (not-yet-treated). Without never-treated units the last treated cohort takes their place, and the periods from its treatment on are left out, as in did.
+</dd>
+<dt><code>est_method</code></dt>
+<dd>
+One of <code>"OR"</code>, <code>"IPW"</code>, <code>"DR"</code>. Default <code>"OR"</code>.
+</dd>
+<dt><code>aggregation</code></dt>
+<dd>
+One of <code>"event"</code>, <code>"group"</code>, <code>"calendar"</code>, <code>"overall"</code>. Default <code>"event"</code>. Use <a href="../reference/estimate.html#didgpu-cs-aggregate"><code>didgpu_cs_aggregate()</code></a> to compute additional aggregations from a single fit.
+</dd>
+<dt><code>covariates</code></dt>
+<dd>
+Optional character vector of time-invariant covariate column names for OR / IPW / DR adjustment.
+</dd>
+<dt><code>bootstrap_reps</code></dt>
+<dd>
+Integer. Number of bootstrap reps for SE estimation. Default <code>0L</code> (point estimate only).
+</dd>
+<dt><code>bootstrap_kind</code></dt>
+<dd>
+One of <code>"cluster"</code> (resample units, refit per rep) or <code>"multiplier"</code> (multiplier wild bootstrap on the influence functions; much faster for large B). Default <code>"cluster"</code>.
+</dd>
+<dt><code>ci_level</code></dt>
+<dd>
+Numeric in (0, 100). Default <code>95</code>.
+</dd>
+<dt><code>seed</code></dt>
+<dd>
+Integer.
+</dd>
+<dt><code>backend</code></dt>
+<dd>
+One of <code>"auto"</code> (the default), <code>"r"</code>, <code>"cuda"</code>. <code>"auto"</code> and <code>"r"</code> run in R, so the bootstrap SEs for a given <code>seed</code> are the same on every machine. <code>"cuda"</code> runs the bootstraps on the GPU when one is available: they resample the influence functions with their own draws, so their SEs differ from R’s by bootstrap noise. Estimates and analytic SEs are the same on every backend. Without CUDA, or with <code>weight</code>, <code>"cuda"</code> runs in R; <code>"cpu"</code> and <code>"reference"</code> (names <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> takes) run in R.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical. Print progress per (g, t).
+</dd>
+<dt><code>base_period</code></dt>
+<dd>
+<code>"varying"</code> (the default, as in <code>did::att_gt</code>) or <code>"universal"</code>. Under <code>"varying"</code> a pre-treatment cell compares period <code>t</code> with the period before it; under <code>"universal"</code> every cell is compared with the last period before <code>g</code>, and that period’s own cell is reported as exactly 0. Post-treatment cells, and so the overall ATT, are identical under both.
+</dd>
+<dt><code>allow_unbalanced_panel</code></dt>
+<dd>
+Logical, as in <code>did::att_gt</code>. On an unbalanced panel, <code>FALSE</code> (the default) first drops every unit not observed in all periods; <code>TRUE</code> keeps them and uses the repeated-cross-section estimators of Sant’Anna and Zhao (2020), as <code>did</code> does. Ignored on a balanced panel.
+</dd>
+<dt><code>first_treat</code></dt>
+<dd>
+Optional name of a column holding the period each unit is first treated, 0 if never – <code>did::att_gt</code>’s <code>gname</code>. If omitted, the cohort is inferred as the first period in which the unit is observed with <code>treatment == 1</code>. That is identical on a balanced panel, but under <code>allow_unbalanced_panel = TRUE</code> a unit whose adoption period is unobserved would land in a later cohort, so pass it there (a warning says so when it matters).
+</dd>
+<dt><code>anticipation</code></dt>
+<dd>
+Number of periods before treatment in which units may already respond, as <code>did::att_gt</code>’s <code>anticipation</code> (default 0). Cohort g’s post-treatment cells are compared with period g - a - 1, not-yet-treated controls must be untreated a periods later, and the pre-test uses only event times before -a.
+</dd>
+<dt><code>weight</code></dt>
+<dd>
+Optional name of a column of sampling weights, as <code>did::att_gt</code>’s <code>weightsname</code>: non-negative with a positive mean. Each cell’s estimator uses them as DRDID does (normalized to mean 1); when they change over time a panel cell takes them from the earlier of its two periods, as did does by default (its <code>fix_weights</code> options are not offered), and an unbalanced panel gives each row its own. The aggregations weight cohorts by their weighted size (<code>w_cohort</code> in <code>att_gt</code>). Weighted fits run in R.
+</dd>
+</dl>
+</section>
+<section id="details-1" class="level3" data-number="20.2.3">
+<h3 data-number="20.2.3" class="anchored" data-anchor-id="details-1"><span class="header-section-number">20.2.3</span> Details</h3>
+<p>Three inner estimators (<code>est_method</code>):</p>
+<ul>
+<li><code>"OR"</code> (outcome regression, default): fit a linear model of the outcome change on covariates among controls only; predict counterfactual for treated; ATT = mean of (observed - predicted) over treated cohort cells.</li>
+<li><code>"IPW"</code> (inverse-probability weighting): weight treated and control cells by inverse propensity score.</li>
+<li><code>"DR"</code> (doubly robust): combines OR and IPW; consistent if either model is correct. Preferred in practice.</li>
+</ul>
+<p>Four aggregation schemes (<code>aggregation</code>):</p>
+<ul>
+<li><code>"event"</code> (default): event-study, indexed by event-time e = t - g.</li>
+<li><code>"group"</code>: per-cohort average effect over post-treatment periods.</li>
+<li><code>"calendar"</code>: per-calendar-time average over cohorts already treated.</li>
+<li><code>"overall"</code>: single scalar summary, the weighted average of all post-treatment (g, t) cells.</li>
+</ul>
+</section>
+<section id="value-1" class="level3" data-number="20.2.4">
+<h3 data-number="20.2.4" class="anchored" data-anchor-id="value-1"><span class="header-section-number">20.2.4</span> Value</h3>
+<p>An object of class <code>didgpu_cs_result</code>:</p>
+<ul>
+<li><code>att_gt</code>: long-form data.frame of ATT(g, t) estimates.</li>
+<li><code>aggregation</code>: the chosen aggregation summary (event-study / group / calendar / overall).</li>
+<li><code>placebo</code>: the pre-treatment test: <code>per_event</code> (pre-treatment cells by event time, as did’s dynamic aggregation) and <code>wald_stat</code> and <code>joint_pval</code> (did’s Wald pre-test; NA where it has none).</li>
+<li><code>args</code>: the canonical args bundle (for re-aggregation).</li>
+</ul>
+</section>
+<section id="references" class="level3" data-number="20.2.5">
+<h3 data-number="20.2.5" class="anchored" data-anchor-id="references"><span class="header-section-number">20.2.5</span> References</h3>
+<p>Callaway, B. and Sant’Anna, P. (2021). “Difference-in-Differences with multiple time periods.” <em>Journal of Econometrics</em> 225(2): 200-230.</p>
+</section>
+<section id="examples-1" class="level3" data-number="20.2.6">
+<h3 data-number="20.2.6" class="anchored" data-anchor-id="examples-1"><span class="header-section-number">20.2.6</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">100</span>L, <span class="at">n_periods =</span> <span class="dv">12</span>L,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>), <span class="at">seed =</span> <span class="dv">17</span>L)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu_cs</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">est_method =</span> <span class="st">"OR"</span>, <span class="at">aggregation =</span> <span class="st">"event"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">bootstrap_reps =</span> <span class="dv">0</span>L, <span class="at">backend =</span> <span class="st">"r"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-cs-aggregate" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="didgpu-cs-aggregate"><span class="header-section-number">20.3</span> <code>didgpu_cs_aggregate()</code></h2>
+<p><strong>Re-aggregate a fitted didgpu_cs result with a different scheme</strong></p>
+<p>The counterpart of <code>did::aggte()</code>, with its window options. Like <code>aggte()</code>, the <code>"event"</code>, <code>"group"</code> and <code>"calendar"</code> aggregations also carry did’s overall summary: the average of the post-treatment event times, the cohort-share weighted average of the cohorts, or the average of the calendar periods. It is the <code>"overall"</code> attribute of <code>fit$aggregation</code> (<code>overall.att</code> and <code>overall.se</code> in did), and is printed.</p>
+<section id="usage-2" class="level3" data-number="20.3.1">
+<h3 data-number="20.3.1" class="anchored" data-anchor-id="usage-2"><span class="header-section-number">20.3.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_cs_aggregate</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  fit,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">aggregation =</span> <span class="fu">c</span>(<span class="st">"event"</span>, <span class="st">"group"</span>, <span class="st">"calendar"</span>, <span class="st">"overall"</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">min_e =</span> <span class="sc">-</span><span class="cn">Inf</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">max_e =</span> <span class="cn">Inf</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">balance_e =</span> <span class="cn">NULL</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-2" class="level3" data-number="20.3.2">
+<h3 data-number="20.3.2" class="anchored" data-anchor-id="arguments-2"><span class="header-section-number">20.3.2</span> Arguments</h3>
+<dl>
+<dt><code>fit</code></dt>
+<dd>
+A <code>didgpu_cs_result</code> object.
+</dd>
+<dt><code>aggregation</code></dt>
+<dd>
+One of <code>"event"</code>, <code>"group"</code>, <code>"calendar"</code>, <code>"overall"</code> (did’s <code>"dynamic"</code>, <code>"group"</code>, <code>"calendar"</code> and <code>"simple"</code>).
+</dd>
+<dt><code>min_e, max_e</code></dt>
+<dd>
+The shortest and longest event time e = t - g, in the panel’s time units, to keep, as in <code>did::aggte()</code>. They bound the event times of <code>"event"</code> and the cells of <code>"group"</code> and <code>"overall"</code>. Default <code>-Inf</code> and <code>Inf</code>.
+</dd>
+<dt><code>balance_e</code></dt>
+<dd>
+Optional event time (<code>"event"</code> only): keep only the cohorts with an estimate at every event time from 0 to <code>balance_e</code>, so that each event time averages the same cohorts, as in <code>did::aggte()</code>.
+</dd>
+</dl>
+</section>
+<section id="details-2" class="level3" data-number="20.3.3">
+<h3 data-number="20.3.3" class="anchored" data-anchor-id="details-2"><span class="header-section-number">20.3.3</span> Details</h3>
+<p>The window options follow did’s development version (2.5.1.906 on GitHub). did 2.5.1 on CRAN ignores <code>min_e</code> for <code>"group"</code> and <code>"overall"</code>, counts <code>max_e</code> there in periods rather than time units, and keeps under <code>balance_e</code> every cohort observed long enough even if it lacks an estimate at some event time; the results differ from it in those cases, and on irregularly spaced periods.</p>
+</section>
+<section id="value-2" class="level3" data-number="20.3.4">
+<h3 data-number="20.3.4" class="anchored" data-anchor-id="value-2"><span class="header-section-number">20.3.4</span> Value</h3>
+<p>The same <code>didgpu_cs_result</code> with a new <code>aggregation</code> slot. <code>"calendar"</code> ignores <code>min_e</code>, <code>max_e</code> and <code>balance_e</code>, and <code>"group"</code> and <code>"overall"</code> ignore <code>balance_e</code>, with a warning, as did does.</p>
+</section>
+<section id="examples-2" class="level3" data-number="20.3.5">
+<h3 data-number="20.3.5" class="anchored" data-anchor-id="examples-2"><span class="header-section-number">20.3.5</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">100</span>L, <span class="at">n_periods =</span> <span class="dv">8</span>L, <span class="at">seed =</span> <span class="dv">3</span>L)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu_cs</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>, <span class="at">backend =</span> <span class="st">"r"</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>ev <span class="ot">&lt;-</span> <span class="fu">didgpu_cs_aggregate</span>(fit, <span class="st">"event"</span>, <span class="at">min_e =</span> <span class="sc">-</span><span class="dv">2</span>, <span class="at">max_e =</span> <span class="dv">3</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(ev<span class="sc">$</span>aggregation, <span class="st">"overall"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-fect" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="didgpu-fect"><span class="header-section-number">20.4</span> <code>didgpu_fect()</code></h2>
+<p><strong>Counterfactual-prediction DiD estimators (fect family)</strong></p>
+<p>Fits one of three counterfactual-prediction estimators (Liu, Wang, Xu 2024) on a panel and returns an estimate of the average treatment effect on the treated (ATT) along with placebo-style robustness diagnostics. The three methods differ in how they model the counterfactual outcome Y(0):</p>
+<section id="usage-3" class="level3" data-number="20.4.1">
+<h3 data-number="20.4.1" class="anchored" data-anchor-id="usage-3"><span class="header-section-number">20.4.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_fect</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  df,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  outcome,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  group,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  time,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  treatment,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="fu">c</span>(<span class="st">"fe"</span>, <span class="st">"ife"</span>, <span class="st">"mc"</span>),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">min_T0 =</span> <span class="cn">NULL</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">effects =</span> <span class="dv">1</span>L,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">r =</span> <span class="dv">2</span>L,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">lambda =</span> <span class="cn">NULL</span>,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">tol =</span> <span class="fl">1e-05</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">max_iter =</span> <span class="dv">5000</span>L,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap_reps =</span> <span class="dv">200</span>L,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1</span>L,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">checkpoint_dir =</span> <span class="cn">NULL</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">backend =</span> <span class="st">"auto"</span>,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_workers =</span> <span class="dv">1</span>L,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">TRUE</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-3" class="level3" data-number="20.4.2">
+<h3 data-number="20.4.2" class="anchored" data-anchor-id="arguments-3"><span class="header-section-number">20.4.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A data.frame (or data.table) panel. Must contain the columns named by <code>outcome</code>, <code>group</code>, <code>time</code>, <code>treatment</code>.
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Character. Column names.
+</dd>
+<dt><code>method</code></dt>
+<dd>
+One of <code>"fe"</code>, <code>"ife"</code>, <code>"mc"</code>. Default <code>"fe"</code>.
+</dd>
+<dt><code>min_T0</code></dt>
+<dd>
+Integer. Minimum number of UNTREATED periods a unit must have to be kept. A unit’s counterfactual is identified only from its untreated observations: the unit fixed effect needs at least one, an r-factor loading needs several. Units below the threshold are dropped with a warning and the count is returned as <code>$n_units_dropped</code>. <code>NULL</code> (the default) follows fect’s rule: <code>1</code> for <code>method = "fe"</code>, <code>5</code> for <code>"ife"</code> and <code>"mc"</code>. Because the defaults differ by method, <code>method = "ife", r = 0</code> does NOT generally equal <code>method = "fe"</code>; they fit different samples. Pass <code>min_T0 = 1</code> to make them agree. Mirrors <code>min.T0</code> in fect.
+</dd>
+<dt><code>effects</code></dt>
+<dd>
+Integer. Number of post-treatment event-times to estimate (e = 1..effects). Must be &gt;= 1.
+</dd>
+<dt><code>r</code></dt>
+<dd>
+Integer. For method <code>"ife"</code>, the number of latent factors. Default <code>2L</code>. Ignored for <code>"fe"</code> and <code>"mc"</code>.
+</dd>
+<dt><code>lambda</code></dt>
+<dd>
+Numeric or NULL. For method <code>"mc"</code>, the nuclear-norm penalty parameter, on the scale of <code>fect::fect()</code>’s <code>lambda</code>: the singular values of the residual outcome matrix divided by N T are soft-thresholded at <code>lambda</code>. If NULL (default), chosen by cross-validation over a default grid. Ignored for <code>"fe"</code> and <code>"ife"</code>.
+</dd>
+<dt><code>tol</code></dt>
+<dd>
+Numeric. Convergence tolerance for the iterative methods (<code>"fe"</code>, <code>"ife"</code>, <code>"mc"</code>): the relative change of the fit between passes, as in <code>fect::fect()</code>. Default <code>1e-5</code>, fect’s default since ‘fect’ 2.4.5, so the default call gives fect’s numbers; a smaller value fits closer to the least-squares solution. With <code>method = "mc"</code> and <code>lambda</code> chosen by cross-validation the fit stops at <code>max(tol, 1e-3)</code>, as in fect.
+</dd>
+<dt><code>max_iter</code></dt>
+<dd>
+Integer. Maximum iterations for <code>"ife"</code> and <code>"mc"</code> (fect’s <code>max.iteration</code>; <code>"fe"</code> stops after 500, as in fect). Default <code>5000L</code>, fect’s default since ‘fect’ 2.4.5.
+</dd>
+<dt><code>bootstrap_reps</code></dt>
+<dd>
+Integer. Number of bootstrap iterations (fect’s <code>nboots</code>; default 200, as in fect). The replicates are fect’s: treated, control and reversing units are drawn separately, each replicate from the random-number stream <code>fect(se = TRUE, seed = )</code> gives it on its default (parallel) path, so the SEs are fect’s.
+</dd>
+<dt><code>seed</code></dt>
+<dd>
+Integer. RNG seed for bootstrap iter 1 onward (iter 0 is the deterministic point estimate). Replicate j is drawn from fect’s j-th random-number stream of <code>seed</code>. With <code>method = "mc"</code>, no <code>lambda</code> and <code>bootstrap_reps &gt; 0</code>, the cross-validation folds are drawn after <code>set.seed(seed)</code>, as <code>fect(se = TRUE, seed = )</code> does; with <code>bootstrap_reps = 0</code> they come from the session’s random-number stream, as with <code>fect(se = FALSE)</code>.
+</dd>
+<dt><code>checkpoint_dir</code></dt>
+<dd>
+Character or NULL. If non-NULL, every cell is saved here and the run is resumable. If NULL, all work is in-memory and is lost on crash.
+</dd>
+<dt><code>backend</code></dt>
+<dd>
+One of <code>"auto"</code>, <code>"reference"</code>, <code>"r"</code>, <code>"cpu"</code>, <code>"cuda"</code>. See <a href="../reference/backends.html#didgpu-backend-info"><code>didgpu_backend_info()</code></a>.
+</dd>
+<dt><code>n_workers</code></dt>
+<dd>
+Integer &gt;= 1. Number of parallel worker processes for the bootstrap loop. 1 = sequential (default). With n_workers &gt; 1, uses <code>parallel::makeCluster()</code> to distribute bootstrap iters across cores. Each cell is saved to disk atomically so resume still works. The point estimate (cell 0) always runs sequentially first.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical. Print one line per completed cell. Default TRUE.
+</dd>
+</dl>
+</section>
+<section id="details-3" class="level3" data-number="20.4.3">
+<h3 data-number="20.4.3" class="anchored" data-anchor-id="details-3"><span class="header-section-number">20.4.3</span> Details</h3>
+<ul>
+<li><code>"fe"</code> — two-way fixed effects (unit + time FE), no factor loadings. Fast; requires the strict parallel-trends assumption.</li>
+<li><code>"ife"</code> — interactive fixed effects (Bai 2009): unit FE + time FE + <code>r</code> latent factors <code>lambda_i' F_t</code>. Relaxes parallel trends to allow unit-specific time-varying confounders.</li>
+<li><code>"mc"</code> — matrix completion (Athey et al.&nbsp;2021): low-rank recovery of the control-only outcome matrix via nuclear-norm soft-thresholding. No need to choose <code>r</code> in advance.</li>
+</ul>
+<p>All three share the per-cell checkpoint + resume + parallel bootstrap infrastructure of <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a>.</p>
+<p>Periods in which no unit is untreated are left out with a warning, as in ‘fect’: nothing identifies their period effect. If every unit is treated in the end, the last periods are like that. A row with a missing outcome is not an untreated period, but its treatment still counts for the timing. A missing treatment is an error.</p>
+</section>
+<section id="value-3" class="level3" data-number="20.4.4">
+<h3 data-number="20.4.4" class="anchored" data-anchor-id="value-3"><span class="header-section-number">20.4.4</span> Value</h3>
+<p>An object of class <code>didgpu_fect_result</code> — same general shape as <code>didgpu_result</code>: the effects table and the ATE, with the same S3 methods. It has no placebos; <a href="../reference/diagnostics-and-sensitivity.html#didgpu-fect-placebo"><code>didgpu_fect_placebo()</code></a> runs fect’s placebo test.</p>
+</section>
+<section id="references-1" class="level3" data-number="20.4.5">
+<h3 data-number="20.4.5" class="anchored" data-anchor-id="references-1"><span class="header-section-number">20.4.5</span> References</h3>
+<ul>
+<li>Liu, L., Wang, Y., and Xu, Y. (2024). “A practical guide to counterfactual estimators for causal inference with time-series cross-sectional data.” <em>American Journal of Political Science</em>.</li>
+<li>Bai, J. (2009). “Panel data models with interactive fixed effects.” <em>Econometrica</em> 77 (4): 1229-1279.</li>
+<li>Athey, S., Bayati, M., Doudchenko, N., Imbens, G., and Khosravi, K. (2021). “Matrix completion methods for causal panel data models.” <em>JASA</em> 116 (536): 1716-1730.</li>
+</ul>
+</section>
+<section id="examples-3" class="level3" data-number="20.4.6">
+<h3 data-number="20.4.6" class="anchored" data-anchor-id="examples-3"><span class="header-section-number">20.4.6</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">40</span>L, <span class="at">n_periods =</span> <span class="dv">12</span>L, <span class="at">seed =</span> <span class="dv">17</span>L)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>p<span class="sc">$</span>D <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(p<span class="sc">$</span>D <span class="sc">&gt;=</span> <span class="fl">0.5</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu_fect</span>(p, <span class="at">outcome =</span> <span class="st">"Y"</span>, <span class="at">group =</span> <span class="st">"unit"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>                   <span class="at">time =</span> <span class="st">"period"</span>, <span class="at">treatment =</span> <span class="st">"D"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">method =</span> <span class="st">"fe"</span>, <span class="at">bootstrap_reps =</span> <span class="dv">5</span>L, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-did-static" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="didgpu-did-static"><span class="header-section-number">20.5</span> <code>didgpu_did_static()</code></h2>
+<p><strong>de Chaisemartin-D’Haultfoeuille (2020) DID_M instantaneous estimator</strong></p>
+<p>The DID_M estimator for a treatment that may switch on AND off (non-absorbing). It compares each switching unit’s period-over-period outcome change to that of stayers with the same prior-period treatment, and averages over all switch events. With a treatment that takes more than two values, units whose treatment goes up (or down) from a level are compared with those that stay at it, and the estimate is per unit of treatment change: the sum of the switchers’ DiDs over the sum of their treatment changes, as in ‘DIDmultiplegt’ (<code>mode = "old"</code>). Consistent for the ATT among switchers under common trends + no anticipation, even with heterogeneous and dynamic treatment effects (where TWFE is biased). Standard errors are from a cluster (by default unit) bootstrap, as in ‘DIDmultiplegt’.</p>
+<section id="usage-4" class="level3" data-number="20.5.1">
+<h3 data-number="20.5.1" class="anchored" data-anchor-id="usage-4"><span class="header-section-number">20.5.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_did_static</span>(df, outcome, group, time, treatment, <span class="at">weight =</span> <span class="cn">NULL</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap_reps =</span> <span class="dv">100</span>L, <span class="at">cluster =</span> <span class="cn">NULL</span>, <span class="at">ci_level =</span> <span class="dv">95</span>, <span class="at">seed =</span> <span class="dv">1</span>L,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-4" class="level3" data-number="20.5.2">
+<h3 data-number="20.5.2" class="anchored" data-anchor-id="arguments-4"><span class="header-section-number">20.5.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A data.frame / data.table panel.
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Character column names: outcome, unit id, time id, and a numeric treatment (binary 0/1 or taking a few values; possibly non-absorbing).
+</dd>
+<dt><code>weight</code></dt>
+<dd>
+Optional character column name of observation weights.
+</dd>
+<dt><code>bootstrap_reps</code></dt>
+<dd>
+Integer; cluster-bootstrap replicates for the SE (0 to skip and return only the point estimate). Default 100.
+</dd>
+<dt><code>cluster</code></dt>
+<dd>
+Optional character column name to resample in the bootstrap. Defaults to <code>group</code>.
+</dd>
+<dt><code>ci_level</code></dt>
+<dd>
+Confidence level in percent (default 95).
+</dd>
+<dt><code>seed</code></dt>
+<dd>
+RNG seed for the bootstrap.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical.
+</dd>
+</dl>
+</section>
+<section id="value-4" class="level3" data-number="20.5.3">
+<h3 data-number="20.5.3" class="anchored" data-anchor-id="value-4"><span class="header-section-number">20.5.3</span> Value</h3>
+<p>A <code>didgpu_did_static_result</code>: a list with <code>did</code> (the DID_M point estimate), <code>se</code>, <code>ci</code>, <code>n_switchers</code>, <code>per_period</code> (per-period switcher counts and directional DiDs), and <code>args</code>.</p>
+</section>
+<section id="references-2" class="level3" data-number="20.5.4">
+<h3 data-number="20.5.4" class="anchored" data-anchor-id="references-2"><span class="header-section-number">20.5.4</span> References</h3>
+<p>de Chaisemartin, C. &amp; D’Haultfoeuille, X. (2020). Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects. <em>American Economic Review</em> 110(9): 2964-2996.</p>
+</section>
+<section id="see-also" class="level3" data-number="20.5.5">
+<h3 data-number="20.5.5" class="anchored" data-anchor-id="see-also"><span class="header-section-number">20.5.5</span> See also</h3>
+<p><a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> for the dynamic generalization, <a href="../reference/estimate.html#didgpu-twfe"><code>didgpu_twfe()</code></a> / <a href="../reference/estimate.html#didgpu-bacon"><code>didgpu_bacon()</code></a> for the biased TWFE baseline and its decomposition.</p>
+</section>
+<section id="examples-4" class="level3" data-number="20.5.6">
+<h3 data-number="20.5.6" class="anchored" data-anchor-id="examples-4"><span class="header-section-number">20.5.6</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">80</span>L, <span class="at">n_periods =</span> <span class="dv">8</span>L,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>                           <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>), <span class="at">seed =</span> <span class="dv">5</span>L)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>p<span class="sc">$</span>D <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(p<span class="sc">$</span>D <span class="sc">&gt;=</span> <span class="fl">0.5</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_did_static</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>, <span class="at">bootstrap_reps =</span> <span class="dv">0</span>L)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-cs-continuous" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="didgpu-cs-continuous"><span class="header-section-number">20.6</span> <code>didgpu_cs_continuous()</code></h2>
+<p><strong>Callaway-Goodman-Bacon-Sant’Anna (2024) continuous-treatment DiD</strong></p>
+<p>Estimates the continuous-treatment dose-response: the level effect <span class="math inline">\(ATT(d)\)</span> and the causal response (slope) <span class="math inline">\(ACRT(d) = ATT'(d)\)</span> of a continuous dose, comparing dose-<span class="math inline">\(d\)</span> units to a never-treated (dose 0) comparison group via a within-unit before/after change. The dose-response is fit by a B-spline regression; ATT(d) subtracts the comparison mean change and ACRT(d) is the analytic spline derivative. Standard errors come from a unit-level multiplier bootstrap.</p>
+<section id="usage-5" class="level3" data-number="20.6.1">
+<h3 data-number="20.6.1" class="anchored" data-anchor-id="usage-5"><span class="header-section-number">20.6.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_cs_continuous</span>(df, yname, dname, gname, tname, idname, <span class="at">dvals =</span> <span class="cn">NULL</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">degree =</span> <span class="dv">3</span>L, <span class="at">num_knots =</span> <span class="dv">0</span>L, <span class="at">control_group =</span> <span class="st">"nevertreated"</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap_reps =</span> <span class="dv">200</span>L, <span class="at">ci_level =</span> <span class="dv">95</span>, <span class="at">seed =</span> <span class="dv">1</span>L, <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-5" class="level3" data-number="20.6.2">
+<h3 data-number="20.6.2" class="anchored" data-anchor-id="arguments-5"><span class="header-section-number">20.6.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A data.frame / data.table panel.
+</dd>
+<dt><code>yname, dname, gname, tname, idname</code></dt>
+<dd>
+Character column names: outcome, continuous dose, cohort (0 = never-treated; positive = adoption period), time, and unit id.
+</dd>
+<dt><code>dvals</code></dt>
+<dd>
+Numeric dose values at which to report the curve. Default: quantiles 0.1..0.99 of the positive doses.
+</dd>
+<dt><code>degree</code></dt>
+<dd>
+B-spline degree (default 3, cubic).
+</dd>
+<dt><code>num_knots</code></dt>
+<dd>
+Number of interior knots (default 0). Knots are placed at interior quantiles of the positive dose.
+</dd>
+<dt><code>control_group</code></dt>
+<dd>
+Only <code>"nevertreated"</code> (the default) is implemented; another value stops.
+</dd>
+<dt><code>bootstrap_reps</code></dt>
+<dd>
+Multiplier-bootstrap replicates for SEs (default 200; 0 to skip).
+</dd>
+<dt><code>ci_level</code></dt>
+<dd>
+Confidence level in percent (default 95).
+</dd>
+<dt><code>seed</code></dt>
+<dd>
+Bootstrap RNG seed.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical.
+</dd>
+</dl>
+</section>
+<section id="details-4" class="level3" data-number="20.6.3">
+<h3 data-number="20.6.3" class="anchored" data-anchor-id="details-4"><span class="header-section-number">20.6.3</span> Details</h3>
+<p>Native reimplementation: the spline basis uses <strong>splines2</strong> (the same library <strong>contdid</strong> uses, so the basis matches bit-for-bit), but the DiD logic, dose-response and ATT/ACRT extraction are didgpu’s own. Scope: a single treated cohort vs a never-treated comparison (the canonical continuous-DiD design), and only its first treated period is used. On two periods the point estimates are those of <code>contdid::cont_did</code>; with more periods after treatment, <code>contdid</code> averages over all of them.</p>
+</section>
+<section id="value-5" class="level3" data-number="20.6.4">
+<h3 data-number="20.6.4" class="anchored" data-anchor-id="value-5"><span class="header-section-number">20.6.4</span> Value</h3>
+<p>A <code>didgpu_cs_continuous_result</code>: a list with <code>dose</code> (the dvals), <code>att.d</code>, <code>acrt.d</code> (and their SEs / CIs when bootstrapped), <code>overall_att</code>, <code>overall_acrt</code>, and <code>args</code>.</p>
+</section>
+<section id="references-3" class="level3" data-number="20.6.5">
+<h3 data-number="20.6.5" class="anchored" data-anchor-id="references-3"><span class="header-section-number">20.6.5</span> References</h3>
+<p>Callaway, B., Goodman-Bacon, A. &amp; Sant’Anna, P.H.C. (2024). Difference-in-Differences with a Continuous Treatment. NBER WP 32117.</p>
+</section>
+<section id="see-also-1" class="level3" data-number="20.6.6">
+<h3 data-number="20.6.6" class="anchored" data-anchor-id="see-also-1"><span class="header-section-number">20.6.6</span> See also</h3>
+<p><a href="../reference/estimate.html#didgpu-cs"><code>didgpu_cs()</code></a> for the binary staggered estimator.</p>
+</section>
+<section id="examples-5" class="level3" data-number="20.6.7">
+<h3 data-number="20.6.7" class="anchored" data-anchor-id="examples-5"><span class="header-section-number">20.6.7</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"contdid"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>) <span class="sc">&amp;&amp;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">requireNamespace</span>(<span class="st">"splines2"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> contdid<span class="sc">::</span><span class="fu">simulate_contdid_data</span>(<span class="at">n =</span> <span class="dv">400</span>, <span class="at">num_time_periods =</span> <span class="dv">2</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">didgpu_cs_continuous</span>(d, <span class="st">"Y"</span>, <span class="st">"D"</span>, <span class="st">"G"</span>, <span class="st">"time_period"</span>, <span class="st">"id"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>                       <span class="at">degree =</span> <span class="dv">3</span>, <span class="at">num_knots =</span> <span class="dv">2</span>, <span class="at">bootstrap_reps =</span> <span class="dv">0</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-did-continuous" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="didgpu-did-continuous"><span class="header-section-number">20.7</span> <code>didgpu_did_continuous()</code></h2>
+<p><strong>Continuous-treatment DiD with no stayers (de Chaisemartin-D’Haultfoeuille 2024)</strong></p>
+<p>First-difference difference-in-differences for a continuous treatment that changes for (almost) all units, so there are no pure stayers. Estimates the level effect of a dose change, <span class="math inline">\(effect(d) = E[dY|dD=d] - E[dY|dD=0]\)</span>, and the average causal response <span class="math inline">\(ACR(d) = d/dd\,E[dY|dD=d]\)</span>, where <span class="math inline">\(dY, dD\)</span> are each unit’s change from its first to its last period and <span class="math inline">\(E[dY|dD=0]\)</span> is the common trend identified from quasi-stayers (units with <span class="math inline">\(dD \approx 0\)</span>).</p>
+<section id="usage-6" class="level3" data-number="20.7.1">
+<h3 data-number="20.7.1" class="anchored" data-anchor-id="usage-6"><span class="header-section-number">20.7.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_did_continuous</span>(df, outcome, treatment, id, time,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimator =</span> <span class="fu">c</span>(<span class="st">"parametric"</span>, <span class="st">"nonparametric"</span>), <span class="at">degree =</span> <span class="dv">2</span>L, <span class="at">dvals =</span> <span class="cn">NULL</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">bandwidth =</span> <span class="cn">NULL</span>, <span class="at">bootstrap_reps =</span> <span class="dv">200</span>L, <span class="at">ci_level =</span> <span class="dv">95</span>, <span class="at">seed =</span> <span class="dv">1</span>L,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-6" class="level3" data-number="20.7.2">
+<h3 data-number="20.7.2" class="anchored" data-anchor-id="arguments-6"><span class="header-section-number">20.7.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A data.frame / data.table panel.
+</dd>
+<dt><code>outcome, treatment, id, time</code></dt>
+<dd>
+Character column names: outcome, the continuous treatment, unit id, and time.
+</dd>
+<dt><code>estimator</code></dt>
+<dd>
+<code>"parametric"</code> (degree-<code>degree</code> polynomial in dD; sqrt(n)) or <code>"nonparametric"</code> (local-linear in dD; n^(2/5); EXPERIMENTAL). Its confidence intervals do not correct the smoothing bias, which matters most for <code>acr.d</code> where the density of dD is steep: with a quadratic response and normal dD, 800 units and the default bandwidth, <code>acr.d</code> at d = +/-1 was off by 0.07 and its 95% interval covered 89% of the time.
+</dd>
+<dt><code>degree</code></dt>
+<dd>
+Polynomial degree for the parametric estimator (default 2).
+</dd>
+<dt><code>dvals</code></dt>
+<dd>
+Dose-change values at which to report effect(d)/ACR(d). Default: quantiles 0.1..0.9 of the nonzero dD.
+</dd>
+<dt><code>bandwidth</code></dt>
+<dd>
+Local-linear bandwidth (nonparametric). Default: a Silverman-type rule, <code>1.06 * sd(dD) * n^(-1/5)</code>.
+</dd>
+<dt><code>bootstrap_reps</code></dt>
+<dd>
+Bootstrap replicates for SEs (default 200): units are resampled with replacement and the estimator refitted.
+</dd>
+<dt><code>ci_level</code></dt>
+<dd>
+Confidence level in percent (default 95).
+</dd>
+<dt><code>seed</code></dt>
+<dd>
+Bootstrap RNG seed.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical.
+</dd>
+</dl>
+</section>
+<section id="details-5" class="level3" data-number="20.7.3">
+<h3 data-number="20.7.3" class="anchored" data-anchor-id="details-5"><span class="header-section-number">20.7.3</span> Details</h3>
+<p>Two estimators of <span class="math inline">\(E[dY|dD=d]\)</span>: <code>"parametric"</code> fits a degree-<code>degree</code> polynomial in dD by OLS (sqrt(n) rate; the authors’ parametric alternative), while <code>"nonparametric"</code> uses a local-linear (Gaussian-kernel) regression evaluated at each dose with quasi-stayers near it (n^(2/5) rate; slower because it estimates a derivative). Both are validated by simulation (recovering a known dose-response); there is no maintained R reference package to cross-check bit-for-bit, so the nonparametric path in particular is flagged EXPERIMENTAL.</p>
+</section>
+<section id="value-6" class="level3" data-number="20.7.4">
+<h3 data-number="20.7.4" class="anchored" data-anchor-id="value-6"><span class="header-section-number">20.7.4</span> Value</h3>
+<p>A <code>didgpu_did_continuous_result</code>: a list with <code>dose</code> (dvals), <code>effect.d</code>, <code>acr.d</code> (+ SEs/CIs), <code>overall_acr</code>, <code>estimator</code>, and <code>args</code>.</p>
+</section>
+<section id="references-4" class="level3" data-number="20.7.5">
+<h3 data-number="20.7.5" class="anchored" data-anchor-id="references-4"><span class="header-section-number">20.7.5</span> References</h3>
+<p>de Chaisemartin, C., D’Haultfoeuille, X., Pasquier, F. &amp; Vazquez-Bare, G. (2024). Difference-in-Differences Estimators for Treatments Continuously Distributed at Every Period.</p>
+</section>
+<section id="see-also-2" class="level3" data-number="20.7.6">
+<h3 data-number="20.7.6" class="anchored" data-anchor-id="see-also-2"><span class="header-section-number">20.7.6</span> See also</h3>
+<p><a href="../reference/estimate.html#didgpu-cs-continuous"><code>didgpu_cs_continuous()</code></a> (Callaway et al. 2024 dose-response); <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> with <code>continuous=</code> for the DIDmultiplegtDYN-equivalent parametric continuous estimator in the dynamic framework.</p>
+</section>
+<section id="examples-6" class="level3" data-number="20.7.7">
+<h3 data-number="20.7.7" class="anchored" data-anchor-id="examples-6"><span class="header-section-number">20.7.7</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>); nU <span class="ot">&lt;-</span> <span class="dv">800</span>L</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>dD <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(nU, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>dY <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> dD <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> dD<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(nU, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">rep</span>(<span class="fu">seq_len</span>(nU), <span class="at">each =</span> <span class="dv">2</span>L),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">t =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, nU),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">D =</span> <span class="fu">as.numeric</span>(<span class="fu">rbind</span>(<span class="dv">0</span>, dD)),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Y =</span> <span class="fu">as.numeric</span>(<span class="fu">rbind</span>(<span class="dv">0</span>, dY)))</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_did_continuous</span>(df, <span class="st">"Y"</span>, <span class="st">"D"</span>, <span class="st">"id"</span>, <span class="st">"t"</span>, <span class="at">estimator =</span> <span class="st">"parametric"</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                      <span class="at">degree =</span> <span class="dv">2</span>, <span class="at">bootstrap_reps =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-twfe" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="didgpu-twfe"><span class="header-section-number">20.8</span> <code>didgpu_twfe()</code></h2>
+<p><strong>Naive two-way fixed-effects (TWFE) dynamic event study</strong></p>
+<p>Fits the distributed-lag TWFE specification with unit and time fixed effects and cluster-robust standard errors. Intended as the “naive” baseline to report next to the bias-robust estimators <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> and <a href="../reference/estimate.html#didgpu-cs"><code>didgpu_cs()</code></a>.</p>
+<section id="usage-7" class="level3" data-number="20.8.1">
+<h3 data-number="20.8.1" class="anchored" data-anchor-id="usage-7"><span class="header-section-number">20.8.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_twfe</span>(df, outcome, group, time, treatment, <span class="at">effects =</span> <span class="dv">1</span>L,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">placebo =</span> <span class="dv">0</span>L, <span class="at">cluster =</span> <span class="cn">NULL</span>, <span class="at">tol =</span> <span class="fl">1e-10</span>, <span class="at">max_iter =</span> <span class="dv">1000</span>L,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-7" class="level3" data-number="20.8.2">
+<h3 data-number="20.8.2" class="anchored" data-anchor-id="arguments-7"><span class="header-section-number">20.8.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A data.frame / data.table panel.
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Character column names: the outcome, unit id, time id, and (binary, possibly non-absorbing) treatment indicator.
+</dd>
+<dt><code>effects</code></dt>
+<dd>
+Integer &gt;= 1. Number of post/contemporaneous lag terms (Effect_1 = contemporaneous, Effect_k = lag k-1).
+</dd>
+<dt><code>placebo</code></dt>
+<dd>
+Integer &gt;= 0. Number of lead terms (Placebo_j = lead j), the pre-trend / anticipation checks.
+</dd>
+<dt><code>cluster</code></dt>
+<dd>
+Optional character column name to cluster SEs on. Defaults to <code>group</code>.
+</dd>
+<dt><code>tol</code></dt>
+<dd>
+Convergence tolerance for the iterative two-way fixed-effect demeaning. Default <code>1e-10</code>.
+</dd>
+<dt><code>max_iter</code></dt>
+<dd>
+Max demeaning iterations. Default <code>1000</code>.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical.
+</dd>
+</dl>
+</section>
+<section id="details-6" class="level3" data-number="20.8.3">
+<h3 data-number="20.8.3" class="anchored" data-anchor-id="details-6"><span class="header-section-number">20.8.3</span> Details</h3>
+<p>The fixed effects are absorbed by iterative two-way demeaning (cost scales with observations, not units), so the estimator stays fast on large panels where building unit/time dummy matrices would be impractical. Point estimates equal <code>lm()</code> on the dummy specification to numerical precision (the demeaning runs to <code>tol</code>); the <code>Effect_k</code> / <code>Placebo_j</code> output mirrors <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> so the bias-prone TWFE estimate sits next to the robust one. TWFE is biased under heterogeneous/dynamic effects; see <a href="../reference/estimate.html#didgpu-bacon"><code>didgpu_bacon()</code></a> for the Goodman-Bacon decomposition of that bias.</p>
+<p>Two choices differ from regressing on leads and lags with ‘fixest’. A treatment lead or lag that is not in the data, because it falls outside the panel or in a gap, counts as untreated; ‘fixest’ would drop the row. This keeps every observation, but it is wrong for a treated unit whose neighbouring period is missing. And the standard errors count the group fixed effects as estimated parameters, and units seen only once as observations, which makes them slightly larger than the default of ‘fixest’.</p>
+</section>
+<section id="value-7" class="level3" data-number="20.8.4">
+<h3 data-number="20.8.4" class="anchored" data-anchor-id="value-7"><span class="header-section-number">20.8.4</span> Value</h3>
+<p>An object of class <code>didgpu_twfe_result</code>: a list with <code>coef</code> (named vector), <code>results</code> (with <code>Effects</code> and <code>Placebos</code> matrices: Estimate / SE / LB.CI / UB.CI / N), and <code>args</code>.</p>
+</section>
+<section id="see-also-3" class="level3" data-number="20.8.5">
+<h3 data-number="20.8.5" class="anchored" data-anchor-id="see-also-3"><span class="header-section-number">20.8.5</span> See also</h3>
+<p><a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> and <a href="../reference/estimate.html#didgpu-cs"><code>didgpu_cs()</code></a> for the heterogeneity-robust estimators; <a href="../reference/estimate.html#didgpu-bacon"><code>didgpu_bacon()</code></a> for the bias decomposition.</p>
+</section>
+<section id="examples-7" class="level3" data-number="20.8.6">
+<h3 data-number="20.8.6" class="anchored" data-anchor-id="examples-7"><span class="header-section-number">20.8.6</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">60</span>L, <span class="at">n_periods =</span> <span class="dv">10</span>L,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>), <span class="at">seed =</span> <span class="dv">17</span>L)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu_twfe</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">effects =</span> <span class="dv">3</span>L, <span class="at">placebo =</span> <span class="dv">2</span>L, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-freyaldenhoven" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="didgpu-freyaldenhoven"><span class="header-section-number">20.9</span> <code>didgpu_freyaldenhoven()</code></h2>
+<p><strong>Freyaldenhoven-Hansen-Shapiro (2019) pre-event proxy event study</strong></p>
+<p>Panel event-study estimator that uses an auxiliary covariate (a “proxy” affected by the confound but not the policy) to correct for confounding pre-trends. <code>estimator = "OLS"</code> is the plain two-way FE event study; <code>estimator = "FHS"</code> adds the proxy as an endogenous regressor and instruments it (2SLS) with a far policy lead, purging the confound. Reimplements <code>eventstudyr::EventStudy</code>’s first-difference parameterization, so the event-study coefficients match that reference.</p>
+<section id="usage-8" class="level3" data-number="20.9.1">
+<h3 data-number="20.9.1" class="anchored" data-anchor-id="usage-8"><span class="header-section-number">20.9.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_freyaldenhoven</span>(df, outcome, policy, id, time,</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimator =</span> <span class="fu">c</span>(<span class="st">"OLS"</span>, <span class="st">"FHS"</span>), <span class="at">proxy =</span> <span class="cn">NULL</span>, <span class="at">proxyIV =</span> <span class="cn">NULL</span>, <span class="at">pre =</span> <span class="dv">0</span>L,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">post =</span> <span class="dv">1</span>L, <span class="at">overidpre =</span> pre <span class="sc">+</span> post, <span class="at">overidpost =</span> <span class="dv">1</span>L,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">normalize =</span> <span class="sc">-</span>(pre <span class="sc">+</span> <span class="dv">1</span>L), <span class="at">anticipation_effects_normalization =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">kernel =</span> <span class="fu">c</span>(<span class="st">"estimatr"</span>, <span class="st">"fixest"</span>), <span class="at">cluster =</span> <span class="cn">NULL</span>, <span class="at">tol =</span> <span class="fl">1e-10</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">max_iter =</span> <span class="dv">1000</span>L, <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-8" class="level3" data-number="20.9.2">
+<h3 data-number="20.9.2" class="anchored" data-anchor-id="arguments-8"><span class="header-section-number">20.9.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A data.frame / data.table panel.
+</dd>
+<dt><code>outcome, policy, id, time</code></dt>
+<dd>
+Character column names: outcome, the (binary or continuous) policy variable, unit id, and integer time.
+</dd>
+<dt><code>estimator</code></dt>
+<dd>
+<code>"OLS"</code> (default) or <code>"FHS"</code>.
+</dd>
+<dt><code>proxy</code></dt>
+<dd>
+For <code>"FHS"</code>, the character name of the proxy covariate.
+</dd>
+<dt><code>proxyIV</code></dt>
+<dd>
+For <code>"FHS"</code>, the instrument column. Default: the first-differenced policy lead with the strongest first-stage F.
+</dd>
+<dt><code>pre, post</code></dt>
+<dd>
+Non-negative integers: anticipation leads (<code>pre</code>) and dynamic lags (<code>post</code>).
+</dd>
+<dt><code>overidpre, overidpost</code></dt>
+<dd>
+Extra leads/lags (over-identification / endpoints). Defaults mirror eventstudyr (<code>overidpost = 1</code>, <code>overidpre = pre + post</code>).
+</dd>
+<dt><code>normalize</code></dt>
+<dd>
+Event-time coefficient to omit (normalized to 0). Default <code>-(pre + 1)</code>.
+</dd>
+<dt><code>anticipation_effects_normalization</code></dt>
+<dd>
+As in eventstudyr: with anticipation leads (<code>pre &gt; 0</code>) and <code>normalize = -1</code>, normalize the coefficient at <code>-(pre + 1)</code> instead, with a warning. <code>FALSE</code> keeps -1.
+</dd>
+<dt><code>kernel</code></dt>
+<dd>
+As eventstudyr’s <code>kernel</code>: <code>"estimatr"</code> (its current default) or <code>"fixest"</code>. The estimates are the same; for FHS the standard errors differ by about 1.5%, because eventstudyr’s fixest fit does not count the unit fixed effects (nested in the clusters) in its small-sample correction. OLS standard errors are the same with either.
+</dd>
+<dt><code>cluster</code></dt>
+<dd>
+Optional unit-level cluster column for SEs. Defaults to <code>id</code>.
+</dd>
+<dt><code>tol, max_iter</code></dt>
+<dd>
+Two-way demeaning controls.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical.
+</dd>
+</dl>
+</section>
+<section id="details-7" class="level3" data-number="20.9.3">
+<h3 data-number="20.9.3" class="anchored" data-anchor-id="details-7"><span class="header-section-number">20.9.3</span> Details</h3>
+<p>Two cases differ from eventstudyr 1.2.1 on purpose, where eventstudyr has a slip: with no leads (<code>pre = overidpre = 0</code>) and <code>post + overidpost = 1</code> it builds its lags from <code>1:0</code> and adds a duplicate lead and an extra lag to the model; and when it picks <code>proxyIV</code> itself it looks only for columns named <code>z_fd_lead*</code>, so with a policy not named <code>z</code> it stops. didgpu fits the documented model in both.</p>
+</section>
+<section id="value-8" class="level3" data-number="20.9.4">
+<h3 data-number="20.9.4" class="anchored" data-anchor-id="value-8"><span class="header-section-number">20.9.4</span> Value</h3>
+<p>A <code>didgpu_freyaldenhoven_result</code>: a list with <code>coefficients</code> (a matrix: Estimate / SE / LB.CI / UB.CI per event-study term, plus the proxy for FHS), <code>estimator</code>, <code>proxyIV</code>, and <code>args</code>.</p>
+</section>
+<section id="references-5" class="level3" data-number="20.9.5">
+<h3 data-number="20.9.5" class="anchored" data-anchor-id="references-5"><span class="header-section-number">20.9.5</span> References</h3>
+<p>Freyaldenhoven, S., Hansen, C. &amp; Shapiro, J.M. (2019). Pre-event Trends in the Panel Event-Study Design. <em>American Economic Review</em> 109(9): 3307-3338.</p>
+</section>
+<section id="examples-8" class="level3" data-number="20.9.6">
+<h3 data-number="20.9.6" class="anchored" data-anchor-id="examples-8"><span class="header-section-number">20.9.6</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"eventstudyr"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> eventstudyr<span class="sc">::</span>example_data</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">didgpu_freyaldenhoven</span>(d, <span class="st">"y_base"</span>, <span class="st">"z"</span>, <span class="st">"id"</span>, <span class="st">"t"</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>                        <span class="at">estimator =</span> <span class="st">"FHS"</span>, <span class="at">proxy =</span> <span class="st">"x_r"</span>, <span class="at">pre =</span> <span class="dv">0</span>, <span class="at">post =</span> <span class="dv">3</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-bacon" class="level2" data-number="20.10">
+<h2 data-number="20.10" class="anchored" data-anchor-id="didgpu-bacon"><span class="header-section-number">20.10</span> <code>didgpu_bacon()</code></h2>
+<p><strong>Goodman-Bacon decomposition of the TWFE DiD estimator</strong></p>
+<p>Decomposes the static two-way fixed-effects DiD coefficient into the weighted average of all 2x2 timing-group comparisons (Goodman-Bacon 2021). The headline diagnostic is the total weight placed on “forbidden” comparisons that use already-treated units as controls – the source of TWFE bias under heterogeneous, dynamic treatment effects. Pair it with <a href="../reference/estimate.html#didgpu-twfe"><code>didgpu_twfe()</code></a> (the estimate) and <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> / <a href="../reference/estimate.html#didgpu-cs"><code>didgpu_cs()</code></a> (robust alternatives).</p>
+<section id="usage-9" class="level3" data-number="20.10.1">
+<h3 data-number="20.10.1" class="anchored" data-anchor-id="usage-9"><span class="header-section-number">20.10.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_bacon</span>(df, outcome, group, time, treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-9" class="level3" data-number="20.10.2">
+<h3 data-number="20.10.2" class="anchored" data-anchor-id="arguments-9"><span class="header-section-number">20.10.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A data.frame / data.table panel.
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Character column names: outcome, unit id, time id, and the binary 0/1 absorbing treatment indicator.
+</dd>
+</dl>
+</section>
+<section id="details-8" class="level3" data-number="20.10.3">
+<h3 data-number="20.10.3" class="anchored" data-anchor-id="details-8"><span class="header-section-number">20.10.3</span> Details</h3>
+<p>Scope: a <strong>balanced</strong> panel with a <strong>binary, absorbing</strong> (staggered-adoption) treatment – the canonical Goodman-Bacon case. Always-treated units (treated in the first period, no pre-period) only serve as controls, in the “Later vs Always Treated” comparisons, as in ‘bacondecomp’. For unbalanced panels, treatment that switches off, or continuous treatment, use <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a>.</p>
+</section>
+<section id="value-9" class="level3" data-number="20.10.4">
+<h3 data-number="20.10.4" class="anchored" data-anchor-id="value-9"><span class="header-section-number">20.10.4</span> Value</h3>
+<p>A <a href="../reference/estimate.html#didgpu-bacon"><code>didgpu_bacon</code></a> object: a list with <code>beta_twfe</code> (the static TWFE DiD coefficient on the decomposition sample), <code>comparisons</code> (a data.frame: <code>type</code>, <code>treated</code>, <code>control</code> timing values, <code>estimate</code>, <code>weight</code>), <code>summary</code> (per-type total weight and weighted-average 2x2 estimate), <code>forbidden_weight</code> (total weight on already-treated-control comparisons, always-treated ones included), <code>n_always_treated</code> (number of always-treated units), <code>beta_check</code> (the weighted sum of the 2x2s, equal to <code>beta_twfe</code>), <code>n_units</code>, <code>n_periods</code> and <code>has_never_treated</code>.</p>
+</section>
+<section id="see-also-4" class="level3" data-number="20.10.5">
+<h3 data-number="20.10.5" class="anchored" data-anchor-id="see-also-4"><span class="header-section-number">20.10.5</span> See also</h3>
+<p><a href="../reference/estimate.html#didgpu-twfe"><code>didgpu_twfe()</code></a>, <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a>, <a href="../reference/estimate.html#didgpu-cs"><code>didgpu_cs()</code></a>.</p>
+</section>
+<section id="examples-9" class="level3" data-number="20.10.6">
+<h3 data-number="20.10.6" class="anchored" data-anchor-id="examples-9"><span class="header-section-number">20.10.6</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">80</span>L, <span class="at">n_periods =</span> <span class="dv">12</span>L,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>                           <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>), <span class="at">seed =</span> <span class="dv">7</span>L)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>p<span class="sc">$</span>D <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(p<span class="sc">$</span>D <span class="sc">&gt;=</span> <span class="fl">0.5</span>)            <span class="co"># binary staggered treatment</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>bd <span class="ot">&lt;-</span> <span class="fu">didgpu_bacon</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>bd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-by" class="level2" data-number="20.11">
+<h2 data-number="20.11" class="anchored" data-anchor-id="didgpu-by"><span class="header-section-number">20.11</span> <code>didgpu_by()</code></h2>
+<p><strong>Estimate didgpu separately for each level of a grouping variable</strong></p>
+<p>Wrapper that splits the panel by the unique values of <code>by_var</code> and runs <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> on each subset, returning a named list of <code>didgpu_result</code> objects. All other arguments are forwarded identically to each per-level call.</p>
+<section id="usage-10" class="level3" data-number="20.11.1">
+<h3 data-number="20.11.1" class="anchored" data-anchor-id="usage-10"><span class="header-section-number">20.11.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_by</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  df,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  by_var,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  outcome,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  group,</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  time,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  treatment,</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  ...,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">checkpoint_dir =</span> <span class="cn">NULL</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">TRUE</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-10" class="level3" data-number="20.11.2">
+<h3 data-number="20.11.2" class="anchored" data-anchor-id="arguments-10"><span class="header-section-number">20.11.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A panel data.frame.
+</dd>
+<dt><code>by_var</code></dt>
+<dd>
+Character. Name of the grouping column. Each row in <code>df</code> must have exactly one value of this column. Levels must be coercible to character (used as subgroup labels and as subdirectory names under <code>checkpoint_dir</code>, if set).
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Forwarded to <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a>.
+</dd>
+<dt><code>...</code></dt>
+<dd>
+Additional arguments forwarded to <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> (e.g. <code>effects</code>, <code>placebo</code>, <code>bootstrap_reps</code>, <code>normalized</code>).
+</dd>
+<dt><code>checkpoint_dir</code></dt>
+<dd>
+If non-NULL, each subgroup writes into a subdirectory of this path named after the level.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical. Print one line per subgroup as it starts.
+</dd>
+</dl>
+</section>
+<section id="details-9" class="level3" data-number="20.11.3">
+<h3 data-number="20.11.3" class="anchored" data-anchor-id="details-9"><span class="header-section-number">20.11.3</span> Details</h3>
+<p>If <code>checkpoint_dir</code> is supplied, each subgroup writes into <code>checkpoint_dir/&lt;level&gt;/</code>. Resume works the same way as a normal <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> call inside each subgroup directory.</p>
+</section>
+<section id="value-10" class="level3" data-number="20.11.4">
+<h3 data-number="20.11.4" class="anchored" data-anchor-id="value-10"><span class="header-section-number">20.11.4</span> Value</h3>
+<p>An object of class <code>didgpu_by_result</code> — a named list of <code>didgpu_result</code> objects, one per subgroup, plus an attribute <code>by_var</code> recording the grouping column name.</p>
+</section>
+<section id="examples-10" class="level3" data-number="20.11.5">
+<h3 data-number="20.11.5" class="anchored" data-anchor-id="examples-10"><span class="header-section-number">20.11.5</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">40</span>L, <span class="at">n_periods =</span> <span class="dv">10</span>L,</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">seed =</span> <span class="dv">17</span>L)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>p<span class="sc">$</span>region <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(p<span class="sc">$</span>unit <span class="sc">%%</span> <span class="dv">2</span>L <span class="sc">==</span> <span class="dv">0</span>L, <span class="st">"north"</span>, <span class="st">"south"</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>fit_by <span class="ot">&lt;-</span> <span class="fu">didgpu_by</span>(p, <span class="st">"region"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>                     <span class="at">outcome =</span> <span class="st">"Y"</span>, <span class="at">group =</span> <span class="st">"unit"</span>,</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>                     <span class="at">time =</span> <span class="st">"period"</span>, <span class="at">treatment =</span> <span class="st">"D"</span>,</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>                     <span class="at">effects =</span> <span class="dv">2</span>L, <span class="at">bootstrap_reps =</span> <span class="dv">0</span>L,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>                     <span class="at">backend =</span> <span class="st">"r"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(fit_by)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-by-path" class="level2" data-number="20.12">
+<h2 data-number="20.12" class="anchored" data-anchor-id="didgpu-by-path"><span class="header-section-number">20.12</span> <code>didgpu_by_path()</code></h2>
+<p><strong>Run didgpu separately per treatment trajectory</strong></p>
+<p>Wrapper: calls <a href="../reference/estimate.html#didgpu-compute-paths"><code>didgpu_compute_paths()</code></a> to add a <code>path</code> column to the panel, then runs <a href="../reference/estimate.html#didgpu-by"><code>didgpu_by(df, by_var = "path", ...)</code></a> on the result. Subgroups (rows with <code>path = NA</code> because they’re not in <code>top_n</code>) are dropped before estimation.</p>
+<section id="usage-11" class="level3" data-number="20.12.1">
+<h3 data-number="20.12.1" class="anchored" data-anchor-id="usage-11"><span class="header-section-number">20.12.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_by_path</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  df,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  outcome,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  group,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  time,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  treatment,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">effects =</span> <span class="dv">1</span>L,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">top_n =</span> <span class="cn">NULL</span>,</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  ...,</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">checkpoint_dir =</span> <span class="cn">NULL</span>,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">TRUE</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-11" class="level3" data-number="20.12.2">
+<h3 data-number="20.12.2" class="anchored" data-anchor-id="arguments-11"><span class="header-section-number">20.12.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A panel data.frame.
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Column names (we only need them to compute F_g consistently with <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a>).
+</dd>
+<dt><code>effects</code></dt>
+<dd>
+Integer. Number of post-switch periods to encode in the path (i.e.&nbsp;the path string has length <code>effects + 1</code>).
+</dd>
+<dt><code>top_n</code></dt>
+<dd>
+Integer or NULL. If non-NULL, keep only the <code>top_n</code> most-common paths; groups with rarer paths are tagged with <code>NA_character_</code> for the path column. NULL = keep every distinct path.
+</dd>
+<dt><code>...</code></dt>
+<dd>
+Additional arguments forwarded to <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> (e.g. <code>placebo</code>, <code>bootstrap_reps</code>, <code>normalized</code>).
+</dd>
+<dt><code>checkpoint_dir</code></dt>
+<dd>
+If non-NULL, each subgroup writes into a subdirectory of this path named after the path string.
+</dd>
+<dt><code>verbose</code></dt>
+<dd>
+Logical. Print one line per subgroup as it starts.
+</dd>
+</dl>
+</section>
+<section id="value-11" class="level3" data-number="20.12.3">
+<h3 data-number="20.12.3" class="anchored" data-anchor-id="value-11"><span class="header-section-number">20.12.3</span> Value</h3>
+<p>A <code>didgpu_by_result</code>: named list of <code>didgpu_result</code> objects, one per path.</p>
+</section>
+<section id="examples-11" class="level3" data-number="20.12.4">
+<h3 data-number="20.12.4" class="anchored" data-anchor-id="examples-11"><span class="header-section-number">20.12.4</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">100</span>L, <span class="at">n_periods =</span> <span class="dv">12</span>L,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>),</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">seed =</span> <span class="dv">17</span>L)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>fit_by_path <span class="ot">&lt;-</span> <span class="fu">didgpu_by_path</span>(</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  p, <span class="at">outcome =</span> <span class="st">"Y"</span>, <span class="at">group =</span> <span class="st">"unit"</span>, <span class="at">time =</span> <span class="st">"period"</span>, <span class="at">treatment =</span> <span class="st">"D"</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">effects =</span> <span class="dv">2</span>L, <span class="at">top_n =</span> <span class="dv">3</span>L,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap_reps =</span> <span class="dv">0</span>L, <span class="at">backend =</span> <span class="st">"r"</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(fit_by_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="didgpu-compute-paths" class="level2" data-number="20.13">
+<h2 data-number="20.13" class="anchored" data-anchor-id="didgpu-compute-paths"><span class="header-section-number">20.13</span> <code>didgpu_compute_paths()</code></h2>
+<p><strong>Add a per-group treatment-trajectory column to a panel</strong></p>
+<p>For each group, builds a comma-separated string of the treatment values observed at (F_g - 1, F_g, F_g + 1, …, F_g + effects - 1): the baseline period plus the first <code>effects</code> post-switch periods. Groups with no switch (<code>F_g &gt; T_max</code>) get the path <code>"no_switch"</code>.</p>
+<section id="usage-12" class="level3" data-number="20.13.1">
+<h3 data-number="20.13.1" class="anchored" data-anchor-id="usage-12"><span class="header-section-number">20.13.1</span> Usage</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_compute_paths</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  df,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  outcome,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  group,</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  time,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  treatment,</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">effects =</span> <span class="dv">1</span>L,</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">top_n =</span> <span class="cn">NULL</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="arguments-12" class="level3" data-number="20.13.2">
+<h3 data-number="20.13.2" class="anchored" data-anchor-id="arguments-12"><span class="header-section-number">20.13.2</span> Arguments</h3>
+<dl>
+<dt><code>df</code></dt>
+<dd>
+A panel data.frame.
+</dd>
+<dt><code>outcome, group, time, treatment</code></dt>
+<dd>
+Column names (we only need them to compute F_g consistently with <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a>).
+</dd>
+<dt><code>effects</code></dt>
+<dd>
+Integer. Number of post-switch periods to encode in the path (i.e.&nbsp;the path string has length <code>effects + 1</code>).
+</dd>
+<dt><code>top_n</code></dt>
+<dd>
+Integer or NULL. If non-NULL, keep only the <code>top_n</code> most-common paths; groups with rarer paths are tagged with <code>NA_character_</code> for the path column. NULL = keep every distinct path.
+</dd>
+</dl>
+</section>
+<section id="details-10" class="level3" data-number="20.13.3">
+<h3 data-number="20.13.3" class="anchored" data-anchor-id="details-10"><span class="header-section-number">20.13.3</span> Details</h3>
+<p>Use the resulting <code>path</code> column as a <code>by_var</code> to estimate treatment effects separately per trajectory (e.g.&nbsp;via <a href="../reference/estimate.html#didgpu-by"><code>didgpu_by()</code></a>).</p>
+</section>
+<section id="value-12" class="level3" data-number="20.13.4">
+<h3 data-number="20.13.4" class="anchored" data-anchor-id="value-12"><span class="header-section-number">20.13.4</span> Value</h3>
+<p>The input data.frame with a new column <code>path</code> of type character, its rows sorted by group and time (so do not <code>cbind()</code> the column onto the unsorted input). Groups with no observed treatment in the path’s periods get <code>"no_obs"</code>; with <code>top_n</code>, the groups outside the <code>top_n</code> most common paths (<code>"no_switch"</code> counts as one) get <code>NA</code>.</p>
+</section>
+<section id="examples-12" class="level3" data-number="20.13.5">
+<h3 data-number="20.13.5" class="anchored" data-anchor-id="examples-12"><span class="header-section-number">20.13.5</span> Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">60</span>L, <span class="at">n_periods =</span> <span class="dv">12</span>L,</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>),</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">seed =</span> <span class="dv">17</span>L)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">&lt;-</span> <span class="fu">didgpu_compute_paths</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>                             <span class="at">effects =</span> <span class="dv">2</span>L)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(aug<span class="sc">$</span>path, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+// "Copy page as Markdown": copies this page's content for pasting into an
+// editor or an AI assistant. Uses the page's .llms.md file when the site has
+// one, and otherwise converts the rendered page.
+(function () {
+  function txt(n) { return (n.textContent || "").replace(/\s+/g, " ").trim(); }
+  function inline(n) {
+    var out = "";
+    n.childNodes.forEach(function (c) {
+      if (c.nodeType === 3) { out += c.textContent.replace(/\s+/g, " "); return; }
+      if (c.nodeType !== 1) return;
+      var t = c.tagName;
+      if (t === "CODE") out += "`" + c.textContent + "`";
+      else if (t === "A") { var h = c.getAttribute("href") || ""; var s = inline(c);
+        out += (h && !h.startsWith("#") && s) ? "[" + s + "](" + new URL(h, location.href).href + ")" : s; }
+      else if (t === "STRONG" || t === "B") out += "**" + inline(c) + "**";
+      else if (t === "EM" || t === "I") out += "*" + inline(c) + "*";
+      else if (c.classList.contains("math")) out += c.textContent;
+      else if (t !== "BUTTON" && t !== "SCRIPT") out += inline(c);
+    });
+    return out;
+  }
+  function block(n, out) {
+    n.childNodes.forEach(function (c) {
+      if (c.nodeType !== 1) return;
+      var t = c.tagName;
+      if (c.matches(".didgpu-copy-md, script, style, nav, .anchorjs-link, .code-copy-button")) return;
+      if (/^H[1-6]$/.test(t)) {
+        var h = c.cloneNode(true); h.querySelectorAll(".header-section-number, .anchorjs-link").forEach(function (x) { x.remove(); });
+        out.push("#".repeat(+t[1]) + " " + txt(h)); out.push("");
+      }
+      else if (t === "P") { out.push(inline(c).trim()); out.push(""); }
+      else if (t === "PRE") {
+        var lang = c.classList.contains("r") || c.querySelector(".r") ? "r" : "";
+        out.push("```" + lang); out.push(c.textContent.replace(/\n$/, "")); out.push("```"); out.push("");
+      }
+      else if (t === "UL" || t === "OL") {
+        var i = 0;
+        c.querySelectorAll(":scope > li").forEach(function (li) { i++; out.push((t === "OL" ? i + ". " : "- ") + inline(li).trim()); });
+        out.push("");
+      }
+      else if (t === "TABLE") {
+        var rows = Array.from(c.querySelectorAll("tr")).map(function (r) {
+          return "| " + Array.from(r.children).map(function (td) { return inline(td).trim().replace(/\|/g, "\\|"); }).join(" | ") + " |";
+        });
+        if (rows.length) { var k = c.querySelector("tr").children.length;
+          rows.splice(1, 0, "|" + " --- |".repeat(k)); out.push(rows.join("\n")); out.push(""); }
+      }
+      else if (t === "IMG") { out.push("![" + (c.getAttribute("alt") || "") + "](" + c.src + ")"); out.push(""); }
+      else block(c, out);
+    });
+  }
+  function pageMarkdown() {
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    var out = ["Source: " + location.href, ""];
+    block(main, out);
+    return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  }
+  function copy(text, btn, status) {
+    var done = function () { status.textContent = "Copied"; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy page as Markdown"; status.textContent = ""; }, 2000); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+    else { fallback(text); done(); }
+  }
+  function fallback(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var host = document.querySelector("#quarto-margin-sidebar") || document.querySelector("main");
+    if (!host) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "didgpu-copy-md"; btn.textContent = "Copy page as Markdown";
+    var status = document.createElement("span"); status.className = "visually-hidden"; status.setAttribute("aria-live", "polite");
+    btn.addEventListener("click", function () {
+      var mdUrl = location.pathname.replace(/\/$/, "/index.html").replace(/\.html$/, ".llms.md");
+      fetch(mdUrl).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) { copy(t, btn, status); })
+        .catch(function () { copy(pageMarkdown(), btn, status); });
+    });
+    var wrap = document.createElement("div"); wrap.appendChild(btn); wrap.appendChild(status);
+    if (host.id === "quarto-margin-sidebar") host.insertBefore(wrap, host.firstChild); else host.appendChild(wrap);
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/didgpu\.joshuadammons\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../reference/index.html" class="pagination-link" aria-label="Function reference">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../reference/results.html" class="pagination-link" aria-label="Results and plots">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/reference/estimate.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

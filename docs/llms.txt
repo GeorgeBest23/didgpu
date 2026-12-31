@@ -1,0 +1,31 @@
+# didgpu
+
+> R package for difference-in-differences: six published estimators behind one interface, checked against their reference packages.
+
+## Pages
+
+- [didgpu](https://didgpu.joshuadammons.com/index.html)
+- [Installation](https://didgpu.joshuadammons.com/chapters/01-installation.html)
+- [Quick start](https://didgpu.joshuadammons.com/chapters/02-quickstart.html)
+- [Key terms](https://didgpu.joshuadammons.com/chapters/02a-key-terms.html)
+- [Choosing an estimator](https://didgpu.joshuadammons.com/chapters/02b-choosing-estimator.html)
+- [Dynamic DiD: didgpu()](https://didgpu.joshuadammons.com/chapters/03-dynamic-did.html)
+- [Callaway-Sant'Anna: didgpu_cs()](https://didgpu.joshuadammons.com/chapters/04-callaway-santanna.html)
+- [Counterfactual estimators: didgpu_fect()](https://didgpu.joshuadammons.com/chapters/05-fect-ifect-mc.html)
+- [Instantaneous effects: didgpu_did_static()](https://didgpu.joshuadammons.com/chapters/06-static-did.html)
+- [Continuous treatments](https://didgpu.joshuadammons.com/chapters/07-continuous-treatment.html)
+- [GPU and performance](https://didgpu.joshuadammons.com/chapters/08-gpu-and-performance.html)
+- [Sensitivity analysis](https://didgpu.joshuadammons.com/chapters/09-sensitivity-honestdid.html)
+- [Reproducibility and checkpointing](https://didgpu.joshuadammons.com/chapters/10-reproducibility-checkpointing.html)
+- [Standard errors, bootstraps and clustering](https://didgpu.joshuadammons.com/chapters/11-bootstrap-and-clustering.html)
+- [Agreement with the reference packages](https://didgpu.joshuadammons.com/chapters/12a-verification.html)
+- [Methodology notes](https://didgpu.joshuadammons.com/chapters/12-methodology.html)
+- [FAQ](https://didgpu.joshuadammons.com/chapters/13-faq.html)
+- [Changelog](https://didgpu.joshuadammons.com/chapters/14-changelog.html)
+- [Function reference](https://didgpu.joshuadammons.com/reference/index.html)
+- [Estimators](https://didgpu.joshuadammons.com/reference/estimate.html)
+- [Results and plots](https://didgpu.joshuadammons.com/reference/results.html)
+- [Tests, sensitivity and comparisons](https://didgpu.joshuadammons.com/reference/diagnostics-and-sensitivity.html)
+- [Checkpoints](https://didgpu.joshuadammons.com/reference/checkpoints.html)
+- [Data and planning](https://didgpu.joshuadammons.com/reference/data.html)
+- [Backends and GPU](https://didgpu.joshuadammons.com/reference/backends.html)
