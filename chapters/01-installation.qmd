@@ -14,9 +14,9 @@ the development version or the optional CUDA backend.
 | Changes not yet on CRAN | r-universe (below) |
 | The CUDA backend, with an NVIDIA GPU | From source with the CUDA Toolkit (below) |
 
-Most users do not need the CUDA backend. It speeds up two jobs: the bootstrap
-of `didgpu_cs()`, and matrix completion in `didgpu_fect()` on very large
-panels. Everything else runs about as fast on the CPU, and some of it faster.
+Most users do not need the CUDA backend. It speeds up one job, the bootstrap
+of `didgpu_cs()`. Everything else runs about as fast on the CPU, and some of
+it faster; `didgpu_fect()` always runs on the CPU.
 The measured times are in [GPU and performance](08-gpu-and-performance.qmd).
 
 ## Prerequisites

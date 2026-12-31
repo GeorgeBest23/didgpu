@@ -9,6 +9,25 @@ at different times, and which identifying assumption you are prepared to
 defend. This chapter goes through those questions. The table at the end
 summarizes the answers.
 
+## Decision table
+
+Find the row that matches your treatment, then check that you can defend the
+assumption in the third column.
+
+| Treatment | Switches on and off? | Main assumption | Use |
+|---|---|---|---|
+| Binary, starts at different dates, stays on | No | Parallel trends | `didgpu()` for effects by time since treatment; `didgpu_cs()` for effects by cohort and period, or covariates through IPW or DR |
+| Binary | Yes | Parallel trends; effects may build up over time | `didgpu()` |
+| Binary | Yes | Parallel trends; no dynamic effects | `didgpu_did_static()` |
+| Binary | Yes or no | Untreated outcomes follow a fixed effects or factor model | `didgpu_fect()` |
+| Takes several values | Yes or no | Parallel trends | `didgpu()` |
+| Continuous, changes at different dates <!-- REVIEW: didgpu(continuous = 1) with staggered dose changes; confirm with Josh --> | Yes or no | Parallel trends | `didgpu(continuous = 1)` |
+| Continuous dose, one cohort, plus untreated units | No | Parallel trends; strong parallel trends for slopes | `didgpu_cs_continuous()` |
+| Continuous, every unit's dose changes | Changes for all | Parallel trends; some units' doses barely change | `didgpu_did_continuous()` |
+
+<!-- REVIEW: the "Switches on and off" column for didgpu_fect() rests on its help
+page, which mentions reversing units; check against fect's own documentation. -->
+
 ## The six estimators
 
 `didgpu()` is the event-study estimator of @dechaisemartin2024dynamic, a
@@ -128,9 +147,8 @@ errors match where didgpu draws the same samples as the reference package
 The reasons to use didgpu are speed, memory and long runs. On the benchmarks
 in [GPU and performance](08-gpu-and-performance.qmd), `didgpu()` needed a tenth
 of the memory or less of `DIDmultiplegtDYN` and bootstrapped 1,000 units with
-100 draws in 28 seconds instead of 538, and `didgpu_fect(method = "mc")` took
-11 seconds where `fect` took 587. Long bootstraps can be checkpointed and
-resumed after a crash. `didgpu_cs()` is the exception: without a GPU its
+100 draws in 28 seconds instead of 538. Long bootstraps can be checkpointed
+and resumed after a crash. `didgpu_cs()` is the exception: without a GPU its
 bootstrap is slower than `did`'s.
 
 The reference packages are maintained by the methods' authors and offer

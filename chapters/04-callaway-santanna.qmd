@@ -4,8 +4,7 @@ title: "Callaway-Sant'Anna: `didgpu_cs()`"
 
 ```{r}
 #| include: false
-library(didgpu)
-options(digits = 4, width = 80)
+source("_common.R")
 ```
 
 `didgpu_cs()` estimates the group-time average treatment effects of
@@ -20,6 +19,33 @@ The treatment must be binary and absorbing: once a unit is treated, it stays
 treated. A unit's cohort $g$ is the first period in which it is treated. If
 your treatment can switch off, use [`didgpu()`](03-dynamic-did.qmd) or
 [`didgpu_did_static()`](06-static-did.qmd).
+
+## When to use it
+
+- Treatment is binary, starts at different dates for different units, and
+  stays on.
+- You want effects by cohort, by calendar period, or by time since
+  treatment, from one fit.
+- Parallel trends holds only after conditioning on covariates, and you want
+  inverse probability weighting or a doubly robust estimator.
+
+## When not to use it
+
+- Treatment can switch off: use [`didgpu()`](03-dynamic-did.qmd) or
+  [`didgpu_did_static()`](06-static-did.qmd).
+- Treatment is a dose: see [Continuous treatments](07-continuous-treatment.qmd).
+- You need covariates that change over time. `didgpu_cs()` takes
+  time-invariant covariates; `didgpu()` takes time-varying controls.
+
+## Assumptions
+
+- Parallel trends between each cohort and the comparison group
+  (never-treated or not-yet-treated units), possibly conditional on the
+  covariates.
+- No anticipation, or anticipation limited to the number of periods given in
+  `anticipation`.
+- With `"IPW"` or `"DR"`, overlap: every treated unit's covariates must also
+  be possible among comparison units.
 
 ## What it estimates
 
@@ -70,8 +96,22 @@ directly:
 ```{r}
 fit_raw <- didgpu_cs(panel, outcome = "Y", group = "unit", time = "period",
                      treatment = "D", verbose = FALSE)
+```
+
+## Output
+
+```{r}
 fit_raw
 ```
+
+The printout gives the method, the number of $ATT(g, t)$ cells and cohorts,
+and the requested aggregation: here the event study, one row per period
+relative to treatment, with the number of cells averaged in each. Negative
+event times are pre-treatment estimates. The last block averages the
+post-treatment event-study estimates.
+
+## Interpretation
+
 
 With `x` and the doubly robust estimator:
 
@@ -171,6 +211,27 @@ about as fast, and faster on very large panels. The measured times are in
 the default, the bootstrap runs in R on every machine, so the same `seed`
 gives the same standard errors everywhere. `backend = "cuda"` uses the GPU,
 whose draws differ from R's.
+
+## Pitfalls
+
+- The default estimator is outcome regression; `did` defaults to doubly
+  robust. They coincide only without covariates.
+- `did::att_gt()` reports bootstrap standard errors and uniform confidence
+  bands by default, and `didgpu_cs()` analytic standard errors and pointwise
+  intervals. Compare like with like.
+- The overall summary printed with the event study averages the
+  post-treatment event-time estimates, while
+  `didgpu_cs_aggregate(fit, "overall")` averages all post-treatment cells
+  weighted by cohort size. They differ: for `fit_raw` above,
+  `r sprintf("%.3f", attr(fit_raw$aggregation, "overall")$estimate)` and
+  `r sprintf("%.3f", didgpu_cs_aggregate(fit_raw, "overall")$aggregation$estimate)`.
+  This is the same distinction as between `did::aggte()`'s `"dynamic"` and
+  `"simple"` types.
+- On an unbalanced panel, units not observed in every period are dropped
+  unless `allow_unbalanced_panel = TRUE`.
+- A unit observed twice in the same period stops the fit, as in `did`.
+- `backend = "cuda"` bootstraps on the GPU with its own random draws, so its
+  standard errors differ from R's by simulation noise.
 
 ## References
 

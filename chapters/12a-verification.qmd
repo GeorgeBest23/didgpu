@@ -1,11 +1,11 @@
 ---
 title: "Agreement with the reference packages"
+code-link: false  # linking fect:: names loads GGally, which warns on load
 ---
 
 ```{r}
 #| include: false
-library(didgpu)
-options(digits = 4, width = 80)
+source("_common.R")
 `%||%` <- function(a, b) if (is.null(a)) b else a
 fmt <- function(x) formatC(x, format = "e", digits = 1)
 ```

@@ -1,11 +1,11 @@
 ---
 title: "Counterfactual estimators: `didgpu_fect()`"
+code-link: false  # linking fect:: names loads GGally, which warns on load
 ---
 
 ```{r}
 #| include: false
-library(didgpu)
-options(digits = 4, width = 80)
+source("_common.R")
 ate <- function(f) { t <- didgpu_tidy(f); t[t$kind == "ate", ] }
 ```
 
@@ -26,6 +26,30 @@ Three models of the untreated outcome are available through `method`:
 The fixed effects model needs parallel trends. The other two allow untreated
 outcomes to follow unit-specific paths driven by a few unobserved common
 factors. Treatment may switch on and off.
+
+## When to use it
+
+- Parallel trends is doubtful because unobserved factors that vary over time
+  affect treated and untreated units differently.
+- There are enough pre-treatment periods to estimate those factors.
+- Treatment may switch on and off.
+
+## When not to use it
+
+- Few pre-treatment periods. Units need at least 5 untreated periods for
+  `"ife"` and `"mc"` by default, and units with fewer are dropped.
+- You need to adjust for covariates: `didgpu_fect()` has no covariate
+  argument. `fect::fect()` does.
+- Parallel trends is plausible: `didgpu()` and `didgpu_cs()` need weaker
+  modelling assumptions.
+
+## Assumptions
+
+- The untreated outcome follows the chosen model: two-way fixed effects for
+  `"fe"`, fixed effects plus `r` factors for `"ife"`, fixed effects plus a
+  low-rank matrix for `"mc"`.
+- Treatment is unrelated to the errors of that model, and there is no
+  anticipation.
 
 ## Example
 
@@ -72,6 +96,8 @@ knitr::kable(
 )
 ```
 
+## Interpretation
+
 The fixed effects estimate, `r round(ate(fit_fe)$estimate, 2)`, attributes the
 treated units' faster growth to the treatment and is far from the true effect
 of 1. The interactive fixed effects model with one factor gives
@@ -82,13 +108,16 @@ it. It approximates the untreated outcomes with a low-rank matrix rather than
 a fixed number of factors, which suits designs with many weak factors better
 than this one, where a single strong factor drives the bias.
 
-The full printout of a fit gives the effect in each period after treatment
-starts (here, `effects = 1` by default, so only the first) and the average
-effect over all treated observations:
+## Output
 
 ```{r}
 fit_ife
 ```
+
+The first block gives the effect in each period after treatment starts, here
+only the first because `effects = 1` by default. The second gives the average
+effect over all treated observations, the ATT that `fect` reports as
+`att.avg`, with its bootstrap standard error.
 
 ## Placebo tests
 
@@ -145,8 +174,20 @@ sample from `method = "fe"` unless you set `min_T0 = 1`.
 faster. As with `didgpu()`, `n_workers` runs the draws in parallel and
 `checkpoint_dir` lets an interrupted run resume.
 
-Matrix completion on large panels is where `didgpu_fect()` gains most over
-`fect`; see [GPU and performance](08-gpu-and-performance.qmd).
+`didgpu_fect()` runs on the CPU, with or without a GPU.
+
+## Pitfalls
+
+- `min_T0` defaults to 1 for `"fe"` and 5 for `"ife"` and `"mc"`, so
+  `method = "ife", r = 0` fits a different sample from `"fe"` unless you set
+  `min_T0 = 1`.
+- Without `lambda`, matrix completion chooses it by cross-validation with
+  random folds. Call `set.seed()` first to get the same `lambda` again.
+- The default of 200 bootstrap draws is slow on large panels;
+  `bootstrap_reps = 0` gives the estimates alone while you explore.
+- Periods in which no unit is untreated are dropped with a warning, as in
+  `fect`.
+- A unit observed twice in the same period stops the fit, as in `fect`.
 
 ## References
 

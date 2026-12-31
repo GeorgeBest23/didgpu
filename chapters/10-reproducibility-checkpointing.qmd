@@ -4,8 +4,7 @@ title: "Reproducibility and checkpointing"
 
 ```{r}
 #| include: false
-library(didgpu)
-options(digits = 4, width = 80)
+source("_common.R")
 ```
 
 A bootstrap of a large panel can run for hours, and anything from an

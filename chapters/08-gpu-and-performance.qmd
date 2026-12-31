@@ -1,10 +1,9 @@
 ---
-title: "GPU & performance"
+title: "GPU and performance"
 ---
 
-# GPU & performance
-
-Measured times and memory, against the packages didgpu follows:
+Measured times and memory, against the packages didgpu follows. They were
+measured on 20 December 2026, before version 0.2.2:
 
 | Task (staggered panel, 12 periods) | Original package | didgpu, no GPU | didgpu, GPU |
 |---|---|---|---|
@@ -17,22 +16,27 @@ Measured times and memory, against the packages didgpu follows:
 | `didgpu_cs()`, 5,000 units, 1,000 bootstrap draws | 0.8 s | 27 s | 1.4 s |
 | `didgpu_cs()`, 100,000 units, 1,000 bootstrap draws | 15 s | 689 s | 9.3 s |
 | `didgpu_cs_continuous()`, 100,000 units, 1,000 draws | 54 s | 6.8 s | - |
-| `didgpu_fect()`, `mc`, 5,000 units, 30 periods | 587 s | 11 s | - |
-| `didgpu_fect()`, `ife`, 5,000 units, 30 periods | 1.2 s | 2.0 s | - |
 
-Median times on one laptop (Core Ultra 9 275HX, RTX PRO 5000 Blackwell, R 4.6.0,
-December 2026) against 'DIDmultiplegtDYN' 2.4.1, 'did' 2.5.1, 'fect' 2.4.1 and
-'contdid' 0.1.3, at matched settings. GB is the peak memory the R process
-reserved. The packages gave the same estimates in every comparison.
+Median times on one laptop (Core Ultra 9 275HX, RTX PRO 5000 Blackwell, R 4.6.0)
+against `DIDmultiplegtDYN` 2.4.1, `did` 2.5.1 and `contdid` 0.1.3, at matched
+settings, on simulated staggered panels with 12 periods. GB is the peak memory
+the R process reserved. The packages gave the same estimates in every
+comparison. The script is
+[`paper/benchmarks/run.R`](https://github.com/JoshuaAmmons/didgpu/tree/main/paper/benchmarks),
+and every result is in `results.csv` in the same folder.
+
+Timings for `didgpu_fect()` are not shown. Version 0.2.2 replaced its fitting
+algorithm with fect's own, which runs on the CPU, and it has not been timed
+against `fect` since.
 
 ## When a GPU pays for itself
 
-* **`didgpu_cs()` with `bootstrap_reps` above zero.** Without a GPU this is much
-  slower than `did`; with one it is about level, and faster from 100,000 units.
-* **`didgpu_fect(method = "mc")`** on very large panels (90 s instead of 123 s at
-  20,000 units and 30 periods).
+One job gains from a GPU: `didgpu_cs()` with `bootstrap_reps` above zero.
+Without a GPU this bootstrap is much slower than `did`'s; with one it is about
+as fast, and faster from 100,000 units.
 
-For `didgpu()` use `n_workers` rather than the GPU to speed up a bootstrap.
+For `didgpu()`, use `n_workers` rather than the GPU to speed up a bootstrap.
+`didgpu_fect()` runs on the CPU even when a GPU is available.
 
 ## Setup
 
@@ -57,11 +61,11 @@ fit <- didgpu(panel, ..., backend = "auto")
 
 With `backend = "auto"`, the default:
 
-1. `didgpu()` and `didgpu_fect()` use CUDA where a GPU kernel exists, if the
-   CUDA backend was built;
-2. otherwise they use the C++ backend (`cpu`);
+1. `didgpu()` uses CUDA where a GPU kernel exists, if the CUDA backend was
+   built;
+2. otherwise it uses the C++ backend (`cpu`);
 3. and if that backend does not support an option you asked for (controls,
-   a continuous treatment, normalized effects), they use the R backend.
+   a continuous treatment, normalized effects), it uses the R backend.
 
 `didgpu_cs(backend = "auto")` always runs in R, so its bootstrap standard
 errors for a given `seed` are the same on every machine; ask for

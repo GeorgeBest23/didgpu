@@ -4,7 +4,7 @@ title: "Quick start"
 
 ```{r}
 #| include: false
-options(digits = 4, width = 80)
+source("_common.R")
 ```
 
 This chapter fits one model from start to finish: simulate a panel, estimate
@@ -115,6 +115,7 @@ assumption.
 
 ```{r}
 #| fig-cap: "Estimated effects and placebos with 95% confidence intervals."
+#| fig-alt: "Event-study plot: three placebo estimates near zero before treatment and five effect estimates after it, rising from about 0.5 to about 1.3 and falling to about 0.85, each with a 95% confidence interval."
 fit$plot
 ```
 

@@ -4,8 +4,7 @@ title: "Sensitivity analysis"
 
 ```{r}
 #| include: false
-library(didgpu)
-options(digits = 4, width = 80)
+source("_common.R")
 ```
 
 Placebo estimates near zero do not prove parallel trends, and a significant

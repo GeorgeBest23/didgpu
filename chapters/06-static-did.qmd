@@ -4,8 +4,7 @@ title: "Instantaneous effects: `didgpu_did_static()`"
 
 ```{r}
 #| include: false
-library(didgpu)
-options(digits = 4, width = 80)
+source("_common.R")
 ```
 
 `didgpu_did_static()` computes the $DID_M$ estimator of
@@ -23,6 +22,27 @@ the average effect among switchers, in the periods when they switch.
 It matches `DIDmultiplegt::did_multiplegt()` with `mode = "old"`. If past
 treatment can affect current outcomes, use [`didgpu()`](03-dynamic-did.qmd),
 which estimates dynamic effects.
+
+## When to use it
+
+- Treatment switches on and off, possibly several times per unit.
+- Effects may differ across units and periods.
+- Past treatment does not affect current outcomes.
+
+## When not to use it
+
+- Effects build up or persist after treatment changes: use
+  [`didgpu()`](03-dynamic-did.qmd), which estimates dynamic effects.
+- Treatment is absorbing and you want an event study: use `didgpu()` or
+  [`didgpu_cs()`](04-callaway-santanna.qmd).
+
+## Assumptions
+
+- Parallel trends between switchers and units that keep their treatment.
+- No anticipation.
+- No dynamic effects: the outcome depends on current treatment only.
+- In each period with switchers, some units keep the treatment the switchers
+  had before.
 
 ## What it estimates
 
@@ -71,13 +91,25 @@ mean(tau[panel$unit[which(switch)]])
 fit <- didgpu_did_static(panel, outcome = "Y", group = "unit",
                          time = "period", treatment = "D",
                          verbose = FALSE)
+```
+
+## Output
+
+```{r}
 fit
 ```
+
+The printout gives $DID_M$, its bootstrap standard error and confidence
+interval, and the number of switchers. Its closing lines are the package's
+own description of the estimator; note that $DID_M$ assumes no dynamic
+effects.
 
 ```{r}
 #| include: false
 truth <- mean(tau[panel$unit[which(switch)]])
 ```
+
+## Interpretation
 
 $DID_M$ is `r round(fit$did, 3)`, against a true average effect among
 switchers of `r round(truth, 3)`.
@@ -98,6 +130,18 @@ Standard errors come from a bootstrap that resamples units (or the clusters
 named in `cluster`), as in `DIDmultiplegt`. The default is 100 draws.
 `bootstrap_reps = 0` returns the estimate alone. `weight` names a column of
 observation weights.
+
+## Pitfalls
+
+- If past treatment affects current outcomes, $DID_M$ does not estimate the
+  effect of current treatment. Use `didgpu()`.
+- With a treatment that takes several values, the estimate is per unit of
+  treatment change, not per switch.
+- The standard errors come from 100 bootstrap draws by default; increase
+  `bootstrap_reps` for the final version of a result.
+- `DIDmultiplegt` 2.1.0 returns `NaN` in `mode = "old"` because of a bug in
+  that package; see [Agreement with the reference
+  packages](12a-verification.qmd) for how to compare the two.
 
 ## References
 
