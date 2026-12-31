@@ -183,6 +183,7 @@ main table thead th { border-bottom: 2px solid $didgpu-border; }
 
 // Long URLs and function names wrap instead of widening the page on phones.
 #quarto-document-content :not(pre) > code,
+#TOC code, .sidebar code { white-space: pre-wrap; overflow-wrap: anywhere; }
 #quarto-document-content a { overflow-wrap: anywhere; }
 
 // ---- copy page as Markdown ------------------------------------------------
