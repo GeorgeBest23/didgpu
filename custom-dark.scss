@@ -72,6 +72,14 @@ main h2 { margin-top: 2.2rem; }
   color: $didgpu-muted;
 }
 
+.sidebar .menu-text code, .sidebar-item-text code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: transparent;
+  padding: 0;
+  font-size: 0.92em;
+}
+
 // ---- code --------------------------------------------------------------
 :not(pre) > code {
   color: $didgpu-text;
@@ -106,7 +114,7 @@ main table thead th { border-bottom: 2px solid $didgpu-border; }
 
 // ---- homepage ----
 .didgpu-home #title-block-header, .didgpu-home .quarto-title-block { display: none; }
-.didgpu-home main > section > h2, .didgpu-home main h2 { margin-top: 2.4rem; }-------------------------------------------------------
+.didgpu-home main > section > h2, .didgpu-home main h2 { margin-top: 2.4rem; }
 .didgpu-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 140px;
