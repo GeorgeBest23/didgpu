@@ -1,85 +1,187 @@
 ---
-title: "Dynamic DiD — `didgpu()`"
+title: "Dynamic DiD: `didgpu()`"
 ---
 
-# Dynamic difference-in-differences — `didgpu()`
+```{r}
+#| include: false
+library(didgpu)
+options(digits = 4, width = 80)
+```
 
-`didgpu()` implements the heterogeneity-robust event-study DiD
-estimator of @dechaisemartin2024dynamic. It is the flagship estimator
-in this package and bit-for-bit numerically equivalent to the
-reference R package [`DIDmultiplegtDYN`](https://cran.r-project.org/package=DIDmultiplegtDYN)
-across every commonly-used option.
+`didgpu()` estimates the event-study effects of @dechaisemartin2024dynamic.
+It reimplements `DIDmultiplegtDYN::did_multiplegt_dyn()`: the argument names
+are the same, it prints the same tables, and with matching options it returns
+the same numbers (see [Agreement with the reference packages](12a-verification.qmd)).
+If you already have code that calls `did_multiplegt_dyn()`, renaming the
+function is usually all it takes.
+
+The estimator handles binary, multivalued and continuous treatments. Treatment
+can start at different dates for different groups, and it does not have to be
+absorbing: a group's treatment can go up, go down, or switch on and off.
 
 ## What it estimates
 
-For each event-time $k \in \{1, 2, \dots, \text{effects}\}$, the
-per-event-time DID is the average causal effect of being exposed to a
-strictly higher treatment dose for $k$ periods relative to a clean,
-not-yet-switched comparison group within the same baseline-treatment
-cohort. The estimator pools across "switcher-in" (treatment goes up)
-and "switcher-out" (treatment goes down) directions via Neyman-weighted
-averaging.
+Let $F_g$ be the first period in which group $g$'s treatment differs from its
+treatment in period 1. For $\ell = 1, 2, \dots$, the estimator `Effect_ℓ`
+compares the change in the outcome of these "switchers" from $F_g - 1$ to
+$F_g - 1 + \ell$ with the change over the same periods among groups that had
+the same period-1 treatment and had not switched yet. Under parallel trends
+and no anticipation, `Effect_ℓ` is the average effect of having switched
+$\ell$ periods earlier, relative to keeping the period-1 treatment.
 
-The published Effects matrix has one row per event-time, with:
+The placebos, `Placebo_ℓ`, make the same comparison for the $\ell$ periods
+before the switch. Under the same assumptions they should be close to zero.
 
-* `Estimate`, `SE`, `LB.CI`, `UB.CI` — the point estimate and its
-  inference;
-* `N` (unweighted observations), `Switchers` (unweighted switcher
-  cells), `N.w` (weighted observation mass), `Switchers.w` (weighted
-  switcher mass) — the four sample-size columns the reference reports.
+The printout also reports the average cumulative effect per unit of
+treatment, which `didgpu_tidy()` labels `ATE`, and joint tests that all
+effects, and all placebos, are zero.
 
-A parallel Placebos matrix reports pre-treatment falsification effects
-at horizons $-1, -2, \dots, -\text{placebo}$.
+## Example
 
-## Function signature
+`didgpu_simulate_panel()` creates a panel in which the true effects are known.
+Here 60 units are observed for 12 periods. 36 of them start treatment between
+periods 4 and 9 and stay treated; the other 24 are never treated. The effect
+of treatment is 0.5 in the first period, then 1.0, 1.2, 1.0 and 0.8.
 
-```{r sig, eval=FALSE}
-didgpu(
-  df,
-  outcome, group, time, treatment,
-  effects               = 1L,
-  placebo               = 0L,
-  switchers             = "",                # "" / "in" / "out"
-  same_switchers        = FALSE,
-  same_switchers_pl     = FALSE,
-  normalized            = FALSE,
-  only_never_switchers  = FALSE,
-  dont_drop_larger_lower= FALSE,
-  trends_lin            = FALSE,
-  trends_nonparam       = NULL,
-  controls              = NULL,
-  weight                = NULL,
-  continuous            = NULL,
-  predict_het           = NULL,
-  bootstrap_reps        = 0L,
-  cluster               = NULL,
-  ci_level              = 95,
-  backend               = "auto",            # "auto"/"r"/"cpu"/"cuda"/"reference"
-  checkpoint_dir        = NULL,
-  seed                  = NULL,
-  n_workers             = NULL,
-  verbose               = TRUE
+```{r}
+panel <- didgpu_simulate_panel(
+  n_units = 60, n_periods = 12, frac_treated = 0.6,
+  min_treat_period = 4, max_treat_period = 9,
+  tau_profile = c(0.5, 1.0, 1.2, 1.0, 0.8),
+  sigma = 0.4, seed = 17
 )
+head(panel)
 ```
 
-## Common option recipes
+The call names the outcome, group, period and treatment columns, then asks
+for five effects and three placebos.
 
-### Heterogeneity by group covariate
+```{r}
+#| fig-show: hide
+fit <- didgpu(panel, outcome = "Y", group = "unit", time = "period",
+              treatment = "D", effects = 5, placebo = 3)
+fit
+```
 
-::: {.callout-tip}
-**Full chapter content with worked examples is in progress.** The
-options above each correspond to a section of the reference paper
-@dechaisemartin2024dynamic; this chapter will expand to a worked
-example per option. In the meantime, the function documentation
-(`?didgpu`) is complete and the package README links every option to
-the relevant section of the paper.
-:::
+```{r}
+#| include: false
+td <- didgpu_tidy(fit)
+eff <- td[td$kind == "effect", ]
+pla <- td[td$kind == "placebo", ]
+truth <- attr(panel, "truth")$tau_profile
+covered <- sum(eff$conf.low <= truth & truth <= eff$conf.high)
+```
 
-## See also
+All `r covered` of the 95% confidence intervals for the effects contain the
+true values (0.5, 1.0, 1.2, 1.0, 0.8). The joint test of the placebos has a
+p-value of `r sprintf("%.2f", fit$results$p_jointplacebo)`, so it does not reject
+parallel trends at conventional levels, even though two of the three placebos
+are individually significant at 5%. The simulated data have no pre-trend, so
+those two are chance rejections; with several placebos, read the joint test
+before the individual ones.
 
-* @dechaisemartin2024dynamic — the method paper.
-* [`DIDmultiplegtDYN`](https://cran.r-project.org/package=DIDmultiplegtDYN)
-  — the reference R implementation didgpu targets bit-for-bit.
+By default `didgpu()` also draws the event-study graph, as
+`did_multiplegt_dyn()` does. It is kept in `fit$plot`:
+
+```{r}
+#| fig-cap: "Event-study estimates with 95% confidence intervals. Period 0 is the last period before the switch."
+fit$plot
+```
+
+Pass `graph_off = TRUE` to skip the graph.
+
+## Working with the results
+
+`didgpu_tidy()` returns one row per estimate, with standard errors,
+p-values and confidence intervals. `broom::tidy()` returns the same table.
+
+```{r}
+didgpu_tidy(fit)
+```
+
+`coef()` and `confint()` work as usual, and the full set of tables is in
+`fit$results`:
+
+```{r}
+coef(fit)
+names(fit$results)
+```
+
+## Options
+
+The options follow `did_multiplegt_dyn()`. The table groups the ones most
+often used; `?didgpu` documents all of them.
+
+| Purpose | Arguments |
+|---|---|
+| Which switchers and controls | `switchers` (`""`, `"in"`, `"out"`), `only_never_switchers`, `same_switchers`, `same_switchers_pl`, `dont_drop_larger_lower` |
+| Covariates and trends | `controls`, `trends_nonparam`, `trends_lin` |
+| Treatment that is not binary | `normalized`, `continuous` |
+| Inference | `cluster`, `ci_level`, `bootstrap_reps` (or `bootstrap`), `less_conservative_se` |
+| Tests | `effects_equal` |
+| Heterogeneity | `predict_het`, `by`, `by_path` |
+| Output | `save_results`, `save_sample`, `design`, `date_first_switch`, `graph_off` |
+| Long runs | `checkpoint_dir`, `resume`, `n_workers`, `backend` |
+
+Two of them on the panel above:
+
+`effects_equal = TRUE` tests whether all five effects are equal. Here the
+true effects are not, and the test rejects:
+
+```{r}
+#| fig-show: hide
+fit_eq <- didgpu(panel, "Y", "unit", "period", "D",
+                 effects = 5, effects_equal = TRUE, graph_off = TRUE)
+fit_eq$results$p_equality_effects
+```
+
+`normalized = TRUE` divides each effect by the total change in treatment the
+switchers received over the window. With a binary treatment that stays on,
+`Effect_ℓ` is divided by $\ell$, giving the average effect per period of
+exposure:
+
+```{r}
+fit_norm <- didgpu(panel, "Y", "unit", "period", "D",
+                   effects = 5, normalized = TRUE, graph_off = TRUE)
+didgpu_tidy(fit_norm)[1:5, c("term", "estimate", "std.error")]
+```
+
+## Treatment that switches on and off
+
+`didgpu_simulate_panel_bidir()` creates a panel in which some groups switch
+treatment on and others, treated from the start, switch it off. In this
+simulation treatment raises the outcome: switching on adds 0.5, 1.0 and 1.2
+in the first three periods, and switching off removes 0.5, 0.8 and 1.0.
+`switchers` estimates the two directions separately:
+
+```{r}
+bidir <- didgpu_simulate_panel_bidir(n_units = 100, n_periods = 12, seed = 3)
+fit_in  <- didgpu(bidir, "Y", "unit", "period", "D", effects = 3,
+                  switchers = "in", graph_off = TRUE)
+fit_out <- didgpu(bidir, "Y", "unit", "period", "D", effects = 3,
+                  switchers = "out", graph_off = TRUE)
+rbind(switch_in = coef(fit_in)[1:3], switch_out = coef(fit_out)[1:3])
+```
+
+As in `DIDmultiplegtDYN`, the effects of switchers out are reported as the
+effect of the treatment they gave up, not as the change in their outcome. A
+treatment that raises outcomes therefore gives positive estimates in both
+directions, here close to 0.5, 0.8 and 1.0 for the switchers out. With the
+default `switchers = ""`, the two directions are pooled into one estimate.
+
+## Standard errors
+
+Standard errors are analytic by default and clustered by `group`; set
+`cluster` to cluster on another variable. They are the standard errors of
+@dechaisemartin2024dynamic, computed as `DIDmultiplegtDYN` computes them.
+
+`bootstrap_reps` replaces them with a bootstrap of the groups (or of the
+clusters). As in `DIDmultiplegtDYN`, this is recommended only together with
+`continuous`, where the analytic standard errors can be too small. With the
+same `seed`, the bootstrap draws are those of `DIDmultiplegtDYN`. For long
+bootstraps, `n_workers` runs the draws in parallel and `checkpoint_dir` saves
+each draw to disk so an interrupted run can resume; see
+[Reproducibility and checkpointing](10-reproducibility-checkpointing.qmd).
 
 ## References
 

@@ -1,5 +1,7 @@
 ---
 title: "Changelog"
+execute:
+  freeze: false
 ---
 
 # Changelog
@@ -18,6 +20,6 @@ if (file.exists(news_path)) {
   if (length(txt) && grepl("^# NEWS$", trimws(txt[1]))) txt <- txt[-1]
   cat(paste(txt, collapse = "\n"))
 } else {
-  cat("_(NEWS.md not found at build time — falling back to GitHub.)_\n")
+  cat("_(NEWS.md was not found at build time; see the link above.)_\n")
 }
 ```

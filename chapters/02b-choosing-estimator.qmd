@@ -1,260 +1,144 @@
-# Choosing an estimator
+---
+title: "Choosing an estimator"
+---
 
-didgpu ships with six estimator families. They address closely related but
-substantively different problems, and the right choice depends on three practical
-questions:
-
-1. How is treatment coded? Binary and absorbing (once treated, always treated),
-   binary and non-absorbing (treatment can turn on and off), multivalued
-   (discrete dose levels), or continuous (dose measured on a real scale)?
-2. What identifying assumption are you willing to make? Parallel trends on levels,
-   parallel trends after conditioning on covariates, factor-model
-   counterfactuals, or smoothness in the dose-response function?
-3. What panel structure do you have? Staggered adoption across units, a single
-   treatment date for everyone, or an unbalanced panel?
-
-This chapter walks through those questions in order and helps you land on the
-estimator that fits your application. If you already know what you want, the
-reference table at the end gives the function names, references, and the
-corresponding chapter for each estimator.
+didgpu has six estimators. They answer related questions under different
+assumptions, and which one fits depends on three things: how the treatment is
+coded (binary or continuous, absorbing or not), whether units start treatment
+at different times, and which identifying assumption you are prepared to
+defend. This chapter goes through those questions. The table at the end
+summarizes the answers.
 
 ## The six estimators
 
-**`didgpu()`** is the heterogeneity-robust dynamic DiD estimator of de
-Chaisemartin and D'Haultfoeuille (2024). It handles binary, multivalued, or
-continuous treatment, with or without absorbing adoption, under staggered timing.
-It returns event-study effects at each post-treatment horizon, placebo estimates
-for the pre-treatment period, and a switcher-weighted average treatment effect
-per unit of treatment. Standard errors are analytic (influence-function based) by
-default, matching `DIDmultiplegtDYN` to machine precision. This is the workhorse
-estimator used in the Quickstart chapter.
+`didgpu()` is the event-study estimator of @dechaisemartin2024dynamic, a
+reimplementation of `DIDmultiplegtDYN`. It handles binary, multivalued and
+continuous treatments, absorbing or not, with staggered timing. It reports the
+effect at each horizon after the first change in treatment, placebos before
+it, and an average effect per unit of treatment, with analytic standard
+errors.
 
-**`didgpu_cs()`** is the Callaway and Sant'Anna (2021) estimator. It targets
-`ATT(g, t)`, the average treatment effect on the treated for each adoption cohort
-`g` at each calendar period `t`, under staggered adoption. It takes a
-`control_group` of either `"never"`-treated or `"notyet"`-treated units and an
-`est_method` of `"OR"` (outcome regression), `"IPW"` (inverse propensity
-weighting), or `"DR"` (doubly robust, the default). The estimator can be
-aggregated into event-study, calendar-time, cohort, or overall ATT estimates.
-Standard errors are analytic, matching `did::att_gt(..., bstrap = FALSE)` to
-machine precision. One important point is that `att_gt` defaults to a multiplier
-bootstrap with uniform confidence bands (`bstrap = TRUE`, `cband = TRUE`);
-didgpu's analytic path produces pointwise intervals only.
+`didgpu_cs()` is the estimator of @callaway2021difference, a reimplementation
+of `did`. It estimates $ATT(g, t)$ for each cohort $g$ and period $t$ under
+staggered adoption of a binary, absorbing treatment, with outcome regression,
+inverse probability weighting or doubly robust adjustment for covariates, and
+aggregates them into an event study, cohort effects, period effects or one
+overall effect. Its standard errors are analytic by default.
 
-**`didgpu_fect()`** implements the counterfactual-prediction estimators of Liu,
-Wang, and Xu (2024) and Athey et al. (2021). Rather than differencing treated
-observations against control units, it fits a model on the untreated observations
-and then uses that model to impute how each treated observation would have evolved
-without treatment. There are three methods: `"fe"` (two-way fixed effects),
-`"ife"` (interactive fixed effects with latent factors), and `"mc"` (matrix
-completion). Like `didgpu_did_static()`, it allows treatment to switch on and
-off. The right choice depends on how strong you expect unobserved time-varying
-confounding to be. Standard errors come from a cluster bootstrap with 100
-replications by default; the reference `fect` package defaults to 200.
+`didgpu_fect()` implements the counterfactual estimators of
+@liu2024practical and the matrix completion estimator of @athey2021matrix, a
+reimplementation of `fect`. It fits a model of the untreated outcome (two-way
+fixed effects, interactive fixed effects or matrix completion), predicts the
+untreated outcome of treated observations, and averages the differences.
+Treatment may switch on and off. Standard errors come from fect's bootstrap.
 
-**`didgpu_did_static()`** is the instantaneous DID_M estimator of de
-Chaisemartin and D'Haultfoeuille (2020). It handles non-absorbing binary
-treatment and targets the instantaneous effect of switching. DID_M assumes no
-dynamic effects: past treatment does not affect current outcomes. If lagged
-effects are plausible, use `didgpu()`, which also handles non-absorbing
-treatment. Standard errors come from a cluster bootstrap with 100 replications by
-default.
+`didgpu_did_static()` is the $DID_M$ estimator of @dechaisemartin2020twoway:
+the average effect among units that switch treatment, in the periods when they
+switch. It allows treatment to switch on and off but assumes that past
+treatment does not affect current outcomes.
 
-**`didgpu_cs_continuous()`** is the continuous-treatment dose-response estimator
-of Callaway, Goodman-Bacon, and Sant'Anna (2024). It estimates both the
-dose-specific average treatment effect on the treated `ATT(d)` and the causal
-response `ACRT(d) = ATT'(d)` as functions of the dose, using a never-treated
-(zero-dose) comparison group. The implementation covers the canonical
-continuous-DiD design with a single treated cohort versus never-treated; staggered
-timing is not currently supported. Identification of `ATT(d)` relies on parallel
-trends; interpreting `ACRT(d)` causally requires a stronger "strong parallel
-trends" assumption. Standard errors come from a multiplier bootstrap with 200
-replications by default.
+`didgpu_cs_continuous()` is the continuous-treatment estimator of
+@callaway2024continuous. It estimates the effect of each dose, $ATT(d)$, and
+its slope, $ACRT(d)$, against a group of untreated units. It covers one
+treated cohort compared with never-treated units. Interpreting $ACRT(d)$ as a
+causal response requires a stronger parallel trends assumption than $ATT(d)$
+does.
 
-**`didgpu_did_continuous()`** is didgpu's implementation of a
-continuous-treatment DiD setting in which no units keep their dose unchanged
-between periods. Identification runs through quasi-stayers, units whose dose
-change is close to zero. The function returns `effect(d)` (the effect of a dose
-change `d` measured against quasi-stayers) and `ACR(d)` (the average causal
-response at change `d`) across a grid of dose-change values. Parametric
-(polynomial) and nonparametric (local-linear) estimators are available; the
-nonparametric path is flagged experimental in the help. Standard errors come
-from a multiplier bootstrap with 200 replications by default. The function cites
-de Chaisemartin and D'Haultfoeuille (2024); the natural reference R package for
-this setting is `DIDHAD`.
-
-A note on standard errors across the estimator family. Since version 0.1.2,
-`didgpu()` and `didgpu_cs()` use analytic standard errors computed from each
-estimator's influence functions, matching their reference packages to machine
-precision. The other four estimators still rely on bootstrap resampling. In
-practice, this means `bootstrap_reps` defaults differ by estimator: zero for
-`didgpu()` and `didgpu_cs()`, 100 for `didgpu_fect()` and `didgpu_did_static()`,
-and 200 for both continuous-treatment estimators.
+`didgpu_did_continuous()` is the estimator of @dechaisemartin2024continuous
+for designs in which every unit's dose changes. It uses units whose dose
+changes very little, "quasi-stayers," as the comparison group, and reports
+$effect(d)$ and its slope $ACR(d)$ for dose changes $d$. There is no R
+reference package for it.
 
 ## A decision guide
 
-A practical way to choose an estimator is to work through four questions in
-order. Each one narrows the menu and points toward the design that best matches
-your application.
+### Is the treatment continuous?
 
-**Question 1: Is your treatment continuous?**
+If treatment is a dose measured on a continuous scale (a tax rate, an amount,
+hours), use one of the two continuous estimators. Which one depends on whether
+some units receive no dose:
 
-If the treatment is a real-valued dose (for example, concentration, tax rate,
-dollar amount, or hours), you need one of the two continuous-treatment
-estimators. The choice between them depends on whether you have a clean
-zero-dose comparison group.
+- With a group of untreated units, use `didgpu_cs_continuous()`.
+- If every unit's dose changes, use `didgpu_did_continuous()`.
 
-- If you have a group of units that always has zero dose and can serve as a
-  never-treated comparison, use **`didgpu_cs_continuous()`**. It estimates the
-  full dose-response curve `ATT(d)` and the causal response `ACRT(d)` across the
-  observed dose range.
-- If no units keep their dose unchanged between periods (a HAD-style setting),
-  use **`didgpu_did_continuous()`**, which identifies effects off quasi-stayers
-  (units with the smallest dose changes) and reports `effect(d)` and `ACR(d)`
-  across a grid of dose-change values.
+`didgpu()` with `continuous = 1` is a third option when you want effects by
+time since the dose changed.
 
-As a rule of thumb, if you want the full dose-response curve, a zero-dose
-comparison group is usually important. If you only need the effect of a dose
-change against units that barely moved, quasi-stayer identification is often
-sufficient.
+### Can the treatment switch off?
 
-If the treatment is not continuous, move on to Question 2.
+If treatment is absorbing, go to the next question. If it can switch off (a
+policy repealed, a subsidy that ends):
 
-**Question 2: Can the treatment turn off once it is on?**
-
-If treatment is strictly absorbing (once a unit is treated, it stays treated),
-skip to Question 3.
-
-If treatment can switch off (for example, a policy is adopted and then repealed,
-a subsidy ends, or a certification lapses), you have three main options:
-
-- If you believe past treatment does not affect current outcomes (no dynamic
-effects), use **`didgpu_did_static()`**. It targets the instantaneous effect of
-switching and is the most direct estimator for this setting, but it makes the
-strongest assumption.
-- If lagged treatment effects are plausible, use **`didgpu()`**, which handles
-non-absorbing treatment and allows dynamics.
-- If you suspect strong unobserved time-varying confounding, use
-**`didgpu_fect()`** with `method = "ife"` or `"mc"`. These estimators impute
-counterfactuals from a factor model rather than relying on parallel trends in
-levels.
-
-**Question 3: Is your treatment staggered across units?**
-
-If every treated unit adopts in the same period (or there is only one treated
-unit), classical two-period DiD is usually enough and you do not need didgpu.
-Any standard regression package can handle that case.
-
-If units adopt at different periods, you have two main routes:
-
-- **`didgpu()`** is the dCDH dynamic estimator. It gives you an event-study
-  profile with analytic standard errors that match `DIDmultiplegtDYN` and is the
-  fastest default workflow in didgpu.
-- **`didgpu_cs()`** is the Callaway-Sant'Anna estimator. It gives you a grid of
-  `ATT(g, t)` estimates with multiple aggregation options (event-study, group,
-  calendar, or overall) and matches `did::att_gt` to machine precision under the
-  relevant settings. Choose it when you want an explicit cohort-by-period
-  decomposition.
-
-If you expect strong unobserved time-varying confounding under either approach,
-consider **`didgpu_fect()`** as a robustness check.
-
-**Question 4: Which identifying assumption is credible in your setting?**
-
-The estimators above all require some version of parallel trends to identify a
-causal effect, but they differ in what they allow.
-
-- `didgpu()` and `didgpu_cs()` assume parallel trends in levels, conditional on
-  covariates if you include them. This is the most common assumption in applied
-  DiD.
-- `didgpu_fect()` with `method = "ife"` or `"mc"` relaxes this requirement: a
-  violation of parallel trends can be absorbed by a small number of latent
-  factors.
-- `didgpu_did_static()` adds the stronger assumption that there are no dynamic
+- If past treatment cannot affect current outcomes, `didgpu_did_static()` is
+  the most direct estimator.
+- If effects can build up or persist, use `didgpu()`, which estimates dynamic
   effects.
-- The two continuous estimators assume parallel trends in first differences.
-  `didgpu_cs_continuous()` assumes parallel trends between dose levels and the
-  zero-dose comparison group. `didgpu_did_continuous()` assumes parallel trends
-  between units with different dose changes, with identification running through
-  units whose dose change is close to zero. The causal-response quantities
-  (`ACRT(d)` and `ACR(d)`) require stronger parallel-trends assumptions than
-  their level counterparts.
+- If you suspect unobserved confounders that vary over time, use
+  `didgpu_fect()` with `method = "ife"` or `"mc"`.
 
-Pick the weakest identifying assumption that is credible in your application. If
-parallel trends is clearly implausible and cannot be captured by a small number
-of latent factors, no estimator in didgpu will rescue that design; a different
-research design is needed.
+### Do units start treatment at different times?
 
-## Reference table
+If every treated unit starts in the same period, a standard two-group,
+two-period comparison is enough, and any regression package will do. If start
+dates differ, the two-way fixed effects regression can be badly biased when
+effects vary, and the two main options are:
 
-| Function | Reference | Treatment type | Panel structure | Control group | SE default |
+- `didgpu()`, which gives an event study by time since treatment started;
+- `didgpu_cs()`, which gives every $ATT(g, t)$ and several ways to aggregate
+  them. Choose it when you want effects broken down by cohort or by period,
+  or covariate adjustment by inverse probability weighting or a doubly robust
+  estimator.
+
+`didgpu_fect()` is a useful robustness check with either.
+
+### Which assumption can you defend?
+
+- `didgpu()` and `didgpu_cs()` assume parallel trends, possibly conditional on
+  covariates.
+- `didgpu_fect()` with `"ife"` or `"mc"` allows departures from parallel
+  trends that a few unobserved factors can explain.
+- `didgpu_did_static()` assumes parallel trends and no dynamic effects.
+- The continuous estimators assume parallel trends in outcome changes across
+  doses. Their slope parameters, $ACRT(d)$ and $ACR(d)$, need stronger
+  versions of that assumption than the level parameters.
+
+No estimator here rescues a design in which parallel trends fails in a way a
+few factors cannot capture.
+
+## Summary
+
+| Function | Method paper | Treatment | Timing | Comparison group | Standard errors by default |
 |---|---|---|---|---|---|
-| `didgpu()` | de Chaisemartin and D'Haultfoeuille (2024) | Binary, multivalued, or continuous; absorbing or non-absorbing | Any | Not-yet-switchers with same baseline treatment | Analytic (bootstrap off) |
-| `didgpu_cs()` | Callaway and Sant'Anna (2021) | Binary, absorbing | Staggered adoption | Never-treated or not-yet-treated | Analytic (bootstrap off) |
-| `didgpu_fect()` | Liu, Wang, and Xu (2024); Athey et al. (2021) | Binary, absorbing or non-absorbing | Any | Untreated observations within units | Bootstrap, 100 reps |
-| `didgpu_did_static()` | de Chaisemartin and D'Haultfoeuille (2020) | Binary, non-absorbing | Any | Stayers at same baseline treatment | Bootstrap, 100 reps |
-| `didgpu_cs_continuous()` | Callaway, Goodman-Bacon, and Sant'Anna (2024) | Continuous | Single treated cohort versus never-treated | Never-treated (zero dose) | Bootstrap, 200 reps |
-| `didgpu_did_continuous()` | de Chaisemartin and D'Haultfoeuille (2024) | Continuous | HAD-style: no units with unchanged dose between periods | Quasi-stayers (smallest dose changes) | Bootstrap, 200 reps |
+| `didgpu()` | @dechaisemartin2024dynamic | Binary, multivalued or continuous; may switch off | Any | Not-yet-switchers with the same initial treatment | Analytic |
+| `didgpu_cs()` | @callaway2021difference | Binary, absorbing | Staggered | Never treated or not yet treated | Analytic |
+| `didgpu_fect()` | @liu2024practical; @athey2021matrix | Binary; may switch off | Any | Untreated observations | Bootstrap, 200 draws |
+| `didgpu_did_static()` | @dechaisemartin2020twoway | Binary or a few values; may switch off | Any | Units keeping their treatment | Bootstrap, 100 draws |
+| `didgpu_cs_continuous()` | @callaway2024continuous | Continuous dose | One cohort | Untreated units | Bootstrap, 200 draws |
+| `didgpu_did_continuous()` | @dechaisemartin2024continuous | Continuous dose, changing for all units | Two periods | Quasi-stayers | Bootstrap, 200 draws |
 
-## When to prefer didgpu over the reference R packages
+## didgpu or the reference package?
 
-didgpu is a reimplementation of six published estimator families, with two
-practical advantages over the reference packages: GPU acceleration when it is
-available, and per-cell checkpointing for long-running fits. The reference
-packages (`DIDmultiplegtDYN`, `did`, `fect`, `DIDmultiplegt`, `DIDHAD`, and
-`contdid`) remain the authoritative implementations of their respective methods.
+With matching options, didgpu returns the reference packages' estimates, and
+the analytic standard errors of `didgpu()` and `didgpu_cs()` match those of
+`DIDmultiplegtDYN` and `did`; [Agreement with the reference
+packages](12a-verification.qmd) shows the comparisons. Bootstrap standard
+errors match where didgpu draws the same samples as the reference package
+(`didgpu()`, `didgpu_fect()`) and otherwise agree up to simulation noise.
 
-didgpu's point estimates match each reference package under matched settings, and
-its analytic standard errors match `DIDmultiplegtDYN` and `did` to machine
-precision. Bootstrap standard errors agree up to simulation noise, since
-bit-for-bit agreement would require identical resampling draws.
+The reasons to use didgpu are speed, memory and long runs. On the benchmarks
+in [GPU and performance](08-gpu-and-performance.qmd), `didgpu()` needed a tenth
+of the memory or less of `DIDmultiplegtDYN` and bootstrapped 1,000 units with
+100 draws in 28 seconds instead of 538, and `didgpu_fect(method = "mc")` took
+11 seconds where `fect` took 587. Long bootstraps can be checkpointed and
+resumed after a crash. `didgpu_cs()` is the exception: without a GPU its
+bootstrap is slower than `did`'s.
 
-Reach for didgpu when:
+The reference packages are maintained by the methods' authors and offer
+features didgpu does not, such as additional plots and helpers. If a referee
+asks for numbers from the original package, the comparisons in this book show
+how to produce them with matching options.
 
-- You have a large panel and the cluster bootstrap is the bottleneck for an
-  estimator that defaults to bootstrapping (`didgpu_fect()`, `didgpu_did_static()`,
-  or either continuous estimator). Published benchmarks on an RTX 4000 Ada laptop
-  GPU report the CS cluster bootstrap running 100 to 200 times faster than the
-  pure-R path for panels with 40 to 200 units and 8 to 12 periods; see
-  `BENCHMARKS.md` in the package repository for the benchmark specifications.
-- You expect a long-running fit that might be interrupted partway through (for
-  example, by a crash, out-of-memory conditions on a cluster, or an operating
-  system restart). didgpu writes one small file per bootstrap replicate as it
-  runs, so a relaunch can resume from where it left off instead of restarting
-  from scratch.
-- You want to compare multiple estimators on the same panel through one consistent
-  interface. The reference packages use different conventions for column names,
-  argument ordering, and output structure; didgpu's estimators share a common
-  interface inspired by `DIDmultiplegtDYN`.
+## References
 
-Reach for the reference packages when:
-
-- You want the authoritative numerical reference, especially in a publication.
-  If you are the first to report an estimate on a given dataset, the reference
-  package often carries more weight with reviewers who are already familiar with
-  it.
-- You need features that didgpu does not expose. The reference packages often
-  provide ancillary helpers, such as specialized plotting or aggregation tools,
-  beyond the core estimator itself.
-- You are already deep in a `did` or `fect` workflow and the marginal benefit of
-  didgpu's speed does not justify learning a new interface.
-
-For most applied workflows, the sensible path is to start with didgpu for speed
-and consistency, confirm the headline numbers against the reference package once
-at the end, and report the reference-package numbers in the paper (or cite both).
-
-## Where to go next
-
-Once you have picked an estimator, the per-estimator chapters cover
-the arguments, options, and worked examples:
-
-- [Dynamic DiD](03-dynamic-did.qmd) for `didgpu()`
-- [Callaway-Sant'Anna](04-callaway-santanna.qmd) for `didgpu_cs()`
-- [FEct, IFEct, and MC](05-fect-ifect-mc.qmd) for `didgpu_fect()`
-- [Static DID_M](06-static-did.qmd) for `didgpu_did_static()`
-- [Continuous treatment](07-continuous-treatment.qmd) for both continuous estimators
-
-For numerical comparisons against each reference package, see the
-parity tests in the package's `tests/testthat/` directory. A
-dedicated verification chapter with side-by-side comparisons is in
-the next documentation batch.
+::: {#refs}
+:::

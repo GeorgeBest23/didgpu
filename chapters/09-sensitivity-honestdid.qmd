@@ -2,49 +2,101 @@
 title: "Sensitivity analysis"
 ---
 
-# Sensitivity analysis
+```{r}
+#| include: false
+library(didgpu)
+options(digits = 4, width = 80)
+```
 
-didgpu ships with three sensitivity-analysis wrappers that take any
-fitted didgpu / didgpu_cs / didgpu_fect object and return the same
-robust-confidence-set output the underlying methodology papers do.
+Placebo estimates near zero do not prove parallel trends, and a significant
+placebo does not by itself tell you how much it matters. didgpu has two tools
+for asking how far the conclusions depend on the assumption:
+`didgpu_honest_did()`, which implements @rambachan2023more, and
+`didgpu_equivalence()`, an equivalence test on the placebos. A third
+function, `didgpu_freyaldenhoven()`, estimates an event study that corrects
+for confounding trends using a proxy variable, as in
+@freyaldenhoven2019pretrends.
 
-## HonestDiD (relative magnitudes, smoothness)
+The examples use the fit from [Dynamic DiD](03-dynamic-did.qmd):
 
-```{r honest, eval=FALSE}
-fit <- didgpu_cs(df, "y", "id", "year", "treated", base_period = "universal")
-hd  <- didgpu_honest_did(fit, Mbar = c(0, 0.5, 1, 2))
+```{r}
+panel <- didgpu_simulate_panel(
+  n_units = 60, n_periods = 12, frac_treated = 0.6,
+  min_treat_period = 4, max_treat_period = 9,
+  tau_profile = c(0.5, 1.0, 1.2, 1.0, 0.8), sigma = 0.4, seed = 17
+)
+fit <- didgpu(panel, "Y", "unit", "period", "D",
+              effects = 5, placebo = 3, graph_off = TRUE)
+```
+
+## Bounds on violations of parallel trends
+
+@rambachan2023more replace the assumption that trends are exactly parallel
+after treatment with a bound on how far they can diverge, and compute
+confidence intervals that are valid under that bound. With relative
+magnitudes (`method = "RM"`, the default), the post-treatment violation can
+be at most `Mbar` times the largest violation seen between consecutive
+pre-treatment periods. `Mbar = 0` is exact parallel trends.
+
+```{r}
+hd <- didgpu_honest_did(fit, event_post = 1, Mbar = c(0, 0.5, 1, 1.5, 2))
 hd
 ```
 
-Wraps [@rambachan2023more]'s HonestDiD package. The "smoothness"
-($M$, `method = "M"`) and "relative magnitudes" ($\bar{M}$, the default)
-restrictions are available. A `didgpu_cs()` fit must use a universal base
-period, as HonestDiD's authors require for `did`; a `didgpu()` fit needs at
-least two placebos.
+Each row gives the robust confidence interval for the first effect at one
+value of `Mbar`, and `crosses_zero` marks the intervals that include zero.
+The breakdown value is the smallest `Mbar` at which the interval includes
+zero; the larger it is, the larger a violation would have to be to overturn
+the conclusion that the effect is positive.
 
-## Rambachan-Roth equivalence (passes-at-delta)
+```{r}
+attr(hd, "breakdown")
+```
 
-```{r equiv, eval=FALSE}
-eq <- didgpu_equivalence(fit, delta = 0.05, alpha = 0.05)
+`method = "M"` uses the smoothness restriction instead, which bounds how much
+the slope of the trend can change from one period to the next, in units of the
+outcome. Other options of the HonestDiD package, such as
+`monotonicityDirection`, can be passed through `...`.
+
+`didgpu_honest_did()` takes a `didgpu()` fit with at least one placebo or a
+`didgpu_cs()` fit with `base_period = "universal"`, as the HonestDiD authors
+recommend for `did`. It needs the `HonestDiD` package.
+
+## An equivalence test on the placebos
+
+A placebo test asks whether the pre-treatment effects are zero, so a noisy
+estimate passes and a precise one near zero can fail. An equivalence test
+reverses the question: it asks whether each placebo is within a margin
+`delta` of zero, which you choose as the largest pre-trend you would consider
+negligible. `didgpu_equivalence()` runs two one-sided tests at each horizon.
+
+```{r}
+eq <- didgpu_equivalence(fit, delta = 0.5)
 eq
+attr(eq, "joint_pass")
+attr(eq, "breakdown_delta")
 ```
 
-The "equivalence-style" test reports `passes_at_delta` — whether the
-joint test rejects the null that *every* effect is within $\pm\delta$
-of zero.
+All placebos are within `delta` jointly only if each one passes.
+`breakdown_delta` is the smallest margin for which they all would.
 
-## Freyaldenhoven-Hansen-Shapiro pre-trend correction
+## Correcting with a proxy
 
-```{r fhs, eval=FALSE}
-fhs <- didgpu_freyaldenhoven(fit, ...)
+When a confounder drives both the policy and the outcome, its trend can be
+absorbed if you observe a proxy for it that the policy does not affect.
+`didgpu_freyaldenhoven()` estimates the event study of
+@freyaldenhoven2019pretrends: with `estimator = "FHS"`, it instruments the
+proxy with a lead of the policy. It takes the panel, not a fitted model, and
+reimplements `eventstudyr::EventStudy()`:
+
+```r
+fhs <- didgpu_freyaldenhoven(df, outcome = "y", policy = "z", id = "id",
+                             time = "t", estimator = "FHS", proxy = "x_r",
+                             pre = 0, post = 3)
+fhs$coefficients
 ```
 
-Wraps [@freyaldenhoven2019pretrends] for trend-stable confidence sets.
-
-::: {.callout-tip}
-A worked walkthrough — taking one fit through all three
-sensitivity-analysis methods and reading the output — is in progress.
-:::
+`estimator = "OLS"` gives the event study without the correction.
 
 ## References
 

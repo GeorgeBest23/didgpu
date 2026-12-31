@@ -42,6 +42,7 @@ book:
         - chapters/11-bootstrap-and-clustering.qmd
     - part: "Reference"
       chapters:
+        - chapters/12a-verification.qmd
         - chapters/12-methodology.qmd
         - chapters/13-faq.qmd
         - chapters/14-changelog.qmd
@@ -62,7 +63,7 @@ book:
             href: chapters/05-fect-ifect-mc.qmd
           - text: "Static DID_M (didgpu_did_static)"
             href: chapters/06-static-did.qmd
-          - text: "Continuous (didgpu_did_continuous)"
+          - text: "Continuous treatments"
             href: chapters/07-continuous-treatment.qmd
       - text: "GPU"
         href: chapters/08-gpu-and-performance.qmd
@@ -72,6 +73,8 @@ book:
       - icon: github
         href: https://github.com/JoshuaAmmons/didgpu
         aria-label: GitHub repo
+
+bibliography: references.bib
 
 format:
   html:

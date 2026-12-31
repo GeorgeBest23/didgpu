@@ -2,64 +2,60 @@
 title: "FAQ"
 ---
 
-# FAQ
+## Do I need a GPU?
 
-## Do I need a GPU to use didgpu?
+No. Every estimator runs in R and C++, and everything in this book was run on
+a laptop without one. The CUDA backend is optional, and it speeds up only the
+bootstrap of `didgpu_cs()` and matrix completion on very large panels; see
+[GPU and performance](08-gpu-and-performance.qmd).
 
-No. The pure-R and Rcpp backends are full citizens; everything in this
-book works on a laptop with no GPU. The CUDA backend is *optional*
-and detected at install time.
+## My CUDA build returns all zeros.
 
-## My CUDA build returns all zeros — what gives?
+You are probably using a Blackwell card (RTX 50 series, RTX PRO Blackwell)
+with didgpu older than 0.1.1, whose kernels were not compiled for it. Update
+didgpu; 0.1.1 and later include `sm_120` and a `compute_120` PTX target.
 
-You're almost certainly on a Blackwell-class card (RTX PRO Blackwell,
-RTX 50-series) and an older didgpu (< 0.1.1). Upgrade to didgpu ≥
-0.1.1 — those versions added `sm_120` and a `compute_120` PTX target.
+## How long does a bootstrap take?
 
-## How long does a typical bootstrap run take?
+It depends much more on the estimator than on the hardware. The measured times
+in [GPU and performance](08-gpu-and-performance.qmd) range from seconds for
+`didgpu()` with 100 draws on 1,000 units (with 12 workers) to minutes for
+`didgpu_cs()` with 1,000 draws on 100,000 units without a GPU. `didgpu()` and
+`didgpu_cs()` do not need a bootstrap in most cases: their analytic standard
+errors are the default.
 
-For a panel of 200 units × 12 periods × 500 bootstrap reps:
+## My bootstrap stopped after hours. Do I have to start over?
 
-* `backend = "r"` — minutes to ~30 min depending on estimator;
-* `backend = "cuda"` (Ampere or newer) — seconds to a couple of
-  minutes.
+No, if you passed `checkpoint_dir`. Run the same call again, or
+`didgpu_resume()`, and the run continues from the last saved draw. See
+[Reproducibility and checkpointing](10-reproducibility-checkpointing.qmd).
 
-For larger panels the gap widens. See
-[Chapter 8 — GPU & Performance](08-gpu-and-performance.qmd) for indicative
-numbers.
+## Does didgpu agree with DIDmultiplegtDYN, did and fect?
 
-## My bootstrap crashed at hour 11 of 12. Do I have to start over?
+Yes, from version 0.2.2 on. In December 2026 each estimator was compared with
+its reference package on thousands of random panels, with random options,
+gaps and missing values, and with or without never-treated units. Earlier
+versions gave wrong results on some of these panels; see `NEWS.md`. With the
+same seed, the bootstrap standard errors of `didgpu()` are those of
+`DIDmultiplegtDYN`. [Agreement with the reference
+packages](12a-verification.qmd) shows the comparisons for the examples in this
+book, and the help pages list the known differences.
 
-No. As long as you passed a `checkpoint_dir` and a `seed`, just rerun
-the same call. didgpu picks up at the first missing cell. See
-[Chapter 10 — Reproducibility & checkpointing](10-reproducibility-checkpointing.qmd).
+## Can I use sampling weights?
 
-## Does didgpu agree with DIDmultiplegtDYN / did / fect?
-
-Yes, from version 0.2.2 on. In December 2026 each estimator was compared with its
-reference package on thousands of random panels, with random options, gaps and
-missing values, and with or without never-treated units. Earlier versions gave
-wrong results on some of these panels: see `NEWS.md`. With the same seed the bootstrap standard errors of
-`didgpu()` are those of `DIDmultiplegtDYN` too. Differences are listed in
-`NEWS.md` and on the help pages.
-
-## Can I use didgpu with weighted panels?
-
-`didgpu()` and `didgpu_did_static()` take a `weight = "wt_col"` argument; the
-other estimators do not. In `didgpu()` the four sample-size columns (`N`, `Switchers`, `N.w`, `Switchers.w`)
-report both unweighted counts and weighted sums explicitly, so you
-know exactly what you're being shown.
+`didgpu()`, `didgpu_cs()` and `didgpu_did_static()` take a `weight` argument
+naming a column of weights. The other three do not. In `didgpu()`,
+`fit$results` reports both the unweighted counts (`N`, `Switchers`) and the
+weighted ones (`N.w`, `Switchers.w`).
 
 ## How do I cite didgpu?
 
-`citation("didgpu")`. didgpu also reminds you in its print output to
-cite the *method* paper for whichever estimator you ran (de
-Chaisemartin & D'Haultfoeuille, Callaway & Sant'Anna, Liu et al.,
-Athey et al., as appropriate).
+Run `citation("didgpu")`, and cite the method paper of each estimator you
+used as well. They are listed in the [Welcome](../index.qmd) page and at the
+top of each estimator's chapter.
 
-## Where do I report bugs?
+## Where do I report a bug?
 
-<https://github.com/JoshuaAmmons/didgpu/issues>. Please include a
-reproducible example using `didgpu_simulate_panel()` or your own
-small panel; the package's print methods and `didgpu_glance()` /
-`didgpu_tidy()` are useful for paste-into-issue summaries.
+At <https://github.com/JoshuaAmmons/didgpu/issues>. A small reproducible
+example helps most: `didgpu_simulate_panel()` can generate one, and the output
+of `didgpu_tidy()` and `sessionInfo()` is easy to paste.
