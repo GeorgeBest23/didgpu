@@ -101,8 +101,8 @@ fit
 
 The printout gives $DID_M$, its bootstrap standard error and confidence
 interval, and the number of switchers. Its closing lines are the package's
-own description of the estimator; note that $DID_M$ assumes no dynamic
-effects.
+own description of the estimator. Whatever that description says, $DID_M$
+assumes that past treatment does not affect current outcomes.
 
 ```{r}
 #| include: false

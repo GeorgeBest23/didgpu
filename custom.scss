@@ -29,10 +29,11 @@ $footer-bg:        #ffffff;
 $code-color:       $didgpu-text;
 $code-bg:          $didgpu-code-bg;
 $code-block-bg:    $didgpu-code-bg;
+$pre-color:        $didgpu-text;
 
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto,
+$font-family-sans-serif: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto,
                          "Helvetica Neue", Arial, sans-serif;
-$font-family-monospace:  "JetBrains Mono", ui-monospace, SFMono-Regular,
+$font-family-monospace:  "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular,
                          Menlo, Consolas, monospace;
 $font-size-root:         17px;
 $line-height-base:       1.65;
@@ -164,6 +165,11 @@ main table thead th { border-bottom: 2px solid $didgpu-border; }
 }
 .didgpu-example > * { min-width: 0; }
 @media (max-width: 991.98px) { .didgpu-example { grid-template-columns: minmax(0, 1fr); } }
+
+// Output blocks and plain-text code take the body text color, so they stay
+// readable in both modes (Bootstrap otherwise keeps them near-black).
+pre, pre code, .cell-output pre, .cell-output pre code,
+div.sourceCode, pre.sourceCode { color: $didgpu-text; }
 
 // Navbar links: Quarto removes the outline, so put it back for keyboard users.
 .navbar .navbar-nav .nav-link:focus-visible,

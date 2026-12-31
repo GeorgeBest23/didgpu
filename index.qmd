@@ -25,6 +25,17 @@ source("_common.R")
 <img src="assets/logo.png" alt="didgpu logo: a small event-study plot inside a hexagon">
 :::
 
+## What it does {.unnumbered}
+
+Difference-in-differences estimates the effect of a policy or event by
+comparing how outcomes changed for the units it affected with how they
+changed, over the same periods, for units it did not affect. When units are
+treated at different times, or the effect changes over time, the usual
+two-way fixed effects regression can give a misleading answer. didgpu
+implements six estimators designed for those cases, behind one interface, and
+checks each one against the R package written by the estimator's authors. If
+the terms are new to you, start with [Key terms](chapters/02a-key-terms.qmd).
+
 ## Install {.unnumbered}
 
 ```r
@@ -71,7 +82,7 @@ didgpu_tidy(fit)[, c("term", "estimate", "conf.low", "conf.high")]
 #| echo: false
 #| fig-width: 6
 #| fig-height: 4.2
-#| fig-alt: "Event-study plot from the example: three placebo estimates close to zero before treatment, then five effect estimates rising from about 0.5 to 1.3 and back to about 0.85, each with a 95% confidence interval."
+#| fig-alt: !expr event_study_alt(fit)
 fit$plot
 ```
 
@@ -95,8 +106,10 @@ $10^{-14}$ on every comparison in this book.
 
 ::: {.didgpu-card}
 ### Large panels in less memory {.unnumbered}
-`didgpu()` used 0.6 GB where `DIDmultiplegtDYN` used 6.6 GB on 1,000 units,
-and 1.3 GB instead of 22 GB on 100,000 units.
+`didgpu()` used `r bench("dcdh", 0, 1000, "r", what = "gb")` where
+`DIDmultiplegtDYN` used `r bench("dcdh", 0, 1000, "ref", what = "gb")` on
+1,000 units, and `r bench("dcdh", 0, 1e5, "r", what = "gb")` instead of
+`r bench("dcdh", 0, 1e5, "ref", what = "gb")` on 100,000 units.
 
 [See the benchmarks](chapters/08-gpu-and-performance.qmd)
 :::
@@ -176,29 +189,37 @@ whose dose barely moved.
 
 ## Agreement and benchmarks {.unnumbered}
 
-**Agreement.** [Agreement with the reference
+### Agreement {.unnumbered}
+
+[Agreement with the reference
 packages](chapters/12a-verification.qmd) runs didgpu and each reference
 package on the same simulated panels with matching options and reports the
-largest difference. The results on that page were computed on a MacBook Pro
-(Apple M1 Pro, R 4.6.1) on 31 December 2026, with didgpu 0.2.2,
-`DIDmultiplegtDYN` 2.4.2, `did` 2.5.1, `fect` 2.4.5, `contdid` 0.1.3 and
-`DIDmultiplegt` 2.1.0, and analytic standard errors throughout. Every
-difference was below $10^{-14}$. The comparisons cover the examples in this
+largest difference. This build of the book ran on
+`r trimws(format(Sys.Date(), "%e %B %Y"))`, on `r docs_machine()` with
+`r R.version.string`, didgpu `r packageVersion("didgpu")`,
+`DIDmultiplegtDYN` `r packageVersion("DIDmultiplegtDYN")`, `did`
+`r packageVersion("did")`, `fect` `r packageVersion("fect")`, `contdid`
+`r packageVersion("contdid")` and `DIDmultiplegt`
+`r packageVersion("DIDmultiplegt")`, with analytic standard errors
+throughout. Every difference was below $10^{-14}$; that page stops the build
+if one is not. The comparisons cover the examples in this
 book and a few common options; the package's tests cover more. Known
 differences are documented on the help pages: for instance, `didgpu_twfe()`
 handles leads and lags outside the data differently from `fixest`.
 
-**Speed and memory.** Measured on 20 December 2026, before version 0.2.2, on a
+### Speed and memory {.unnumbered}
+
+Measured on 20 December 2026, before version 0.2.2, on a
 laptop with a Core Ultra 9 275HX and an RTX PRO 5000 Blackwell GPU, R 4.6.0,
 on simulated staggered panels with 12 periods. Times are medians; memory is
 the peak the R process reserved.
 
 | Task | Reference package | didgpu, no GPU | didgpu, GPU |
 |---|---|---|---|
-| `didgpu()`, 1,000 units | 1.9 s, 6.6 GB | 0.5 s, 0.6 GB | 0.5 s, 0.9 GB |
-| `didgpu()`, 100,000 units | 20 s, 22 GB | 26 s, 1.3 GB | 29 s, 1.8 GB |
-| `didgpu()`, 1,000 units, 100 bootstrap draws | 538 s | 28 s (5.6 s with 12 workers) | 49 s |
-| `didgpu_cs()`, 100,000 units, 1,000 bootstrap draws | 15 s | 689 s | 9.3 s |
+| `didgpu()`, 1,000 units | `r bench_cell("dcdh", 0, 1000, "ref")` | `r bench_cell("dcdh", 0, 1000, "r")` | `r bench_cell("dcdh", 0, 1000, "cuda")` |
+| `didgpu()`, 100,000 units | `r bench_cell("dcdh", 0, 1e5, "ref")` | `r bench_cell("dcdh", 0, 1e5, "r")` | `r bench_cell("dcdh", 0, 1e5, "cuda")` |
+| `didgpu()`, 1,000 units, 100 bootstrap draws | `r bench("dcdh", 100, 1000, "ref")` | `r bench("dcdh", 100, 1000, "r")` (`r bench("dcdh", 100, 1000, "r12")` with 12 workers) | `r bench("dcdh", 100, 1000, "cuda")` |
+| `didgpu_cs()`, 100,000 units, 1,000 bootstrap draws | `r bench("cs", 1000, 1e5, "ref")` | `r bench("cs", 1000, 1e5, "r")` | `r bench("cs", 1000, 1e5, "cuda")` |
 
 The script is
 [`paper/benchmarks/run.R`](https://github.com/JoshuaAmmons/didgpu/tree/main/paper/benchmarks)

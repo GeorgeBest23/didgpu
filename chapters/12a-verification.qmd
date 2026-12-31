@@ -255,10 +255,11 @@ ref <- suppressWarnings(contdid::cont_did(
   data = cdata, target_parameter = "level", aggregation = "dose",
   treatment_type = "continuous", control_group = "nevertreated",
   degree = 3, num_knots = 0, dvals = dv, bstrap = FALSE, cband = FALSE))
-c(ATT  = max(abs(ours$att.d - ref$att.d)),
-  ACRT = max(abs(ours$acrt.d - ref$acrt.d)),
-  overall_ATT  = abs(ours$overall_att - ref$overall_att),
-  overall_ACRT = abs(ours$overall_acrt - ref$overall_acrt))
+cont_diff <- c(ATT  = max(abs(ours$att.d - ref$att.d)),
+               ACRT = max(abs(ours$acrt.d - ref$acrt.d)),
+               overall_ATT  = abs(ours$overall_att - ref$overall_att),
+               overall_ACRT = abs(ours$overall_acrt - ref$overall_acrt))
+cont_diff
 ```
 
 ## `didgpu_did_static()` and `DIDmultiplegt`
@@ -297,15 +298,73 @@ sp$Y <- rnorm(150)[sp$unit] + 0.2 * sp$period + tau[sp$unit] * sp$D +
 ours <- didgpu_did_static(sp, "Y", "unit", "period", "D",
                           bootstrap_reps = 0, verbose = FALSE)
 ref  <- ref_did_m(sp, "Y", "unit", "period", "D")
-c(DID_M = abs(ours$did - as.numeric(ref$effect)),
-  switchers = abs(ours$n_switchers - as.numeric(ref$N_switchers_effect)))
+dm_diff <- c(DID_M = abs(ours$did - as.numeric(ref$effect)),
+             switchers = abs(ours$n_switchers - as.numeric(ref$N_switchers_effect)))
+dm_diff
 ```
+
+```{r}
+#| include: false
+#| error: false
+# The homepage and this page say that every difference is below 1e-14.
+# Stop the build if that is no longer true, or if a comparison failed to run.
+all_diffs <- c(unlist(dyn), unlist(cs), unlist(fect_diff), unlist(cont_diff),
+               unlist(dm_diff))
+stopifnot(length(all_diffs) > 0, all(is.finite(all_diffs)),
+          max(all_diffs) < 1e-14)
+```
+
+Across every comparison on this page, the largest difference is
+`r fmt(max(all_diffs))`.
 
 ## `didgpu_did_continuous()`
 
 There is no R package for the estimator of @dechaisemartin2024continuous to
 compare with. The [Continuous treatments](07-continuous-treatment.qmd) chapter
 shows it recovering a known dose-response in a simulation.
+
+## Reproducing these results
+
+Every number in this book comes from code you can run yourself. To rebuild
+the whole book:
+
+1. Install [R](https://cloud.r-project.org) (4.1 or later) and
+   [Quarto](https://quarto.org/docs/get-started/).
+2. Download the source, either with
+   `git clone https://github.com/JoshuaAmmons/didgpu.git` or from the green
+   *Code* button on the [GitHub page](https://github.com/JoshuaAmmons/didgpu).
+3. In R, install didgpu and the packages it is compared with:
+
+   ```r
+   install.packages(c("didgpu", "DIDmultiplegtDYN", "did", "fect",
+                      "contdid", "DIDmultiplegt", "ggplot2", "knitr",
+                      "rmarkdown"))
+   install.packages("polars", repos = "https://rpolars.r-universe.dev")
+   ```
+
+4. In a terminal, inside the downloaded folder, delete the `_freeze` folder,
+   which holds the results of the last build, and run `quarto render`. Every
+   chapter then runs its code again.
+
+The numbers in the text are computed from that code as the book is built,
+and the build stops with an error if a statement in the text no longer
+matches the results. Your results should match this page to within rounding
+error if you have the same package versions; with other versions they can
+differ.
+
+To run a single example instead, copy its code into R. Each chapter first
+runs `_common.R` from the top folder of the source, which loads didgpu and
+sets print options and the plot style. This chapter also defines a small
+helper, `ref_did_m()`, that fixes the bug in `DIDmultiplegt` described above;
+it is in the source of this page, `chapters/12a-verification.qmd`.
+
+The computer and software this build used:
+
+```{r}
+#| label: session-info
+#| echo: false
+sessionInfo()
+```
 
 ## References
 

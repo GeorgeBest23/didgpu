@@ -15,6 +15,11 @@ inverse probability weighting (IPW) and doubly robust (DR) estimators,
 never-treated and not-yet-treated comparison groups, anticipation, sampling
 weights and unbalanced panels.
 
+Put simply, it sorts the treated units into cohorts by the period in which
+they started treatment, compares each cohort in each period with units that
+are not treated in that period, and then averages those comparisons in the
+way you ask for.
+
 The treatment must be binary and absorbing: once a unit is treated, it stays
 treated. A unit's cohort $g$ is the first period in which it is treated. If
 your treatment can switch off, use [`didgpu()`](03-dynamic-did.qmd) or
@@ -138,13 +143,23 @@ cmp <- data.frame(
   doubly_robust   = round(ed$estimate, 3)
 )
 knitr::kable(cmp, align = "r")
+# The text below describes this table. Stop the build if it changes.
+post <- cmp$event_time >= 0
+pre_raw <- fit_raw$aggregation$estimate[fit_raw$aggregation$event_time < 0]
+stopifnot(all(pre_raw > 0), all(cmp$no_covariates[!post] > 0),
+          all(diff(cmp$no_covariates[post] - cmp$truth[post]) > 0),
+          max(abs(cmp$doubly_robust - cmp$truth)) < 0.15)
+```
+
+```{r}
+#| include: false
+dr_gap <- max(abs(cmp$doubly_robust - cmp$truth))
 ```
 
 Without the covariate, every pre-treatment estimate is positive, and the
 post-treatment estimates overstate the effect by more the longer units have
-been treated, because treated units trend upward faster. With `x`, the
-pre-treatment estimates are close to zero and the post-treatment estimates
-are close to the true effects.
+been treated, because treated units trend upward faster. With `x`, every
+estimate in the table is within `r sprintf("%.2f", dr_gap)` of the truth.
 
 ## Aggregations
 

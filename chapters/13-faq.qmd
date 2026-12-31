@@ -2,6 +2,11 @@
 title: "FAQ"
 ---
 
+```{r}
+#| include: false
+source("_common.R")
+```
+
 ## Installing
 
 ### Do I need a GPU?
@@ -48,8 +53,10 @@ keep a fit off the GPU, pass `backend = "cpu"` or `backend = "r"`.
 ### How much memory does `didgpu()` need?
 
 Far less than `DIDmultiplegtDYN`. In the benchmarks, the R process peaked at
-0.6 GB for 1,000 units and 1.3 GB for 100,000 units without a GPU, where
-`DIDmultiplegtDYN` reserved 6.6 GB and 22 GB; see
+`r bench("dcdh", 0, 1000, "r", what = "gb")` for 1,000 units and
+`r bench("dcdh", 0, 1e5, "r", what = "gb")` for 100,000 units without a GPU,
+where `DIDmultiplegtDYN` reserved `r bench("dcdh", 0, 1000, "ref", what = "gb")`
+and `r bench("dcdh", 0, 1e5, "ref", what = "gb")`; see
 [GPU and performance](08-gpu-and-performance.qmd).
 
 ## Results differ from another package

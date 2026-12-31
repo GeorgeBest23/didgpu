@@ -53,8 +53,9 @@ treatment in period 1. For $\ell = 1, 2, \dots$, the estimator `Effect_ℓ`
 compares the change in the outcome of these "switchers" from $F_g - 1$ to
 $F_g - 1 + \ell$ with the change over the same periods among groups that had
 the same period-1 treatment and had not switched yet. Under parallel trends
-and no anticipation, `Effect_ℓ` is the average effect of having switched
-$\ell$ periods earlier, relative to keeping the period-1 treatment.
+and no anticipation, `Effect_ℓ` is the average effect of the switch in the
+$\ell$-th period of the new treatment, counting the switch period as the
+first, compared with keeping the period-1 treatment.
 
 The placebos, `Placebo_ℓ`, make the same comparison for the $\ell$ periods
 before the switch. Under the same assumptions they should be close to zero.
@@ -66,9 +67,9 @@ effects, and all placebos, are zero.
 ## Example
 
 `didgpu_simulate_panel()` creates a panel in which the true effects are known.
-Here 60 units are observed for 12 periods. 36 of them start treatment between
-periods 4 and 9 and stay treated; the other 24 are never treated. The effect
-of treatment is 0.5 in the first period, then 1.0, 1.2, 1.0 and 0.8.
+Here 60 units are observed for 12 periods. Some start treatment between
+periods 4 and 9 and stay treated; the rest are never treated. The effect of
+treatment is 0.5 in the first period, then 1.0, 1.2, 1.0 and 0.8.
 
 ```{r}
 panel <- didgpu_simulate_panel(
@@ -78,9 +79,11 @@ panel <- didgpu_simulate_panel(
   sigma = 0.4, seed = 17
 )
 head(panel)
+table(treated = tapply(panel$D, panel$unit, max))
 ```
 
-The call names the outcome, group, period and treatment columns, then asks
+`r sum(tapply(panel$D, panel$unit, max))` units are treated at some point
+and `r sum(tapply(panel$D, panel$unit, max) == 0)` never are. The call names the outcome, group, period and treatment columns, then asks
 for five effects and three placebos.
 
 ```{r}
@@ -110,6 +113,9 @@ eff <- td[td$kind == "effect", ]
 pla <- td[td$kind == "placebo", ]
 truth <- attr(panel, "truth")$tau_profile
 covered <- sum(eff$conf.low <= truth & truth <= eff$conf.high)
+# The text below describes these results. Stop the build if they change.
+stopifnot(covered == 5, fit$results$p_jointplacebo >= 0.05,
+          sum(pla$p.value < 0.05) == 2)
 ```
 
 ## Interpretation
@@ -127,7 +133,7 @@ By default `didgpu()` also draws the event-study graph, as
 
 ```{r}
 #| fig-cap: "Event-study estimates with 95% confidence intervals. Period 0 is the last period before the switch."
-#| fig-alt: "Event-study plot: three placebo estimates near zero before treatment and five effect estimates after it, rising from about 0.5 to about 1.3 and falling to about 0.85, each with a 95% confidence interval."
+#| fig-alt: !expr event_study_alt(fit)
 fit$plot
 ```
 
@@ -206,10 +212,17 @@ fit_out <- didgpu(bidir, "Y", "unit", "period", "D", effects = 3,
 rbind(switch_in = coef(fit_in)[1:3], switch_out = coef(fit_out)[1:3])
 ```
 
+```{r}
+#| include: false
+so <- sprintf("%.2f", coef(fit_out)[1:3])
+stopifnot(all(coef(fit_in)[1:3] > 0), all(coef(fit_out)[1:3] > 0))
+```
+
 As in `DIDmultiplegtDYN`, the effects of switchers out are reported as the
 effect of the treatment they gave up, not as the change in their outcome. A
 treatment that raises outcomes therefore gives positive estimates in both
-directions, here close to 0.5, 0.8 and 1.0 for the switchers out. With the
+directions: here `r so[1]`, `r so[2]` and `r so[3]` for the switchers out,
+against true values of 0.5, 0.8 and 1.0. With the
 default `switchers = ""`, the two directions are pooled into one estimate.
 
 ## Standard errors

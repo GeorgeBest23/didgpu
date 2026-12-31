@@ -4,6 +4,9 @@ project:
   execute-dir: project
   pre-render: tools/build-reference.R
   post-render: tools/post-render.R
+  resources:
+    - assets/fonts/*.woff2
+    - assets/fonts/OFL-*.txt
 
 book:
   title: "didgpu"
@@ -41,6 +44,7 @@ book:
       chapters:
         - chapters/01-installation.qmd
         - chapters/02-quickstart.qmd
+        - chapters/02a-key-terms.qmd
         - chapters/02b-choosing-estimator.qmd
     - part: "Estimators"
       chapters:
@@ -117,8 +121,9 @@ format:
     code-overflow: scroll
     code-block-bg: true
     highlight-style:
-      light: github
-      dark: github-dark
+      light: assets/didgpu-light.theme
+      dark: assets/didgpu-dark.theme
+    css: assets/fonts/fonts.css
     toc: true
     toc-depth: 3
     toc-location: right

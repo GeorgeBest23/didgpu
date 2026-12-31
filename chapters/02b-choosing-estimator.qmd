@@ -2,11 +2,17 @@
 title: "Choosing an estimator"
 ---
 
+```{r}
+#| include: false
+source("_common.R")
+```
+
 didgpu has six estimators. They answer related questions under different
 assumptions, and which one fits depends on three things: how the treatment is
 coded (binary or continuous, absorbing or not), whether units start treatment
 at different times, and which identifying assumption you are prepared to
-defend. This chapter goes through those questions. The table at the end
+defend. This chapter goes through those questions; [Key
+terms](02a-key-terms.qmd) explains the vocabulary. The table at the end
 summarizes the answers.
 
 ## Decision table
@@ -147,7 +153,19 @@ errors match where didgpu draws the same samples as the reference package
 The reasons to use didgpu are speed, memory and long runs. On the benchmarks
 in [GPU and performance](08-gpu-and-performance.qmd), `didgpu()` needed a tenth
 of the memory or less of `DIDmultiplegtDYN` and bootstrapped 1,000 units with
-100 draws in 28 seconds instead of 538. Long bootstraps can be checkpointed
+100 draws in `r bench("dcdh", 100, 1000, "r")` instead of
+`r bench("dcdh", 100, 1000, "ref")`.
+
+```{r}
+#| include: false
+# "A tenth of the memory or less": check every didgpu() run on the CPU
+# against the matching DIDmultiplegtDYN run.
+d <- .bench[.bench$exp == "dcdh" & .bench$status == "ok", ]
+ours <- d[d$tool == "r", ]; ref <- d[d$tool == "ref", ]
+m <- match(paste(ours$variant, ours$B, ours$T, ours$n),
+           paste(ref$variant, ref$B, ref$T, ref$n))
+stopifnot(max(ours$peak_gb[!is.na(m)] / ref$peak_gb[m[!is.na(m)]]) <= 0.1)
+``` Long bootstraps can be checkpointed
 and resumed after a crash. `didgpu_cs()` is the exception: without a GPU its
 bootstrap is slower than `did`'s.
 

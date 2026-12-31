@@ -101,13 +101,20 @@ knitr::kable(data.frame(
 ), digits = 3)
 ```
 
+```{r}
+#| include: false
+err_att  <- max(abs(fit_cs$att.d - 2 * fit_cs$dose^2))
+err_acrt <- max(abs(fit_cs$acrt.d - 4 * fit_cs$dose))
+```
+
 ### Output
 
 The printout gives the cohort and the number of treated and comparison units,
 then $ATT(d)$ and $ACRT(d)$ at each value of `dvals` with their bootstrap
-standard errors, and the overall averages. In this simulation, the table
-shows $ATT(d)$ within about 0.05 of the truth at each dose and $ACRT(d)$, a
-slope and so harder to estimate, within about 0.1.
+standard errors, and the overall averages. In this simulation, the largest
+error in $ATT(d)$ across the four doses is `r sprintf("%.3f", err_att)`. The
+largest error in $ACRT(d)$, a slope and so harder to estimate, is
+`r sprintf("%.3f", err_acrt)`.
 
 `degree` is the degree of the B-spline and `num_knots` the number of interior
 knots; the defaults (a cubic with no interior knots) are those of `contdid`.
@@ -199,11 +206,18 @@ knitr::kable(data.frame(
 ), digits = 3)
 ```
 
+```{r}
+#| include: false
+err_nc <- max(abs(c(fit_nc$effect.d - (2 * fit_nc$dose - 0.5 * fit_nc$dose^2),
+                    fit_nc$acr.d - (2 - fit_nc$dose))))
+```
+
 ### Output
 
 The printout gives $effect(d)$ and $ACR(d)$ at each dose change in `dvals`,
 with their bootstrap standard errors, and the average causal response over
-all units. Here every estimate is within about 0.03 of the true value.
+all units. Here no estimate of $effect(d)$ or $ACR(d)$ is further than
+`r sprintf("%.3f", err_nc)` from the true value.
 
 `bandwidth` sets the kernel bandwidth of the nonparametric estimator. As with
 `didgpu_cs_continuous()`, standard errors come from 200 bootstrap draws by

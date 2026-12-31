@@ -1,0 +1,129 @@
+---
+title: "Key terms"
+---
+
+This page explains the vocabulary the rest of the book uses. If you have
+taken a course on causal inference or panel data, you can skip it.
+
+## Difference-in-differences
+
+Suppose a state raises its minimum wage and you want to know what that did to
+employment. Comparing the state's employment before and after the change
+mixes the policy with everything else that happened in those years.
+Comparing the state with other states mixes the policy with the ways states
+differ. Difference-in-differences combines the two comparisons: it takes the
+change in employment in the state that raised its wage and subtracts the
+change, over the same years, in states that did not. If employment in the two
+groups would have moved in parallel without the policy, what remains is the
+effect of the policy.
+
+With many units and periods, the usual way to make this comparison is a
+regression of the outcome on unit fixed effects, period fixed effects and a
+treatment indicator, called the two-way fixed effects regression. When units
+start treatment at different times and the effect differs across units or
+changes over time, that regression also compares newly treated units with
+units treated earlier, whose outcomes are still moving because of their own
+treatment. Its estimate can then be far from the average effect, and can
+even have the wrong sign [@goodmanbacon2021difference;
+@dechaisemartin2020twoway]. The estimators in didgpu are built to avoid those
+comparisons. They rest on different assumptions;
+[Choosing an estimator](02b-choosing-estimator.qmd) compares them.
+
+## Terms
+
+Panel
+:   A dataset that follows the same units (people, firms, counties, states)
+    over several periods. didgpu expects it in long format, with one row per
+    unit and period. `didgpu()` calls the unit column `group`.
+
+Treatment
+:   The policy or event whose effect you want to measure. It is a column of
+    the panel: 1 in the periods a unit is treated and 0 otherwise, or an
+    amount (a dose) when treatment can be larger or smaller.
+
+Treated and comparison units
+:   Treated units receive the treatment at some point. Comparison units, also
+    called controls, stand in for what would have happened to the treated
+    units without it. Some estimators use units that are never treated as
+    comparisons; others also use units that are not treated *yet*.
+
+Staggered adoption
+:   Units start treatment in different periods, as when states pass the same
+    law in different years.
+
+Absorbing treatment
+:   Once a unit is treated, it stays treated. A treatment that can stop again
+    is said to switch on and off.
+
+Cohort
+:   The units that start treatment in the same period. `didgpu_cs()` writes
+    the first treated period of a cohort as $g$.
+
+Switcher
+:   A unit whose treatment changes during the panel. `didgpu()` and
+    `didgpu_did_static()` report how many switchers each estimate uses.
+
+Parallel trends
+:   The assumption behind difference-in-differences: without treatment, the
+    average outcome of the treated units would have changed by the same
+    amount as that of the comparison units. It cannot be checked directly,
+    because nobody observes what treated units would have looked like
+    untreated.
+
+ATT
+:   The average treatment effect on the treated: the average effect among
+    the units that were treated. It can differ from the effect the treatment
+    would have had on everyone else.
+
+Event study
+:   Effects reported by time since treatment started: the effect in the first
+    treated period, in the second, and so on. `didgpu()` labels them
+    `Effect_1`, `Effect_2`, ...; `didgpu_cs()` labels them by event time
+    $e = 0, 1, \dots$. Both start counting at the first treated period.
+
+Placebo estimate
+:   The same comparison made in periods before treatment started, where there
+    is no effect to find. Estimates far from zero suggest that treated and
+    comparison units were already moving apart, which casts doubt on parallel
+    trends. These are also called pre-trend tests.
+
+Standard error and confidence interval
+:   The standard error measures how much an estimate would vary across
+    samples. A 95% confidence interval, roughly the estimate plus or minus two
+    standard errors, is built so that 95% of intervals made this way contain
+    the true value.
+
+Clustering
+:   Observations of the same unit in different periods are not independent.
+    Clustered standard errors allow for that. didgpu clusters by unit unless
+    told otherwise.
+
+Bootstrap
+:   A way to compute standard errors by repeating the estimation on many
+    resampled versions of the data. It is slower than the formulas behind
+    the default standard errors.
+
+Covariates
+:   Other characteristics of the units, such as size or income. They are
+    used when parallel trends is plausible only among units that are alike
+    on them.
+
+Interactive fixed effects and matrix completion
+:   Models used by `didgpu_fect()` that let units respond differently to
+    shocks common to all of them, so that parallel trends does not have to
+    hold exactly. [Counterfactual estimators](05-fect-ifect-mc.qmd) explains
+    them.
+
+GPU and CUDA
+:   A GPU is a graphics card, which can do many simple calculations at once.
+    CUDA is NVIDIA's software for programming one. didgpu runs without
+    either; a GPU speeds up only the bootstrap of `didgpu_cs()`.
+
+Checkpoint
+:   A file that saves the finished parts of a long computation, so that a
+    run that stops can continue where it left off.
+
+## References
+
+::: {#refs}
+:::

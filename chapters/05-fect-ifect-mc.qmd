@@ -148,12 +148,25 @@ asks whether they are within `delta` of zero, so that a precise estimate near
 zero counts as evidence for the assumption rather than a failure to reject it:
 
 ```{r}
-didgpu_fect_equivalence(pl_ife, delta = 0.5)
+eq <- didgpu_fect_equivalence(pl_ife, delta = 0.5)
+eq
+```
+
+```{r}
+#| include: false
+# The text describes these results. Stop the build if they change.
+stopifnot(abs(ate(fit_fe)$estimate - 1) > 1,
+          ate(fit_ife)$conf.low <= 1, 1 <= ate(fit_ife)$conf.high,
+          ate(fit_ife)$estimate < ate(fit_mc)$estimate,
+          ate(fit_mc)$estimate < ate(fit_fe)$estimate,
+          attr(pl_fe, "joint_p") < 0.05,
+          identical(as.logical(eq$passes_at_delta), c(TRUE, TRUE, FALSE)))
 ```
 
 At $\delta = 0.5$, the first two placebos are shown to be within 0.5 of zero.
-The third, at about -0.33 with a standard error near 0.2, is not: the data
-cannot rule out a pre-treatment effect of that size.
+The third, at `r sprintf("%.2f", eq$estimate[3])` with a standard error of
+`r sprintf("%.2f", eq$se[3])`, is not: the data cannot rule out a
+pre-treatment effect of that size.
 
 ## Choosing `r` and `lambda`
 
