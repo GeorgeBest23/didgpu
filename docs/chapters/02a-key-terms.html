@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.19">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <title>4&nbsp; Key terms – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
@@ -47,7 +45,6 @@ div.csl-indent {
   margin-left: 2em;
 }</style>
 
-
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -68,10 +65,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -96,12 +92,7 @@ div.csl-indent {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -126,19 +117,16 @@ const typesetMath = (el) => {
 window.Quarto = {
   typesetMath
 };
-</script>
-
-<link rel="stylesheet" href="../assets/fonts/fonts.css">
+</script><link rel="stylesheet" href="../assets/fonts/fonts.css">
 <meta property="og:title" content="4&nbsp; Key terms – didgpu">
-<meta property="og:description" content="">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
 <meta name="twitter:title" content="4&nbsp; Key terms – didgpu">
-<meta name="twitter:description" content="">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-
 <body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -313,14 +301,10 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo light-content">
-    <img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo dark-content">
-    </a>
+    <img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo light-content"><img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo dark-content"></a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -328,7 +312,7 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
+<li class="nav-item">
     <a class="nav-link active" href="../chapters/01-installation.html" aria-current="page"> 
 <span class="menu-text">Get Started</span></a>
   </li>  
@@ -336,8 +320,8 @@ window.Quarto = {
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-estimators" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Estimators</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-estimators">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-estimators">
+<li>
     <a class="dropdown-item" href="../chapters/02b-choosing-estimator.html">
  <span class="dropdown-text">Choosing an estimator</span></a>
   </li>  
@@ -362,14 +346,14 @@ window.Quarto = {
  <span class="dropdown-text">Continuous treatments</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item">
     <a class="nav-link" href="../reference/index.html"> 
 <span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
-<span class="menu-text">GPU</span></a>
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/13-faq.html"> 
@@ -380,15 +364,13 @@ window.Quarto = {
 <span class="menu-text">Changelog</span></a>
   </li>  
 </ul>
-          </div> <!-- /navcollapse -->
+</div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
     <a href="https://github.com/JoshuaAmmons/didgpu" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -396,15 +378,11 @@ window.Quarto = {
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">didgpu</span></span></a>
@@ -418,8 +396,8 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/01-installation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Installation</span></span></a>
@@ -444,194 +422,230 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimators</span></a>
+ <span class="menu-text">Learn DiD</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estimators</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
  <span class="menu-text">Advanced</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Reference</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
  <span class="menu-text">Function reference</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#difference-in-differences" id="toc-difference-in-differences" class="nav-link active" data-scroll-target="#difference-in-differences"><span class="header-section-number">4.1</span> Difference-in-differences</a></li>
+<li><a href="#difference-in-differences" id="toc-difference-in-differences" class="nav-link active" data-scroll-target="#difference-in-differences"><span class="header-section-number">4.1</span> Difference-in-differences</a></li>
   <li><a href="#terms" id="toc-terms" class="nav-link" data-scroll-target="#terms"><span class="header-section-number">4.2</span> Terms</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">4.3</span> References</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/02a-key-terms.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/02a-key-terms.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-installation.html">Getting Started</a></li><li class="breadcrumb-item"><a href="../chapters/02a-key-terms.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Key terms</span></a></li></ol></nav>
-<div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Key terms</span></h1>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-installation.html">Getting Started</a></li><li class="breadcrumb-item"><a href="../chapters/02a-key-terms.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Key terms</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Key terms</span>
+</h1>
 </div>
 
 
@@ -645,17 +659,14 @@ window.Quarto = {
   
 
 
-</header>
-
-
-<p>This page explains the vocabulary the rest of the book uses. If you have taken a course on causal inference or panel data, you can skip it.</p>
-<section id="difference-in-differences" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="difference-in-differences"><span class="header-section-number">4.1</span> Difference-in-differences</h2>
+</header><p>This page explains the vocabulary the rest of the book uses. If you have taken a course on causal inference or panel data, you can skip it.</p>
+<section id="difference-in-differences" class="level2" data-number="4.1"><h2 data-number="4.1" class="anchored" data-anchor-id="difference-in-differences">
+<span class="header-section-number">4.1</span> Difference-in-differences</h2>
 <p>Suppose a state raises its minimum wage and you want to know what that did to employment. Comparing the state’s employment before and after the change mixes the policy with everything else that happened in those years. Comparing the state with other states mixes the policy with the ways states differ. Difference-in-differences combines the two comparisons: it takes the change in employment in the state that raised its wage and subtracts the change, over the same years, in states that did not. If employment in the two groups would have moved in parallel without the policy, what remains is the effect of the policy.</p>
-<p>With many units and periods, the usual way to make this comparison is a regression of the outcome on unit fixed effects, period fixed effects and a treatment indicator, called the two-way fixed effects regression. When units start treatment at different times and the effect differs across units or changes over time, that regression also compares newly treated units with units treated earlier, whose outcomes are still moving because of their own treatment. Its estimate can then be far from the average effect, and can even have the wrong sign <span class="citation" data-cites="goodmanbacon2021difference dechaisemartin2020twoway">(<a href="02-quickstart.html#ref-goodmanbacon2021difference" role="doc-biblioref">Goodman-Bacon 2021</a>; <a href="02-quickstart.html#ref-dechaisemartin2020twoway" role="doc-biblioref"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> 2020</a>)</span>. The estimators in didgpu are built to avoid those comparisons. They rest on different assumptions; <a href="../chapters/02b-choosing-estimator.html">Choosing an estimator</a> compares them.</p>
-</section>
-<section id="terms" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="terms"><span class="header-section-number">4.2</span> Terms</h2>
+<p>With many units and periods, the usual way to make this comparison is a regression of the outcome on unit fixed effects, period fixed effects and a treatment indicator, called the two-way fixed effects regression. When units start treatment at different times and the effect differs across units or changes over time, that regression also compares newly treated units with units treated earlier, whose outcomes are still moving because of their own treatment. Its estimate can then be far from the average effect, and can even have the wrong sign <span class="citation" data-cites="goodmanbacon2021difference dechaisemartin2020twoway">(<a href="#ref-goodmanbacon2021difference" role="doc-biblioref">Goodman-Bacon 2021</a>; <a href="#ref-dechaisemartin2020twoway" role="doc-biblioref"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> 2020</a>)</span>. The estimators in didgpu are built to avoid those comparisons. They rest on different assumptions; <a href="../chapters/02b-choosing-estimator.html">Choosing an estimator</a> compares them.</p>
+<p>In numbers, with invented figures: a city that raised its minimum wage went from 20 to 21 thousand jobs, a change of +1 thousand, while a similar city that kept its old minimum wage went from 24 to 22 thousand, a change of −2 thousand. The difference between the two changes, +3 thousand jobs, is the difference-in-differences estimate. The <a href="../chapters/L1-four-numbers.html">Learn DiD pages</a> work through this from the start.</p>
+</section><section id="terms" class="level2" data-number="4.2"><h2 data-number="4.2" class="anchored" data-anchor-id="terms">
+<span class="header-section-number">4.2</span> Terms</h2>
 <dl>
 <dt>Panel</dt>
 <dd>
@@ -665,9 +676,25 @@ A dataset that follows the same units (people, firms, counties, states) over sev
 <dd>
 The policy or event whose effect you want to measure. It is a column of the panel: 1 in the periods a unit is treated and 0 otherwise, or an amount (a dose) when treatment can be larger or smaller.
 </dd>
+<dt>Dose</dt>
+<dd>
+The amount of treatment a unit receives, when treatment is not simply on or off. For example, three counties receive 0, 2 and 5 million dollars of road money (invented): the first is untreated, and the other two received different doses.
+</dd>
 <dt>Treated and comparison units</dt>
 <dd>
 Treated units receive the treatment at some point. Comparison units, also called controls, stand in for what would have happened to the treated units without it. Some estimators use units that are never treated as comparisons; others also use units that are not treated <em>yet</em>.
+</dd>
+<dt>Counterfactual</dt>
+<dd>
+What would have happened to the treated units without the treatment. It is never observed, so the method estimates it from the comparison units. In the example above, if the treated city had changed like the comparison city, it would have had 20 − 2 = 18 thousand jobs instead of 21 thousand.
+</dd>
+<dt>Never-treated units</dt>
+<dd>
+Units that are not treated in any period of the data.
+</dd>
+<dt>Not-yet-treated units</dt>
+<dd>
+Units not treated by a given period: those that start treatment later, and those never treated. Suppose city A starts treatment in year 2, city B in year 3, and city C never. In year 2 the not-yet-treated cities are B and C, so C counts even though it is never treated. <code>didgpu_cs(control_group = "notyet")</code> uses exactly this group: for an effect in period <span class="math inline">\(t\)</span> it compares with every unit not yet treated in <span class="math inline">\(t\)</span>, never-treated units included.
 </dd>
 <dt>Staggered adoption</dt>
 <dd>
@@ -687,7 +714,14 @@ A unit whose treatment changes during the panel. <code>didgpu()</code> and <code
 </dd>
 <dt>Parallel trends</dt>
 <dd>
-The assumption behind difference-in-differences: without treatment, the average outcome of the treated units would have changed by the same amount as that of the comparison units. It cannot be checked directly, because nobody observes what treated units would have looked like untreated.
+The assumption behind difference-in-differences: without treatment, the average outcome of the treated units would have changed by the same amount as that of the comparison units. It cannot be checked directly, because nobody observes what treated units would have looked like untreated. In the example above, it says the treated city would have changed by −2 thousand jobs, like the comparison city. It concerns changes, not levels: the treated city started 4 thousand jobs lower, and that does not matter.
+</dd>
+<dt>Fixed effects</dt>
+<dd>
+In a regression, a separate constant for each unit and one for each period. With invented numbers, a small city has 10 and then 11 thousand jobs, and a large city 30 and then
+<ol start="31" type="1">
+<li>The city constants absorb the gap of 20 thousand between them, and the year constants absorb the 1 thousand both gained in year 2, so neither is mistaken for the effect of a policy.</li>
+</ol>
 </dd>
 <dt>ATT</dt>
 <dd>
@@ -729,10 +763,8 @@ A GPU is a graphics card, which can do many simple calculations at once. CUDA is
 <dd>
 A file that saves the finished parts of a long computation, so that a run that stops can continue where it left off.
 </dd>
-</dl>
-</section>
-<section id="references" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="references"><span class="header-section-number">4.3</span> References</h2>
+</dl></section><section id="references" class="level2" data-number="4.3"><h2 data-number="4.3" class="anchored" data-anchor-id="references">
+<span class="header-section-number">4.3</span> References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-dechaisemartin2020twoway" class="csl-entry" role="listitem">
 <span class="nocase">de Chaisemartin, Clément, and Xavier D’Haultfœuille</span>. 2020. <span>“Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects.”</span> <em>American Economic Review</em> 110 (9): 2964–96. <a href="https://doi.org/10.1257/aer.20181169">https://doi.org/10.1257/aer.20181169</a>.
@@ -743,10 +775,7 @@ Goodman-Bacon, Andrew. 2021. <span>“Difference-in-Differences with Variation i
 </div>
 
 
-</section>
-
-</main> <!-- /main -->
-<script>
+</section></main><!-- /main --><script>
 // "Copy page as Markdown": copies this page's content for pasting into an
 // editor or an AI assistant. Uses the page's .llms.md file when the site has
 // one, and otherwise converts the rendered page.
@@ -830,8 +859,7 @@ Goodman-Bacon, Andrew. 2021. <span>“Difference-in-Differences with Variation i
     if (host.id === "quarto-margin-sidebar") host.insertBefore(wrap, host.firstChild); else host.appendChild(wrap);
   });
 })();
-</script>
-<script id="quarto-html-after-body" type="application/javascript">
+</script><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -1243,9 +1271,7 @@ Goodman-Bacon, Andrew. 2021. <span>“Difference-in-Differences with Variation i
       }
     }
   });
-  </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
       <a href="../chapters/02-quickstart.html" class="pagination-link" aria-label="Quick start">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Quick start</span></span>
       </a>          
@@ -1257,8 +1283,18 @@ Goodman-Bacon, Andrew. 2021. <span>“Difference-in-Differences with Variation i
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/02a-key-terms.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
-
-
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/02a-key-terms.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>

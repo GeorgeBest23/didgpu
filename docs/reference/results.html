@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 
-<title>21&nbsp; Results and plots – didgpu</title>
+<title>26&nbsp; Results and plots – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -84,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -116,12 +117,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<meta property="og:title" content="21&nbsp; Results and plots – didgpu">
-<meta property="og:description" content="">
+<meta property="og:title" content="26&nbsp; Results and plots – didgpu">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/reference/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
-<meta name="twitter:title" content="21&nbsp; Results and plots – didgpu">
-<meta name="twitter:description" content="">
+<meta name="twitter:title" content="26&nbsp; Results and plots – didgpu">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/reference/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -355,8 +356,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
-<span class="menu-text">GPU</span></a>
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/13-faq.html"> 
@@ -379,7 +380,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/results.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/results.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -435,7 +436,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimators</span></a>
+ <span class="menu-text">Learn DiD</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -443,32 +444,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
   </div>
 </li>
       </ul>
@@ -476,7 +477,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced</span></a>
+ <span class="menu-text">Estimators</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -484,26 +485,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
@@ -511,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">Advanced</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -519,26 +526,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
@@ -546,7 +553,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Function reference</span></a>
+ <span class="menu-text">Reference</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -554,44 +561,79 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/results.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
   </div>
 </li>
       </ul>
@@ -606,160 +648,160 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#didgpu-tidy" id="toc-didgpu-tidy" class="nav-link active" data-scroll-target="#didgpu-tidy"><span class="header-section-number">21.1</span> <code>didgpu_tidy()</code></a>
+  <li><a href="#didgpu-tidy" id="toc-didgpu-tidy" class="nav-link active" data-scroll-target="#didgpu-tidy"><span class="header-section-number">26.1</span> <code>didgpu_tidy()</code></a>
   <ul class="collapse">
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage"><span class="header-section-number">21.1.1</span> Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments"><span class="header-section-number">21.1.2</span> Arguments</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value"><span class="header-section-number">21.1.3</span> Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">21.1.4</span> Examples</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage"><span class="header-section-number">26.1.1</span> Usage</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments"><span class="header-section-number">26.1.2</span> Arguments</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value"><span class="header-section-number">26.1.3</span> Value</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">26.1.4</span> Examples</a></li>
   </ul></li>
-  <li><a href="#tidy-didgpu-result" id="toc-tidy-didgpu-result" class="nav-link" data-scroll-target="#tidy-didgpu-result"><span class="header-section-number">21.2</span> <code>tidy.didgpu_result</code></a>
+  <li><a href="#tidy-didgpu-result" id="toc-tidy-didgpu-result" class="nav-link" data-scroll-target="#tidy-didgpu-result"><span class="header-section-number">26.2</span> <code>tidy.didgpu_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-1" id="toc-usage-1" class="nav-link" data-scroll-target="#usage-1"><span class="header-section-number">21.2.1</span> Usage</a></li>
-  <li><a href="#arguments-1" id="toc-arguments-1" class="nav-link" data-scroll-target="#arguments-1"><span class="header-section-number">21.2.2</span> Arguments</a></li>
-  <li><a href="#value-1" id="toc-value-1" class="nav-link" data-scroll-target="#value-1"><span class="header-section-number">21.2.3</span> Value</a></li>
+  <li><a href="#usage-1" id="toc-usage-1" class="nav-link" data-scroll-target="#usage-1"><span class="header-section-number">26.2.1</span> Usage</a></li>
+  <li><a href="#arguments-1" id="toc-arguments-1" class="nav-link" data-scroll-target="#arguments-1"><span class="header-section-number">26.2.2</span> Arguments</a></li>
+  <li><a href="#value-1" id="toc-value-1" class="nav-link" data-scroll-target="#value-1"><span class="header-section-number">26.2.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#didgpu-glance" id="toc-didgpu-glance" class="nav-link" data-scroll-target="#didgpu-glance"><span class="header-section-number">21.3</span> <code>didgpu_glance()</code></a>
+  <li><a href="#didgpu-glance" id="toc-didgpu-glance" class="nav-link" data-scroll-target="#didgpu-glance"><span class="header-section-number">26.3</span> <code>didgpu_glance()</code></a>
   <ul class="collapse">
-  <li><a href="#usage-2" id="toc-usage-2" class="nav-link" data-scroll-target="#usage-2"><span class="header-section-number">21.3.1</span> Usage</a></li>
-  <li><a href="#arguments-2" id="toc-arguments-2" class="nav-link" data-scroll-target="#arguments-2"><span class="header-section-number">21.3.2</span> Arguments</a></li>
-  <li><a href="#value-2" id="toc-value-2" class="nav-link" data-scroll-target="#value-2"><span class="header-section-number">21.3.3</span> Value</a></li>
-  <li><a href="#examples-1" id="toc-examples-1" class="nav-link" data-scroll-target="#examples-1"><span class="header-section-number">21.3.4</span> Examples</a></li>
+  <li><a href="#usage-2" id="toc-usage-2" class="nav-link" data-scroll-target="#usage-2"><span class="header-section-number">26.3.1</span> Usage</a></li>
+  <li><a href="#arguments-2" id="toc-arguments-2" class="nav-link" data-scroll-target="#arguments-2"><span class="header-section-number">26.3.2</span> Arguments</a></li>
+  <li><a href="#value-2" id="toc-value-2" class="nav-link" data-scroll-target="#value-2"><span class="header-section-number">26.3.3</span> Value</a></li>
+  <li><a href="#examples-1" id="toc-examples-1" class="nav-link" data-scroll-target="#examples-1"><span class="header-section-number">26.3.4</span> Examples</a></li>
   </ul></li>
-  <li><a href="#glance-didgpu-result" id="toc-glance-didgpu-result" class="nav-link" data-scroll-target="#glance-didgpu-result"><span class="header-section-number">21.4</span> <code>glance.didgpu_result</code></a>
+  <li><a href="#glance-didgpu-result" id="toc-glance-didgpu-result" class="nav-link" data-scroll-target="#glance-didgpu-result"><span class="header-section-number">26.4</span> <code>glance.didgpu_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-3" id="toc-usage-3" class="nav-link" data-scroll-target="#usage-3"><span class="header-section-number">21.4.1</span> Usage</a></li>
-  <li><a href="#arguments-3" id="toc-arguments-3" class="nav-link" data-scroll-target="#arguments-3"><span class="header-section-number">21.4.2</span> Arguments</a></li>
-  <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3"><span class="header-section-number">21.4.3</span> Value</a></li>
+  <li><a href="#usage-3" id="toc-usage-3" class="nav-link" data-scroll-target="#usage-3"><span class="header-section-number">26.4.1</span> Usage</a></li>
+  <li><a href="#arguments-3" id="toc-arguments-3" class="nav-link" data-scroll-target="#arguments-3"><span class="header-section-number">26.4.2</span> Arguments</a></li>
+  <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3"><span class="header-section-number">26.4.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#coef-didgpu-result" id="toc-coef-didgpu-result" class="nav-link" data-scroll-target="#coef-didgpu-result"><span class="header-section-number">21.5</span> <code>coef.didgpu_result</code></a>
+  <li><a href="#coef-didgpu-result" id="toc-coef-didgpu-result" class="nav-link" data-scroll-target="#coef-didgpu-result"><span class="header-section-number">26.5</span> <code>coef.didgpu_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4"><span class="header-section-number">21.5.1</span> Usage</a></li>
-  <li><a href="#arguments-4" id="toc-arguments-4" class="nav-link" data-scroll-target="#arguments-4"><span class="header-section-number">21.5.2</span> Arguments</a></li>
-  <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4"><span class="header-section-number">21.5.3</span> Value</a></li>
+  <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4"><span class="header-section-number">26.5.1</span> Usage</a></li>
+  <li><a href="#arguments-4" id="toc-arguments-4" class="nav-link" data-scroll-target="#arguments-4"><span class="header-section-number">26.5.2</span> Arguments</a></li>
+  <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4"><span class="header-section-number">26.5.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#confint-didgpu-result" id="toc-confint-didgpu-result" class="nav-link" data-scroll-target="#confint-didgpu-result"><span class="header-section-number">21.6</span> <code>confint.didgpu_result</code></a>
+  <li><a href="#confint-didgpu-result" id="toc-confint-didgpu-result" class="nav-link" data-scroll-target="#confint-didgpu-result"><span class="header-section-number">26.6</span> <code>confint.didgpu_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-5" id="toc-usage-5" class="nav-link" data-scroll-target="#usage-5"><span class="header-section-number">21.6.1</span> Usage</a></li>
-  <li><a href="#arguments-5" id="toc-arguments-5" class="nav-link" data-scroll-target="#arguments-5"><span class="header-section-number">21.6.2</span> Arguments</a></li>
-  <li><a href="#value-5" id="toc-value-5" class="nav-link" data-scroll-target="#value-5"><span class="header-section-number">21.6.3</span> Value</a></li>
+  <li><a href="#usage-5" id="toc-usage-5" class="nav-link" data-scroll-target="#usage-5"><span class="header-section-number">26.6.1</span> Usage</a></li>
+  <li><a href="#arguments-5" id="toc-arguments-5" class="nav-link" data-scroll-target="#arguments-5"><span class="header-section-number">26.6.2</span> Arguments</a></li>
+  <li><a href="#value-5" id="toc-value-5" class="nav-link" data-scroll-target="#value-5"><span class="header-section-number">26.6.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#vcov-didgpu-result" id="toc-vcov-didgpu-result" class="nav-link" data-scroll-target="#vcov-didgpu-result"><span class="header-section-number">21.7</span> <code>vcov.didgpu_result</code></a>
+  <li><a href="#vcov-didgpu-result" id="toc-vcov-didgpu-result" class="nav-link" data-scroll-target="#vcov-didgpu-result"><span class="header-section-number">26.7</span> <code>vcov.didgpu_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-6" id="toc-usage-6" class="nav-link" data-scroll-target="#usage-6"><span class="header-section-number">21.7.1</span> Usage</a></li>
-  <li><a href="#arguments-6" id="toc-arguments-6" class="nav-link" data-scroll-target="#arguments-6"><span class="header-section-number">21.7.2</span> Arguments</a></li>
-  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details"><span class="header-section-number">21.7.3</span> Details</a></li>
-  <li><a href="#value-6" id="toc-value-6" class="nav-link" data-scroll-target="#value-6"><span class="header-section-number">21.7.4</span> Value</a></li>
+  <li><a href="#usage-6" id="toc-usage-6" class="nav-link" data-scroll-target="#usage-6"><span class="header-section-number">26.7.1</span> Usage</a></li>
+  <li><a href="#arguments-6" id="toc-arguments-6" class="nav-link" data-scroll-target="#arguments-6"><span class="header-section-number">26.7.2</span> Arguments</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details"><span class="header-section-number">26.7.3</span> Details</a></li>
+  <li><a href="#value-6" id="toc-value-6" class="nav-link" data-scroll-target="#value-6"><span class="header-section-number">26.7.4</span> Value</a></li>
   </ul></li>
-  <li><a href="#summary-didgpu-result" id="toc-summary-didgpu-result" class="nav-link" data-scroll-target="#summary-didgpu-result"><span class="header-section-number">21.8</span> <code>summary.didgpu_result</code></a>
+  <li><a href="#summary-didgpu-result" id="toc-summary-didgpu-result" class="nav-link" data-scroll-target="#summary-didgpu-result"><span class="header-section-number">26.8</span> <code>summary.didgpu_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-7" id="toc-usage-7" class="nav-link" data-scroll-target="#usage-7"><span class="header-section-number">21.8.1</span> Usage</a></li>
-  <li><a href="#arguments-7" id="toc-arguments-7" class="nav-link" data-scroll-target="#arguments-7"><span class="header-section-number">21.8.2</span> Arguments</a></li>
-  <li><a href="#value-7" id="toc-value-7" class="nav-link" data-scroll-target="#value-7"><span class="header-section-number">21.8.3</span> Value</a></li>
+  <li><a href="#usage-7" id="toc-usage-7" class="nav-link" data-scroll-target="#usage-7"><span class="header-section-number">26.8.1</span> Usage</a></li>
+  <li><a href="#arguments-7" id="toc-arguments-7" class="nav-link" data-scroll-target="#arguments-7"><span class="header-section-number">26.8.2</span> Arguments</a></li>
+  <li><a href="#value-7" id="toc-value-7" class="nav-link" data-scroll-target="#value-7"><span class="header-section-number">26.8.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#plot-didgpu-result" id="toc-plot-didgpu-result" class="nav-link" data-scroll-target="#plot-didgpu-result"><span class="header-section-number">21.9</span> <code>plot.didgpu_result</code></a>
+  <li><a href="#plot-didgpu-result" id="toc-plot-didgpu-result" class="nav-link" data-scroll-target="#plot-didgpu-result"><span class="header-section-number">26.9</span> <code>plot.didgpu_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-8" id="toc-usage-8" class="nav-link" data-scroll-target="#usage-8"><span class="header-section-number">21.9.1</span> Usage</a></li>
-  <li><a href="#arguments-8" id="toc-arguments-8" class="nav-link" data-scroll-target="#arguments-8"><span class="header-section-number">21.9.2</span> Arguments</a></li>
-  <li><a href="#value-8" id="toc-value-8" class="nav-link" data-scroll-target="#value-8"><span class="header-section-number">21.9.3</span> Value</a></li>
+  <li><a href="#usage-8" id="toc-usage-8" class="nav-link" data-scroll-target="#usage-8"><span class="header-section-number">26.9.1</span> Usage</a></li>
+  <li><a href="#arguments-8" id="toc-arguments-8" class="nav-link" data-scroll-target="#arguments-8"><span class="header-section-number">26.9.2</span> Arguments</a></li>
+  <li><a href="#value-8" id="toc-value-8" class="nav-link" data-scroll-target="#value-8"><span class="header-section-number">26.9.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#plot-didgpu-loo-result" id="toc-plot-didgpu-loo-result" class="nav-link" data-scroll-target="#plot-didgpu-loo-result"><span class="header-section-number">21.10</span> <code>plot.didgpu_loo_result</code></a>
+  <li><a href="#plot-didgpu-loo-result" id="toc-plot-didgpu-loo-result" class="nav-link" data-scroll-target="#plot-didgpu-loo-result"><span class="header-section-number">26.10</span> <code>plot.didgpu_loo_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-9" id="toc-usage-9" class="nav-link" data-scroll-target="#usage-9"><span class="header-section-number">21.10.1</span> Usage</a></li>
-  <li><a href="#arguments-9" id="toc-arguments-9" class="nav-link" data-scroll-target="#arguments-9"><span class="header-section-number">21.10.2</span> Arguments</a></li>
-  <li><a href="#value-9" id="toc-value-9" class="nav-link" data-scroll-target="#value-9"><span class="header-section-number">21.10.3</span> Value</a></li>
+  <li><a href="#usage-9" id="toc-usage-9" class="nav-link" data-scroll-target="#usage-9"><span class="header-section-number">26.10.1</span> Usage</a></li>
+  <li><a href="#arguments-9" id="toc-arguments-9" class="nav-link" data-scroll-target="#arguments-9"><span class="header-section-number">26.10.2</span> Arguments</a></li>
+  <li><a href="#value-9" id="toc-value-9" class="nav-link" data-scroll-target="#value-9"><span class="header-section-number">26.10.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#didgpu-event-study-data" id="toc-didgpu-event-study-data" class="nav-link" data-scroll-target="#didgpu-event-study-data"><span class="header-section-number">21.11</span> <code>didgpu_event_study_data()</code></a>
+  <li><a href="#didgpu-event-study-data" id="toc-didgpu-event-study-data" class="nav-link" data-scroll-target="#didgpu-event-study-data"><span class="header-section-number">26.11</span> <code>didgpu_event_study_data()</code></a>
   <ul class="collapse">
-  <li><a href="#usage-10" id="toc-usage-10" class="nav-link" data-scroll-target="#usage-10"><span class="header-section-number">21.11.1</span> Usage</a></li>
-  <li><a href="#arguments-10" id="toc-arguments-10" class="nav-link" data-scroll-target="#arguments-10"><span class="header-section-number">21.11.2</span> Arguments</a></li>
-  <li><a href="#details-1" id="toc-details-1" class="nav-link" data-scroll-target="#details-1"><span class="header-section-number">21.11.3</span> Details</a></li>
-  <li><a href="#value-10" id="toc-value-10" class="nav-link" data-scroll-target="#value-10"><span class="header-section-number">21.11.4</span> Value</a></li>
-  <li><a href="#examples-2" id="toc-examples-2" class="nav-link" data-scroll-target="#examples-2"><span class="header-section-number">21.11.5</span> Examples</a></li>
+  <li><a href="#usage-10" id="toc-usage-10" class="nav-link" data-scroll-target="#usage-10"><span class="header-section-number">26.11.1</span> Usage</a></li>
+  <li><a href="#arguments-10" id="toc-arguments-10" class="nav-link" data-scroll-target="#arguments-10"><span class="header-section-number">26.11.2</span> Arguments</a></li>
+  <li><a href="#details-1" id="toc-details-1" class="nav-link" data-scroll-target="#details-1"><span class="header-section-number">26.11.3</span> Details</a></li>
+  <li><a href="#value-10" id="toc-value-10" class="nav-link" data-scroll-target="#value-10"><span class="header-section-number">26.11.4</span> Value</a></li>
+  <li><a href="#examples-2" id="toc-examples-2" class="nav-link" data-scroll-target="#examples-2"><span class="header-section-number">26.11.5</span> Examples</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-bacon" id="toc-print-didgpu-bacon" class="nav-link" data-scroll-target="#print-didgpu-bacon"><span class="header-section-number">21.12</span> <code>print.didgpu_bacon</code></a>
+  <li><a href="#print-didgpu-bacon" id="toc-print-didgpu-bacon" class="nav-link" data-scroll-target="#print-didgpu-bacon"><span class="header-section-number">26.12</span> <code>print.didgpu_bacon</code></a>
   <ul class="collapse">
-  <li><a href="#usage-11" id="toc-usage-11" class="nav-link" data-scroll-target="#usage-11"><span class="header-section-number">21.12.1</span> Usage</a></li>
-  <li><a href="#arguments-11" id="toc-arguments-11" class="nav-link" data-scroll-target="#arguments-11"><span class="header-section-number">21.12.2</span> Arguments</a></li>
-  <li><a href="#value-11" id="toc-value-11" class="nav-link" data-scroll-target="#value-11"><span class="header-section-number">21.12.3</span> Value</a></li>
+  <li><a href="#usage-11" id="toc-usage-11" class="nav-link" data-scroll-target="#usage-11"><span class="header-section-number">26.12.1</span> Usage</a></li>
+  <li><a href="#arguments-11" id="toc-arguments-11" class="nav-link" data-scroll-target="#arguments-11"><span class="header-section-number">26.12.2</span> Arguments</a></li>
+  <li><a href="#value-11" id="toc-value-11" class="nav-link" data-scroll-target="#value-11"><span class="header-section-number">26.12.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-by-result" id="toc-print-didgpu-by-result" class="nav-link" data-scroll-target="#print-didgpu-by-result"><span class="header-section-number">21.13</span> <code>print.didgpu_by_result</code></a>
+  <li><a href="#print-didgpu-by-result" id="toc-print-didgpu-by-result" class="nav-link" data-scroll-target="#print-didgpu-by-result"><span class="header-section-number">26.13</span> <code>print.didgpu_by_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-12" id="toc-usage-12" class="nav-link" data-scroll-target="#usage-12"><span class="header-section-number">21.13.1</span> Usage</a></li>
-  <li><a href="#arguments-12" id="toc-arguments-12" class="nav-link" data-scroll-target="#arguments-12"><span class="header-section-number">21.13.2</span> Arguments</a></li>
-  <li><a href="#value-12" id="toc-value-12" class="nav-link" data-scroll-target="#value-12"><span class="header-section-number">21.13.3</span> Value</a></li>
+  <li><a href="#usage-12" id="toc-usage-12" class="nav-link" data-scroll-target="#usage-12"><span class="header-section-number">26.13.1</span> Usage</a></li>
+  <li><a href="#arguments-12" id="toc-arguments-12" class="nav-link" data-scroll-target="#arguments-12"><span class="header-section-number">26.13.2</span> Arguments</a></li>
+  <li><a href="#value-12" id="toc-value-12" class="nav-link" data-scroll-target="#value-12"><span class="header-section-number">26.13.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-cs-continuous-result" id="toc-print-didgpu-cs-continuous-result" class="nav-link" data-scroll-target="#print-didgpu-cs-continuous-result"><span class="header-section-number">21.14</span> <code>print.didgpu_cs_continuous_result</code></a>
+  <li><a href="#print-didgpu-cs-continuous-result" id="toc-print-didgpu-cs-continuous-result" class="nav-link" data-scroll-target="#print-didgpu-cs-continuous-result"><span class="header-section-number">26.14</span> <code>print.didgpu_cs_continuous_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-13" id="toc-usage-13" class="nav-link" data-scroll-target="#usage-13"><span class="header-section-number">21.14.1</span> Usage</a></li>
-  <li><a href="#arguments-13" id="toc-arguments-13" class="nav-link" data-scroll-target="#arguments-13"><span class="header-section-number">21.14.2</span> Arguments</a></li>
-  <li><a href="#value-13" id="toc-value-13" class="nav-link" data-scroll-target="#value-13"><span class="header-section-number">21.14.3</span> Value</a></li>
+  <li><a href="#usage-13" id="toc-usage-13" class="nav-link" data-scroll-target="#usage-13"><span class="header-section-number">26.14.1</span> Usage</a></li>
+  <li><a href="#arguments-13" id="toc-arguments-13" class="nav-link" data-scroll-target="#arguments-13"><span class="header-section-number">26.14.2</span> Arguments</a></li>
+  <li><a href="#value-13" id="toc-value-13" class="nav-link" data-scroll-target="#value-13"><span class="header-section-number">26.14.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-cs-result" id="toc-print-didgpu-cs-result" class="nav-link" data-scroll-target="#print-didgpu-cs-result"><span class="header-section-number">21.15</span> <code>print.didgpu_cs_result</code></a>
+  <li><a href="#print-didgpu-cs-result" id="toc-print-didgpu-cs-result" class="nav-link" data-scroll-target="#print-didgpu-cs-result"><span class="header-section-number">26.15</span> <code>print.didgpu_cs_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-14" id="toc-usage-14" class="nav-link" data-scroll-target="#usage-14"><span class="header-section-number">21.15.1</span> Usage</a></li>
-  <li><a href="#arguments-14" id="toc-arguments-14" class="nav-link" data-scroll-target="#arguments-14"><span class="header-section-number">21.15.2</span> Arguments</a></li>
-  <li><a href="#value-14" id="toc-value-14" class="nav-link" data-scroll-target="#value-14"><span class="header-section-number">21.15.3</span> Value</a></li>
+  <li><a href="#usage-14" id="toc-usage-14" class="nav-link" data-scroll-target="#usage-14"><span class="header-section-number">26.15.1</span> Usage</a></li>
+  <li><a href="#arguments-14" id="toc-arguments-14" class="nav-link" data-scroll-target="#arguments-14"><span class="header-section-number">26.15.2</span> Arguments</a></li>
+  <li><a href="#value-14" id="toc-value-14" class="nav-link" data-scroll-target="#value-14"><span class="header-section-number">26.15.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-did-continuous-result" id="toc-print-didgpu-did-continuous-result" class="nav-link" data-scroll-target="#print-didgpu-did-continuous-result"><span class="header-section-number">21.16</span> <code>print.didgpu_did_continuous_result</code></a>
+  <li><a href="#print-didgpu-did-continuous-result" id="toc-print-didgpu-did-continuous-result" class="nav-link" data-scroll-target="#print-didgpu-did-continuous-result"><span class="header-section-number">26.16</span> <code>print.didgpu_did_continuous_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-15" id="toc-usage-15" class="nav-link" data-scroll-target="#usage-15"><span class="header-section-number">21.16.1</span> Usage</a></li>
-  <li><a href="#arguments-15" id="toc-arguments-15" class="nav-link" data-scroll-target="#arguments-15"><span class="header-section-number">21.16.2</span> Arguments</a></li>
-  <li><a href="#value-15" id="toc-value-15" class="nav-link" data-scroll-target="#value-15"><span class="header-section-number">21.16.3</span> Value</a></li>
+  <li><a href="#usage-15" id="toc-usage-15" class="nav-link" data-scroll-target="#usage-15"><span class="header-section-number">26.16.1</span> Usage</a></li>
+  <li><a href="#arguments-15" id="toc-arguments-15" class="nav-link" data-scroll-target="#arguments-15"><span class="header-section-number">26.16.2</span> Arguments</a></li>
+  <li><a href="#value-15" id="toc-value-15" class="nav-link" data-scroll-target="#value-15"><span class="header-section-number">26.16.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-did-static-result" id="toc-print-didgpu-did-static-result" class="nav-link" data-scroll-target="#print-didgpu-did-static-result"><span class="header-section-number">21.17</span> <code>print.didgpu_did_static_result</code></a>
+  <li><a href="#print-didgpu-did-static-result" id="toc-print-didgpu-did-static-result" class="nav-link" data-scroll-target="#print-didgpu-did-static-result"><span class="header-section-number">26.17</span> <code>print.didgpu_did_static_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-16" id="toc-usage-16" class="nav-link" data-scroll-target="#usage-16"><span class="header-section-number">21.17.1</span> Usage</a></li>
-  <li><a href="#arguments-16" id="toc-arguments-16" class="nav-link" data-scroll-target="#arguments-16"><span class="header-section-number">21.17.2</span> Arguments</a></li>
-  <li><a href="#value-16" id="toc-value-16" class="nav-link" data-scroll-target="#value-16"><span class="header-section-number">21.17.3</span> Value</a></li>
+  <li><a href="#usage-16" id="toc-usage-16" class="nav-link" data-scroll-target="#usage-16"><span class="header-section-number">26.17.1</span> Usage</a></li>
+  <li><a href="#arguments-16" id="toc-arguments-16" class="nav-link" data-scroll-target="#arguments-16"><span class="header-section-number">26.17.2</span> Arguments</a></li>
+  <li><a href="#value-16" id="toc-value-16" class="nav-link" data-scroll-target="#value-16"><span class="header-section-number">26.17.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-equivalence" id="toc-print-didgpu-equivalence" class="nav-link" data-scroll-target="#print-didgpu-equivalence"><span class="header-section-number">21.18</span> <code>print.didgpu_equivalence</code></a>
+  <li><a href="#print-didgpu-equivalence" id="toc-print-didgpu-equivalence" class="nav-link" data-scroll-target="#print-didgpu-equivalence"><span class="header-section-number">26.18</span> <code>print.didgpu_equivalence</code></a>
   <ul class="collapse">
-  <li><a href="#usage-17" id="toc-usage-17" class="nav-link" data-scroll-target="#usage-17"><span class="header-section-number">21.18.1</span> Usage</a></li>
-  <li><a href="#arguments-17" id="toc-arguments-17" class="nav-link" data-scroll-target="#arguments-17"><span class="header-section-number">21.18.2</span> Arguments</a></li>
-  <li><a href="#value-17" id="toc-value-17" class="nav-link" data-scroll-target="#value-17"><span class="header-section-number">21.18.3</span> Value</a></li>
+  <li><a href="#usage-17" id="toc-usage-17" class="nav-link" data-scroll-target="#usage-17"><span class="header-section-number">26.18.1</span> Usage</a></li>
+  <li><a href="#arguments-17" id="toc-arguments-17" class="nav-link" data-scroll-target="#arguments-17"><span class="header-section-number">26.18.2</span> Arguments</a></li>
+  <li><a href="#value-17" id="toc-value-17" class="nav-link" data-scroll-target="#value-17"><span class="header-section-number">26.18.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-fect-placebo" id="toc-print-didgpu-fect-placebo" class="nav-link" data-scroll-target="#print-didgpu-fect-placebo"><span class="header-section-number">21.19</span> <code>print.didgpu_fect_placebo</code></a>
+  <li><a href="#print-didgpu-fect-placebo" id="toc-print-didgpu-fect-placebo" class="nav-link" data-scroll-target="#print-didgpu-fect-placebo"><span class="header-section-number">26.19</span> <code>print.didgpu_fect_placebo</code></a>
   <ul class="collapse">
-  <li><a href="#usage-18" id="toc-usage-18" class="nav-link" data-scroll-target="#usage-18"><span class="header-section-number">21.19.1</span> Usage</a></li>
-  <li><a href="#arguments-18" id="toc-arguments-18" class="nav-link" data-scroll-target="#arguments-18"><span class="header-section-number">21.19.2</span> Arguments</a></li>
-  <li><a href="#value-18" id="toc-value-18" class="nav-link" data-scroll-target="#value-18"><span class="header-section-number">21.19.3</span> Value</a></li>
+  <li><a href="#usage-18" id="toc-usage-18" class="nav-link" data-scroll-target="#usage-18"><span class="header-section-number">26.19.1</span> Usage</a></li>
+  <li><a href="#arguments-18" id="toc-arguments-18" class="nav-link" data-scroll-target="#arguments-18"><span class="header-section-number">26.19.2</span> Arguments</a></li>
+  <li><a href="#value-18" id="toc-value-18" class="nav-link" data-scroll-target="#value-18"><span class="header-section-number">26.19.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-freyaldenhoven-result" id="toc-print-didgpu-freyaldenhoven-result" class="nav-link" data-scroll-target="#print-didgpu-freyaldenhoven-result"><span class="header-section-number">21.20</span> <code>print.didgpu_freyaldenhoven_result</code></a>
+  <li><a href="#print-didgpu-freyaldenhoven-result" id="toc-print-didgpu-freyaldenhoven-result" class="nav-link" data-scroll-target="#print-didgpu-freyaldenhoven-result"><span class="header-section-number">26.20</span> <code>print.didgpu_freyaldenhoven_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-19" id="toc-usage-19" class="nav-link" data-scroll-target="#usage-19"><span class="header-section-number">21.20.1</span> Usage</a></li>
-  <li><a href="#arguments-19" id="toc-arguments-19" class="nav-link" data-scroll-target="#arguments-19"><span class="header-section-number">21.20.2</span> Arguments</a></li>
-  <li><a href="#value-19" id="toc-value-19" class="nav-link" data-scroll-target="#value-19"><span class="header-section-number">21.20.3</span> Value</a></li>
+  <li><a href="#usage-19" id="toc-usage-19" class="nav-link" data-scroll-target="#usage-19"><span class="header-section-number">26.20.1</span> Usage</a></li>
+  <li><a href="#arguments-19" id="toc-arguments-19" class="nav-link" data-scroll-target="#arguments-19"><span class="header-section-number">26.20.2</span> Arguments</a></li>
+  <li><a href="#value-19" id="toc-value-19" class="nav-link" data-scroll-target="#value-19"><span class="header-section-number">26.20.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-honest-did-result" id="toc-print-didgpu-honest-did-result" class="nav-link" data-scroll-target="#print-didgpu-honest-did-result"><span class="header-section-number">21.21</span> <code>print.didgpu_honest_did_result</code></a>
+  <li><a href="#print-didgpu-honest-did-result" id="toc-print-didgpu-honest-did-result" class="nav-link" data-scroll-target="#print-didgpu-honest-did-result"><span class="header-section-number">26.21</span> <code>print.didgpu_honest_did_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-20" id="toc-usage-20" class="nav-link" data-scroll-target="#usage-20"><span class="header-section-number">21.21.1</span> Usage</a></li>
-  <li><a href="#arguments-20" id="toc-arguments-20" class="nav-link" data-scroll-target="#arguments-20"><span class="header-section-number">21.21.2</span> Arguments</a></li>
-  <li><a href="#value-20" id="toc-value-20" class="nav-link" data-scroll-target="#value-20"><span class="header-section-number">21.21.3</span> Value</a></li>
+  <li><a href="#usage-20" id="toc-usage-20" class="nav-link" data-scroll-target="#usage-20"><span class="header-section-number">26.21.1</span> Usage</a></li>
+  <li><a href="#arguments-20" id="toc-arguments-20" class="nav-link" data-scroll-target="#arguments-20"><span class="header-section-number">26.21.2</span> Arguments</a></li>
+  <li><a href="#value-20" id="toc-value-20" class="nav-link" data-scroll-target="#value-20"><span class="header-section-number">26.21.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-joint-placebo" id="toc-print-didgpu-joint-placebo" class="nav-link" data-scroll-target="#print-didgpu-joint-placebo"><span class="header-section-number">21.22</span> <code>print.didgpu_joint_placebo</code></a>
+  <li><a href="#print-didgpu-joint-placebo" id="toc-print-didgpu-joint-placebo" class="nav-link" data-scroll-target="#print-didgpu-joint-placebo"><span class="header-section-number">26.22</span> <code>print.didgpu_joint_placebo</code></a>
   <ul class="collapse">
-  <li><a href="#usage-21" id="toc-usage-21" class="nav-link" data-scroll-target="#usage-21"><span class="header-section-number">21.22.1</span> Usage</a></li>
-  <li><a href="#arguments-21" id="toc-arguments-21" class="nav-link" data-scroll-target="#arguments-21"><span class="header-section-number">21.22.2</span> Arguments</a></li>
-  <li><a href="#value-21" id="toc-value-21" class="nav-link" data-scroll-target="#value-21"><span class="header-section-number">21.22.3</span> Value</a></li>
+  <li><a href="#usage-21" id="toc-usage-21" class="nav-link" data-scroll-target="#usage-21"><span class="header-section-number">26.22.1</span> Usage</a></li>
+  <li><a href="#arguments-21" id="toc-arguments-21" class="nav-link" data-scroll-target="#arguments-21"><span class="header-section-number">26.22.2</span> Arguments</a></li>
+  <li><a href="#value-21" id="toc-value-21" class="nav-link" data-scroll-target="#value-21"><span class="header-section-number">26.22.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-loo-result" id="toc-print-didgpu-loo-result" class="nav-link" data-scroll-target="#print-didgpu-loo-result"><span class="header-section-number">21.23</span> <code>print.didgpu_loo_result</code></a>
+  <li><a href="#print-didgpu-loo-result" id="toc-print-didgpu-loo-result" class="nav-link" data-scroll-target="#print-didgpu-loo-result"><span class="header-section-number">26.23</span> <code>print.didgpu_loo_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-22" id="toc-usage-22" class="nav-link" data-scroll-target="#usage-22"><span class="header-section-number">21.23.1</span> Usage</a></li>
-  <li><a href="#arguments-22" id="toc-arguments-22" class="nav-link" data-scroll-target="#arguments-22"><span class="header-section-number">21.23.2</span> Arguments</a></li>
-  <li><a href="#value-22" id="toc-value-22" class="nav-link" data-scroll-target="#value-22"><span class="header-section-number">21.23.3</span> Value</a></li>
+  <li><a href="#usage-22" id="toc-usage-22" class="nav-link" data-scroll-target="#usage-22"><span class="header-section-number">26.23.1</span> Usage</a></li>
+  <li><a href="#arguments-22" id="toc-arguments-22" class="nav-link" data-scroll-target="#arguments-22"><span class="header-section-number">26.23.2</span> Arguments</a></li>
+  <li><a href="#value-22" id="toc-value-22" class="nav-link" data-scroll-target="#value-22"><span class="header-section-number">26.23.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-result" id="toc-print-didgpu-result" class="nav-link" data-scroll-target="#print-didgpu-result"><span class="header-section-number">21.24</span> <code>print.didgpu_result</code></a>
+  <li><a href="#print-didgpu-result" id="toc-print-didgpu-result" class="nav-link" data-scroll-target="#print-didgpu-result"><span class="header-section-number">26.24</span> <code>print.didgpu_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-23" id="toc-usage-23" class="nav-link" data-scroll-target="#usage-23"><span class="header-section-number">21.24.1</span> Usage</a></li>
-  <li><a href="#arguments-23" id="toc-arguments-23" class="nav-link" data-scroll-target="#arguments-23"><span class="header-section-number">21.24.2</span> Arguments</a></li>
-  <li><a href="#value-23" id="toc-value-23" class="nav-link" data-scroll-target="#value-23"><span class="header-section-number">21.24.3</span> Value</a></li>
+  <li><a href="#usage-23" id="toc-usage-23" class="nav-link" data-scroll-target="#usage-23"><span class="header-section-number">26.24.1</span> Usage</a></li>
+  <li><a href="#arguments-23" id="toc-arguments-23" class="nav-link" data-scroll-target="#arguments-23"><span class="header-section-number">26.24.2</span> Arguments</a></li>
+  <li><a href="#value-23" id="toc-value-23" class="nav-link" data-scroll-target="#value-23"><span class="header-section-number">26.24.3</span> Value</a></li>
   </ul></li>
-  <li><a href="#print-didgpu-twfe-result" id="toc-print-didgpu-twfe-result" class="nav-link" data-scroll-target="#print-didgpu-twfe-result"><span class="header-section-number">21.25</span> <code>print.didgpu_twfe_result</code></a>
+  <li><a href="#print-didgpu-twfe-result" id="toc-print-didgpu-twfe-result" class="nav-link" data-scroll-target="#print-didgpu-twfe-result"><span class="header-section-number">26.25</span> <code>print.didgpu_twfe_result</code></a>
   <ul class="collapse">
-  <li><a href="#usage-24" id="toc-usage-24" class="nav-link" data-scroll-target="#usage-24"><span class="header-section-number">21.25.1</span> Usage</a></li>
-  <li><a href="#arguments-24" id="toc-arguments-24" class="nav-link" data-scroll-target="#arguments-24"><span class="header-section-number">21.25.2</span> Arguments</a></li>
-  <li><a href="#value-24" id="toc-value-24" class="nav-link" data-scroll-target="#value-24"><span class="header-section-number">21.25.3</span> Value</a></li>
+  <li><a href="#usage-24" id="toc-usage-24" class="nav-link" data-scroll-target="#usage-24"><span class="header-section-number">26.25.1</span> Usage</a></li>
+  <li><a href="#arguments-24" id="toc-arguments-24" class="nav-link" data-scroll-target="#arguments-24"><span class="header-section-number">26.25.2</span> Arguments</a></li>
+  <li><a href="#value-24" id="toc-value-24" class="nav-link" data-scroll-target="#value-24"><span class="header-section-number">26.25.3</span> Value</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/reference/results.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -768,9 +810,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/results.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/results.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></h1>
+<h1 class="title"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></h1>
 </div>
 
 
@@ -789,16 +831,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <!-- Generated by tools/build-reference.R from man/*.Rd. Do not edit by hand. -->
 <p>Extract estimates, tables and plots from a fit.</p>
-<section id="didgpu-tidy" class="level2" data-number="21.1">
-<h2 data-number="21.1" class="anchored" data-anchor-id="didgpu-tidy"><span class="header-section-number">21.1</span> <code>didgpu_tidy()</code></h2>
+<section id="didgpu-tidy" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="didgpu-tidy"><span class="header-section-number">26.1</span> <code>didgpu_tidy()</code></h2>
 <p><strong>Tidy a didgpu_result into a one-row-per-coefficient data.frame</strong></p>
 <p>Return shape matches the broom convention: columns <code>term</code>, <code>estimate</code>, <code>std.error</code>, <code>statistic</code>, <code>p.value</code>, <code>conf.low</code>, <code>conf.high</code>. The <code>term</code> column distinguishes effects (<code>Effect_1</code>, <code>Effect_2</code>, …, <code>ATE</code>) from placebos (<code>Placebo_1</code>, …).</p>
-<section id="usage" class="level3" data-number="21.1.1">
-<h3 data-number="21.1.1" class="anchored" data-anchor-id="usage"><span class="header-section-number">21.1.1</span> Usage</h3>
+<section id="usage" class="level3" data-number="26.1.1">
+<h3 data-number="26.1.1" class="anchored" data-anchor-id="usage"><span class="header-section-number">26.1.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_tidy</span>(x, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">conf.level =</span> <span class="cn">NULL</span>, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments" class="level3" data-number="21.1.2">
-<h3 data-number="21.1.2" class="anchored" data-anchor-id="arguments"><span class="header-section-number">21.1.2</span> Arguments</h3>
+<section id="arguments" class="level3" data-number="26.1.2">
+<h3 data-number="26.1.2" class="anchored" data-anchor-id="arguments"><span class="header-section-number">26.1.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -818,12 +860,12 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value" class="level3" data-number="21.1.3">
-<h3 data-number="21.1.3" class="anchored" data-anchor-id="value"><span class="header-section-number">21.1.3</span> Value</h3>
+<section id="value" class="level3" data-number="26.1.3">
+<h3 data-number="26.1.3" class="anchored" data-anchor-id="value"><span class="header-section-number">26.1.3</span> Value</h3>
 <p>A data.frame with <code>term</code>, <code>estimate</code>, <code>std.error</code>, the interval columns when <code>conf.int = TRUE</code>, and <code>kind</code>: “effect”, “ate” or “placebo” for a <code>didgpu_result</code>; “aggregate”, “overall” or “att_gt” for a <code>didgpu_cs_result</code>.</p>
 </section>
-<section id="examples" class="level3" data-number="21.1.4">
-<h3 data-number="21.1.4" class="anchored" data-anchor-id="examples"><span class="header-section-number">21.1.4</span> Examples</h3>
+<section id="examples" class="level3" data-number="26.1.4">
+<h3 data-number="26.1.4" class="anchored" data-anchor-id="examples"><span class="header-section-number">26.1.4</span> Examples</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">40</span>L, <span class="at">n_periods =</span> <span class="dv">10</span>L, <span class="at">seed =</span> <span class="dv">17</span>L)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">effects =</span> <span class="dv">2</span>L, <span class="at">placebo =</span> <span class="dv">1</span>L,</span>
@@ -831,16 +873,16 @@ Unused.
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_tidy</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="tidy-didgpu-result" class="level2" data-number="21.2">
-<h2 data-number="21.2" class="anchored" data-anchor-id="tidy-didgpu-result"><span class="header-section-number">21.2</span> <code>tidy.didgpu_result</code></h2>
+<section id="tidy-didgpu-result" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="tidy-didgpu-result"><span class="header-section-number">26.2</span> <code>tidy.didgpu_result</code></h2>
 <p><strong>broom::tidy method for didgpu_result</strong></p>
 <p>broom::tidy method for didgpu_result</p>
-<section id="usage-1" class="level3" data-number="21.2.1">
-<h3 data-number="21.2.1" class="anchored" data-anchor-id="usage-1"><span class="header-section-number">21.2.1</span> Usage</h3>
+<section id="usage-1" class="level3" data-number="26.2.1">
+<h3 data-number="26.2.1" class="anchored" data-anchor-id="usage-1"><span class="header-section-number">26.2.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy.didgpu_result</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-1" class="level3" data-number="21.2.2">
-<h3 data-number="21.2.2" class="anchored" data-anchor-id="arguments-1"><span class="header-section-number">21.2.2</span> Arguments</h3>
+<section id="arguments-1" class="level3" data-number="26.2.2">
+<h3 data-number="26.2.2" class="anchored" data-anchor-id="arguments-1"><span class="header-section-number">26.2.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -852,21 +894,21 @@ Passed to <a href="../reference/results.html#didgpu-tidy"><code>didgpu_tidy()</c
 </dd>
 </dl>
 </section>
-<section id="value-1" class="level3" data-number="21.2.3">
-<h3 data-number="21.2.3" class="anchored" data-anchor-id="value-1"><span class="header-section-number">21.2.3</span> Value</h3>
+<section id="value-1" class="level3" data-number="26.2.3">
+<h3 data-number="26.2.3" class="anchored" data-anchor-id="value-1"><span class="header-section-number">26.2.3</span> Value</h3>
 <p>A data.frame.</p>
 </section>
 </section>
-<section id="didgpu-glance" class="level2" data-number="21.3">
-<h2 data-number="21.3" class="anchored" data-anchor-id="didgpu-glance"><span class="header-section-number">21.3</span> <code>didgpu_glance()</code></h2>
+<section id="didgpu-glance" class="level2" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="didgpu-glance"><span class="header-section-number">26.3</span> <code>didgpu_glance()</code></h2>
 <p><strong>One-row glance summary of a didgpu_result</strong></p>
 <p>Columns: <code>n_effects</code>, <code>n_placebos</code>, <code>n_switchers_e1</code> and <code>n_obs_e1</code> (switchers and observations of the first effect), <code>p_jointeffects</code>, <code>p_jointplacebo</code>, <code>n_boot</code>, <code>backend</code>, <code>seed</code>.</p>
-<section id="usage-2" class="level3" data-number="21.3.1">
-<h3 data-number="21.3.1" class="anchored" data-anchor-id="usage-2"><span class="header-section-number">21.3.1</span> Usage</h3>
+<section id="usage-2" class="level3" data-number="26.3.1">
+<h3 data-number="26.3.1" class="anchored" data-anchor-id="usage-2"><span class="header-section-number">26.3.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_glance</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-2" class="level3" data-number="21.3.2">
-<h3 data-number="21.3.2" class="anchored" data-anchor-id="arguments-2"><span class="header-section-number">21.3.2</span> Arguments</h3>
+<section id="arguments-2" class="level3" data-number="26.3.2">
+<h3 data-number="26.3.2" class="anchored" data-anchor-id="arguments-2"><span class="header-section-number">26.3.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -878,12 +920,12 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-2" class="level3" data-number="21.3.3">
-<h3 data-number="21.3.3" class="anchored" data-anchor-id="value-2"><span class="header-section-number">21.3.3</span> Value</h3>
+<section id="value-2" class="level3" data-number="26.3.3">
+<h3 data-number="26.3.3" class="anchored" data-anchor-id="value-2"><span class="header-section-number">26.3.3</span> Value</h3>
 <p>A one-row data.frame.</p>
 </section>
-<section id="examples-1" class="level3" data-number="21.3.4">
-<h3 data-number="21.3.4" class="anchored" data-anchor-id="examples-1"><span class="header-section-number">21.3.4</span> Examples</h3>
+<section id="examples-1" class="level3" data-number="26.3.4">
+<h3 data-number="26.3.4" class="anchored" data-anchor-id="examples-1"><span class="header-section-number">26.3.4</span> Examples</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">40</span>L, <span class="at">n_periods =</span> <span class="dv">10</span>L, <span class="at">seed =</span> <span class="dv">17</span>L)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">effects =</span> <span class="dv">2</span>L, <span class="at">bootstrap_reps =</span> <span class="dv">0</span>L,</span>
@@ -891,16 +933,16 @@ Unused.
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_glance</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="glance-didgpu-result" class="level2" data-number="21.4">
-<h2 data-number="21.4" class="anchored" data-anchor-id="glance-didgpu-result"><span class="header-section-number">21.4</span> <code>glance.didgpu_result</code></h2>
+<section id="glance-didgpu-result" class="level2" data-number="26.4">
+<h2 data-number="26.4" class="anchored" data-anchor-id="glance-didgpu-result"><span class="header-section-number">26.4</span> <code>glance.didgpu_result</code></h2>
 <p><strong>broom::glance method for didgpu_result</strong></p>
 <p>broom::glance method for didgpu_result</p>
-<section id="usage-3" class="level3" data-number="21.4.1">
-<h3 data-number="21.4.1" class="anchored" data-anchor-id="usage-3"><span class="header-section-number">21.4.1</span> Usage</h3>
+<section id="usage-3" class="level3" data-number="26.4.1">
+<h3 data-number="26.4.1" class="anchored" data-anchor-id="usage-3"><span class="header-section-number">26.4.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance.didgpu_result</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-3" class="level3" data-number="21.4.2">
-<h3 data-number="21.4.2" class="anchored" data-anchor-id="arguments-3"><span class="header-section-number">21.4.2</span> Arguments</h3>
+<section id="arguments-3" class="level3" data-number="26.4.2">
+<h3 data-number="26.4.2" class="anchored" data-anchor-id="arguments-3"><span class="header-section-number">26.4.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -912,21 +954,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-3" class="level3" data-number="21.4.3">
-<h3 data-number="21.4.3" class="anchored" data-anchor-id="value-3"><span class="header-section-number">21.4.3</span> Value</h3>
+<section id="value-3" class="level3" data-number="26.4.3">
+<h3 data-number="26.4.3" class="anchored" data-anchor-id="value-3"><span class="header-section-number">26.4.3</span> Value</h3>
 <p>A one-row data.frame.</p>
 </section>
 </section>
-<section id="coef-didgpu-result" class="level2" data-number="21.5">
-<h2 data-number="21.5" class="anchored" data-anchor-id="coef-didgpu-result"><span class="header-section-number">21.5</span> <code>coef.didgpu_result</code></h2>
+<section id="coef-didgpu-result" class="level2" data-number="26.5">
+<h2 data-number="26.5" class="anchored" data-anchor-id="coef-didgpu-result"><span class="header-section-number">26.5</span> <code>coef.didgpu_result</code></h2>
 <p><strong>Coefficient extractor for didgpu_result</strong></p>
 <p>Returns a named numeric vector of point estimates. Names are “Effect_1”, …, “Effect_n_effects” optionally followed by “Placebo_1”, …, “Placebo_n_placebos” and (if available) “ATE”.</p>
-<section id="usage-4" class="level3" data-number="21.5.1">
-<h3 data-number="21.5.1" class="anchored" data-anchor-id="usage-4"><span class="header-section-number">21.5.1</span> Usage</h3>
+<section id="usage-4" class="level3" data-number="26.5.1">
+<h3 data-number="26.5.1" class="anchored" data-anchor-id="usage-4"><span class="header-section-number">26.5.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(object, <span class="at">which =</span> <span class="st">"all"</span>, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-4" class="level3" data-number="21.5.2">
-<h3 data-number="21.5.2" class="anchored" data-anchor-id="arguments-4"><span class="header-section-number">21.5.2</span> Arguments</h3>
+<section id="arguments-4" class="level3" data-number="26.5.2">
+<h3 data-number="26.5.2" class="anchored" data-anchor-id="arguments-4"><span class="header-section-number">26.5.2</span> Arguments</h3>
 <dl>
 <dt><code>object</code></dt>
 <dd>
@@ -942,21 +984,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-4" class="level3" data-number="21.5.3">
-<h3 data-number="21.5.3" class="anchored" data-anchor-id="value-4"><span class="header-section-number">21.5.3</span> Value</h3>
+<section id="value-4" class="level3" data-number="26.5.3">
+<h3 data-number="26.5.3" class="anchored" data-anchor-id="value-4"><span class="header-section-number">26.5.3</span> Value</h3>
 <p>Named numeric vector.</p>
 </section>
 </section>
-<section id="confint-didgpu-result" class="level2" data-number="21.6">
-<h2 data-number="21.6" class="anchored" data-anchor-id="confint-didgpu-result"><span class="header-section-number">21.6</span> <code>confint.didgpu_result</code></h2>
+<section id="confint-didgpu-result" class="level2" data-number="26.6">
+<h2 data-number="26.6" class="anchored" data-anchor-id="confint-didgpu-result"><span class="header-section-number">26.6</span> <code>confint.didgpu_result</code></h2>
 <p><strong>Confidence intervals for didgpu_result</strong></p>
 <p>The intervals of the fit, estimate plus or minus a normal quantile times the standard error, as in ‘DIDmultiplegtDYN’. At another <code>level</code> they are computed the same way from the stored estimates and standard errors.</p>
-<section id="usage-5" class="level3" data-number="21.6.1">
-<h3 data-number="21.6.1" class="anchored" data-anchor-id="usage-5"><span class="header-section-number">21.6.1</span> Usage</h3>
+<section id="usage-5" class="level3" data-number="26.6.1">
+<h3 data-number="26.6.1" class="anchored" data-anchor-id="usage-5"><span class="header-section-number">26.6.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(object, <span class="at">parm =</span> <span class="cn">NULL</span>, <span class="at">level =</span> <span class="cn">NULL</span>, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-5" class="level3" data-number="21.6.2">
-<h3 data-number="21.6.2" class="anchored" data-anchor-id="arguments-5"><span class="header-section-number">21.6.2</span> Arguments</h3>
+<section id="arguments-5" class="level3" data-number="26.6.2">
+<h3 data-number="26.6.2" class="anchored" data-anchor-id="arguments-5"><span class="header-section-number">26.6.2</span> Arguments</h3>
 <dl>
 <dt><code>object</code></dt>
 <dd>
@@ -976,21 +1018,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-5" class="level3" data-number="21.6.3">
-<h3 data-number="21.6.3" class="anchored" data-anchor-id="value-5"><span class="header-section-number">21.6.3</span> Value</h3>
+<section id="value-5" class="level3" data-number="26.6.3">
+<h3 data-number="26.6.3" class="anchored" data-anchor-id="value-5"><span class="header-section-number">26.6.3</span> Value</h3>
 <p>A 2-column matrix with the lower and upper bounds.</p>
 </section>
 </section>
-<section id="vcov-didgpu-result" class="level2" data-number="21.7">
-<h2 data-number="21.7" class="anchored" data-anchor-id="vcov-didgpu-result"><span class="header-section-number">21.7</span> <code>vcov.didgpu_result</code></h2>
+<section id="vcov-didgpu-result" class="level2" data-number="26.7">
+<h2 data-number="26.7" class="anchored" data-anchor-id="vcov-didgpu-result"><span class="header-section-number">26.7</span> <code>vcov.didgpu_result</code></h2>
 <p><strong>Variance-covariance matrix of estimates</strong></p>
 <p>Returns the covariance matrix of <code>(Effects, Placebos)</code>, computed at fit time and stored on the result. It is analytic, built from the influence functions, also when a bootstrap was asked for, as in ‘DIDmultiplegtDYN’. Without a bootstrap its diagonal is <code>SE^2</code>.</p>
-<section id="usage-6" class="level3" data-number="21.7.1">
-<h3 data-number="21.7.1" class="anchored" data-anchor-id="usage-6"><span class="header-section-number">21.7.1</span> Usage</h3>
+<section id="usage-6" class="level3" data-number="26.7.1">
+<h3 data-number="26.7.1" class="anchored" data-anchor-id="usage-6"><span class="header-section-number">26.7.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vcov</span>(object, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-6" class="level3" data-number="21.7.2">
-<h3 data-number="21.7.2" class="anchored" data-anchor-id="arguments-6"><span class="header-section-number">21.7.2</span> Arguments</h3>
+<section id="arguments-6" class="level3" data-number="26.7.2">
+<h3 data-number="26.7.2" class="anchored" data-anchor-id="arguments-6"><span class="header-section-number">26.7.2</span> Arguments</h3>
 <dl>
 <dt><code>object</code></dt>
 <dd>
@@ -1002,25 +1044,25 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="details" class="level3" data-number="21.7.3">
-<h3 data-number="21.7.3" class="anchored" data-anchor-id="details"><span class="header-section-number">21.7.3</span> Details</h3>
+<section id="details" class="level3" data-number="26.7.3">
+<h3 data-number="26.7.3" class="anchored" data-anchor-id="details"><span class="header-section-number">26.7.3</span> Details</h3>
 <p>The ordering matches <code>coef(object)</code>’s default (effects first, then placebos). The ATE row/column is NOT included — it is a linear combination of the per-event-time effects, so its variance can be recovered as <code>t(w) %*% vcov(object) %*% w</code> where <code>w</code> is the incidence-weighted vector.</p>
 </section>
-<section id="value-6" class="level3" data-number="21.7.4">
-<h3 data-number="21.7.4" class="anchored" data-anchor-id="value-6"><span class="header-section-number">21.7.4</span> Value</h3>
+<section id="value-6" class="level3" data-number="26.7.4">
+<h3 data-number="26.7.4" class="anchored" data-anchor-id="value-6"><span class="header-section-number">26.7.4</span> Value</h3>
 <p>A square matrix.</p>
 </section>
 </section>
-<section id="summary-didgpu-result" class="level2" data-number="21.8">
-<h2 data-number="21.8" class="anchored" data-anchor-id="summary-didgpu-result"><span class="header-section-number">21.8</span> <code>summary.didgpu_result</code></h2>
+<section id="summary-didgpu-result" class="level2" data-number="26.8">
+<h2 data-number="26.8" class="anchored" data-anchor-id="summary-didgpu-result"><span class="header-section-number">26.8</span> <code>summary.didgpu_result</code></h2>
 <p><strong>Summary method for didgpu_result</strong></p>
 <p>The same display as <a href="../reference/results.html#print-didgpu-result"><code>print.didgpu_result()</code></a>, as in DIDmultiplegtDYN.</p>
-<section id="usage-7" class="level3" data-number="21.8.1">
-<h3 data-number="21.8.1" class="anchored" data-anchor-id="usage-7"><span class="header-section-number">21.8.1</span> Usage</h3>
+<section id="usage-7" class="level3" data-number="26.8.1">
+<h3 data-number="26.8.1" class="anchored" data-anchor-id="usage-7"><span class="header-section-number">26.8.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(object, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-7" class="level3" data-number="21.8.2">
-<h3 data-number="21.8.2" class="anchored" data-anchor-id="arguments-7"><span class="header-section-number">21.8.2</span> Arguments</h3>
+<section id="arguments-7" class="level3" data-number="26.8.2">
+<h3 data-number="26.8.2" class="anchored" data-anchor-id="arguments-7"><span class="header-section-number">26.8.2</span> Arguments</h3>
 <dl>
 <dt><code>object</code></dt>
 <dd>
@@ -1032,21 +1074,21 @@ Unused (for S3 method compatibility).
 </dd>
 </dl>
 </section>
-<section id="value-7" class="level3" data-number="21.8.3">
-<h3 data-number="21.8.3" class="anchored" data-anchor-id="value-7"><span class="header-section-number">21.8.3</span> Value</h3>
+<section id="value-7" class="level3" data-number="26.8.3">
+<h3 data-number="26.8.3" class="anchored" data-anchor-id="value-7"><span class="header-section-number">26.8.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="plot-didgpu-result" class="level2" data-number="21.9">
-<h2 data-number="21.9" class="anchored" data-anchor-id="plot-didgpu-result"><span class="header-section-number">21.9</span> <code>plot.didgpu_result</code></h2>
+<section id="plot-didgpu-result" class="level2" data-number="26.9">
+<h2 data-number="26.9" class="anchored" data-anchor-id="plot-didgpu-result"><span class="header-section-number">26.9</span> <code>plot.didgpu_result</code></h2>
 <p><strong>Event-study plot of a didgpu result</strong></p>
 <p>Plots estimates against event-time horizon: pre-treatment placebos at negative horizons, post-treatment effects at positive horizons, with the stored CIs as vertical error bars and a horizontal dashed line at 0 for reference. Uses base R graphics — no ggplot2 dependency. Returns the input invisibly so calls can be chained.</p>
-<section id="usage-8" class="level3" data-number="21.9.1">
-<h3 data-number="21.9.1" class="anchored" data-anchor-id="usage-8"><span class="header-section-number">21.9.1</span> Usage</h3>
+<section id="usage-8" class="level3" data-number="26.9.1">
+<h3 data-number="26.9.1" class="anchored" data-anchor-id="usage-8"><span class="header-section-number">26.9.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, ..., <span class="at">show_zero_line =</span> <span class="cn">TRUE</span>, <span class="at">show_zero_horizon =</span> <span class="cn">TRUE</span>, <span class="at">ci =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-8" class="level3" data-number="21.9.2">
-<h3 data-number="21.9.2" class="anchored" data-anchor-id="arguments-8"><span class="header-section-number">21.9.2</span> Arguments</h3>
+<section id="arguments-8" class="level3" data-number="26.9.2">
+<h3 data-number="26.9.2" class="anchored" data-anchor-id="arguments-8"><span class="header-section-number">26.9.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1070,21 +1112,21 @@ Logical. Draw error bars at the stored CI level (default TRUE), for the horizons
 </dd>
 </dl>
 </section>
-<section id="value-8" class="level3" data-number="21.9.3">
-<h3 data-number="21.9.3" class="anchored" data-anchor-id="value-8"><span class="header-section-number">21.9.3</span> Value</h3>
+<section id="value-8" class="level3" data-number="26.9.3">
+<h3 data-number="26.9.3" class="anchored" data-anchor-id="value-8"><span class="header-section-number">26.9.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="plot-didgpu-loo-result" class="level2" data-number="21.10">
-<h2 data-number="21.10" class="anchored" data-anchor-id="plot-didgpu-loo-result"><span class="header-section-number">21.10</span> <code>plot.didgpu_loo_result</code></h2>
+<section id="plot-didgpu-loo-result" class="level2" data-number="26.10">
+<h2 data-number="26.10" class="anchored" data-anchor-id="plot-didgpu-loo-result"><span class="header-section-number">26.10</span> <code>plot.didgpu_loo_result</code></h2>
 <p><strong>Plot method for didgpu_loo_result (tornado plot)</strong></p>
 <p>Plot method for didgpu_loo_result (tornado plot)</p>
-<section id="usage-9" class="level3" data-number="21.10.1">
-<h3 data-number="21.10.1" class="anchored" data-anchor-id="usage-9"><span class="header-section-number">21.10.1</span> Usage</h3>
+<section id="usage-9" class="level3" data-number="26.10.1">
+<h3 data-number="26.10.1" class="anchored" data-anchor-id="usage-9"><span class="header-section-number">26.10.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, <span class="at">n_show =</span> <span class="dv">20</span>L, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-9" class="level3" data-number="21.10.2">
-<h3 data-number="21.10.2" class="anchored" data-anchor-id="arguments-9"><span class="header-section-number">21.10.2</span> Arguments</h3>
+<section id="arguments-9" class="level3" data-number="26.10.2">
+<h3 data-number="26.10.2" class="anchored" data-anchor-id="arguments-9"><span class="header-section-number">26.10.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1100,21 +1142,21 @@ Extra args for plot().
 </dd>
 </dl>
 </section>
-<section id="value-9" class="level3" data-number="21.10.3">
-<h3 data-number="21.10.3" class="anchored" data-anchor-id="value-9"><span class="header-section-number">21.10.3</span> Value</h3>
+<section id="value-9" class="level3" data-number="26.10.3">
+<h3 data-number="26.10.3" class="anchored" data-anchor-id="value-9"><span class="header-section-number">26.10.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="didgpu-event-study-data" class="level2" data-number="21.11">
-<h2 data-number="21.11" class="anchored" data-anchor-id="didgpu-event-study-data"><span class="header-section-number">21.11</span> <code>didgpu_event_study_data()</code></h2>
+<section id="didgpu-event-study-data" class="level2" data-number="26.11">
+<h2 data-number="26.11" class="anchored" data-anchor-id="didgpu-event-study-data"><span class="header-section-number">26.11</span> <code>didgpu_event_study_data()</code></h2>
 <p><strong>Extract long-format event-study data from a didgpu_result</strong></p>
 <p>Returns one row per event-time (placebos at negative k, effects at k = 1..effects), with columns <code>event_time</code>, <code>estimate</code>, <code>std.error</code>, <code>conf.low</code>, <code>conf.high</code>, <code>kind</code>. Suitable for direct plotting with ggplot2 — e.g.:</p>
-<section id="usage-10" class="level3" data-number="21.11.1">
-<h3 data-number="21.11.1" class="anchored" data-anchor-id="usage-10"><span class="header-section-number">21.11.1</span> Usage</h3>
+<section id="usage-10" class="level3" data-number="26.11.1">
+<h3 data-number="26.11.1" class="anchored" data-anchor-id="usage-10"><span class="header-section-number">26.11.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_event_study_data</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-10" class="level3" data-number="21.11.2">
-<h3 data-number="21.11.2" class="anchored" data-anchor-id="arguments-10"><span class="header-section-number">21.11.2</span> Arguments</h3>
+<section id="arguments-10" class="level3" data-number="26.11.2">
+<h3 data-number="26.11.2" class="anchored" data-anchor-id="arguments-10"><span class="header-section-number">26.11.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1122,8 +1164,8 @@ A <code>didgpu_result</code>.
 </dd>
 </dl>
 </section>
-<section id="details-1" class="level3" data-number="21.11.3">
-<h3 data-number="21.11.3" class="anchored" data-anchor-id="details-1"><span class="header-section-number">21.11.3</span> Details</h3>
+<section id="details-1" class="level3" data-number="26.11.3">
+<h3 data-number="26.11.3" class="anchored" data-anchor-id="details-1"><span class="header-section-number">26.11.3</span> Details</h3>
 <pre><code>
 library(ggplot2)
 ggplot(didgpu_event_study_data(fit),
@@ -1133,12 +1175,12 @@ geom_hline(yintercept = 0, linetype = "dashed")
 </code></pre>
 <p>Note: placebos are conventionally plotted at “negative” event time (<code>-1, -2, ...</code>) even though they are computed at horizon <code>1, 2, ...</code> from the switch. The <code>event_time</code> column follows the convention.</p>
 </section>
-<section id="value-10" class="level3" data-number="21.11.4">
-<h3 data-number="21.11.4" class="anchored" data-anchor-id="value-10"><span class="header-section-number">21.11.4</span> Value</h3>
+<section id="value-10" class="level3" data-number="26.11.4">
+<h3 data-number="26.11.4" class="anchored" data-anchor-id="value-10"><span class="header-section-number">26.11.4</span> Value</h3>
 <p>A data.frame.</p>
 </section>
-<section id="examples-2" class="level3" data-number="21.11.5">
-<h3 data-number="21.11.5" class="anchored" data-anchor-id="examples-2"><span class="header-section-number">21.11.5</span> Examples</h3>
+<section id="examples-2" class="level3" data-number="26.11.5">
+<h3 data-number="26.11.5" class="anchored" data-anchor-id="examples-2"><span class="header-section-number">26.11.5</span> Examples</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">40</span>L, <span class="at">n_periods =</span> <span class="dv">10</span>L, <span class="at">seed =</span> <span class="dv">17</span>L)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">didgpu</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">effects =</span> <span class="dv">2</span>L, <span class="at">placebo =</span> <span class="dv">1</span>L,</span>
@@ -1146,16 +1188,16 @@ geom_hline(yintercept = 0, linetype = "dashed")
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_event_study_data</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="print-didgpu-bacon" class="level2" data-number="21.12">
-<h2 data-number="21.12" class="anchored" data-anchor-id="print-didgpu-bacon"><span class="header-section-number">21.12</span> <code>print.didgpu_bacon</code></h2>
+<section id="print-didgpu-bacon" class="level2" data-number="26.12">
+<h2 data-number="26.12" class="anchored" data-anchor-id="print-didgpu-bacon"><span class="header-section-number">26.12</span> <code>print.didgpu_bacon</code></h2>
 <p><strong>Print method for didgpu_bacon</strong></p>
 <p>Print method for didgpu_bacon</p>
-<section id="usage-11" class="level3" data-number="21.12.1">
-<h3 data-number="21.12.1" class="anchored" data-anchor-id="usage-11"><span class="header-section-number">21.12.1</span> Usage</h3>
+<section id="usage-11" class="level3" data-number="26.12.1">
+<h3 data-number="26.12.1" class="anchored" data-anchor-id="usage-11"><span class="header-section-number">26.12.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-11" class="level3" data-number="21.12.2">
-<h3 data-number="21.12.2" class="anchored" data-anchor-id="arguments-11"><span class="header-section-number">21.12.2</span> Arguments</h3>
+<section id="arguments-11" class="level3" data-number="26.12.2">
+<h3 data-number="26.12.2" class="anchored" data-anchor-id="arguments-11"><span class="header-section-number">26.12.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1167,21 +1209,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-11" class="level3" data-number="21.12.3">
-<h3 data-number="21.12.3" class="anchored" data-anchor-id="value-11"><span class="header-section-number">21.12.3</span> Value</h3>
+<section id="value-11" class="level3" data-number="26.12.3">
+<h3 data-number="26.12.3" class="anchored" data-anchor-id="value-11"><span class="header-section-number">26.12.3</span> Value</h3>
 <p><code>x</code>, invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-by-result" class="level2" data-number="21.13">
-<h2 data-number="21.13" class="anchored" data-anchor-id="print-didgpu-by-result"><span class="header-section-number">21.13</span> <code>print.didgpu_by_result</code></h2>
+<section id="print-didgpu-by-result" class="level2" data-number="26.13">
+<h2 data-number="26.13" class="anchored" data-anchor-id="print-didgpu-by-result"><span class="header-section-number">26.13</span> <code>print.didgpu_by_result</code></h2>
 <p><strong>Print method for didgpu_by_result</strong></p>
 <p>Shows a compact table of per-subgroup point estimates.</p>
-<section id="usage-12" class="level3" data-number="21.13.1">
-<h3 data-number="21.13.1" class="anchored" data-anchor-id="usage-12"><span class="header-section-number">21.13.1</span> Usage</h3>
+<section id="usage-12" class="level3" data-number="26.13.1">
+<h3 data-number="26.13.1" class="anchored" data-anchor-id="usage-12"><span class="header-section-number">26.13.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-12" class="level3" data-number="21.13.2">
-<h3 data-number="21.13.2" class="anchored" data-anchor-id="arguments-12"><span class="header-section-number">21.13.2</span> Arguments</h3>
+<section id="arguments-12" class="level3" data-number="26.13.2">
+<h3 data-number="26.13.2" class="anchored" data-anchor-id="arguments-12"><span class="header-section-number">26.13.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1193,21 +1235,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-12" class="level3" data-number="21.13.3">
-<h3 data-number="21.13.3" class="anchored" data-anchor-id="value-12"><span class="header-section-number">21.13.3</span> Value</h3>
+<section id="value-12" class="level3" data-number="26.13.3">
+<h3 data-number="26.13.3" class="anchored" data-anchor-id="value-12"><span class="header-section-number">26.13.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-cs-continuous-result" class="level2" data-number="21.14">
-<h2 data-number="21.14" class="anchored" data-anchor-id="print-didgpu-cs-continuous-result"><span class="header-section-number">21.14</span> <code>print.didgpu_cs_continuous_result</code></h2>
+<section id="print-didgpu-cs-continuous-result" class="level2" data-number="26.14">
+<h2 data-number="26.14" class="anchored" data-anchor-id="print-didgpu-cs-continuous-result"><span class="header-section-number">26.14</span> <code>print.didgpu_cs_continuous_result</code></h2>
 <p><strong>Print method for didgpu_cs_continuous_result</strong></p>
 <p>Print method for didgpu_cs_continuous_result</p>
-<section id="usage-13" class="level3" data-number="21.14.1">
-<h3 data-number="21.14.1" class="anchored" data-anchor-id="usage-13"><span class="header-section-number">21.14.1</span> Usage</h3>
+<section id="usage-13" class="level3" data-number="26.14.1">
+<h3 data-number="26.14.1" class="anchored" data-anchor-id="usage-13"><span class="header-section-number">26.14.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-13" class="level3" data-number="21.14.2">
-<h3 data-number="21.14.2" class="anchored" data-anchor-id="arguments-13"><span class="header-section-number">21.14.2</span> Arguments</h3>
+<section id="arguments-13" class="level3" data-number="26.14.2">
+<h3 data-number="26.14.2" class="anchored" data-anchor-id="arguments-13"><span class="header-section-number">26.14.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1219,21 +1261,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-13" class="level3" data-number="21.14.3">
-<h3 data-number="21.14.3" class="anchored" data-anchor-id="value-13"><span class="header-section-number">21.14.3</span> Value</h3>
+<section id="value-13" class="level3" data-number="26.14.3">
+<h3 data-number="26.14.3" class="anchored" data-anchor-id="value-13"><span class="header-section-number">26.14.3</span> Value</h3>
 <p><code>x</code>, invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-cs-result" class="level2" data-number="21.15">
-<h2 data-number="21.15" class="anchored" data-anchor-id="print-didgpu-cs-result"><span class="header-section-number">21.15</span> <code>print.didgpu_cs_result</code></h2>
+<section id="print-didgpu-cs-result" class="level2" data-number="26.15">
+<h2 data-number="26.15" class="anchored" data-anchor-id="print-didgpu-cs-result"><span class="header-section-number">26.15</span> <code>print.didgpu_cs_result</code></h2>
 <p><strong>Print method for didgpu_cs_result</strong></p>
 <p>Print method for didgpu_cs_result</p>
-<section id="usage-14" class="level3" data-number="21.15.1">
-<h3 data-number="21.15.1" class="anchored" data-anchor-id="usage-14"><span class="header-section-number">21.15.1</span> Usage</h3>
+<section id="usage-14" class="level3" data-number="26.15.1">
+<h3 data-number="26.15.1" class="anchored" data-anchor-id="usage-14"><span class="header-section-number">26.15.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-14" class="level3" data-number="21.15.2">
-<h3 data-number="21.15.2" class="anchored" data-anchor-id="arguments-14"><span class="header-section-number">21.15.2</span> Arguments</h3>
+<section id="arguments-14" class="level3" data-number="26.15.2">
+<h3 data-number="26.15.2" class="anchored" data-anchor-id="arguments-14"><span class="header-section-number">26.15.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1245,21 +1287,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-14" class="level3" data-number="21.15.3">
-<h3 data-number="21.15.3" class="anchored" data-anchor-id="value-14"><span class="header-section-number">21.15.3</span> Value</h3>
+<section id="value-14" class="level3" data-number="26.15.3">
+<h3 data-number="26.15.3" class="anchored" data-anchor-id="value-14"><span class="header-section-number">26.15.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-did-continuous-result" class="level2" data-number="21.16">
-<h2 data-number="21.16" class="anchored" data-anchor-id="print-didgpu-did-continuous-result"><span class="header-section-number">21.16</span> <code>print.didgpu_did_continuous_result</code></h2>
+<section id="print-didgpu-did-continuous-result" class="level2" data-number="26.16">
+<h2 data-number="26.16" class="anchored" data-anchor-id="print-didgpu-did-continuous-result"><span class="header-section-number">26.16</span> <code>print.didgpu_did_continuous_result</code></h2>
 <p><strong>Print method for didgpu_did_continuous_result</strong></p>
 <p>Print method for didgpu_did_continuous_result</p>
-<section id="usage-15" class="level3" data-number="21.16.1">
-<h3 data-number="21.16.1" class="anchored" data-anchor-id="usage-15"><span class="header-section-number">21.16.1</span> Usage</h3>
+<section id="usage-15" class="level3" data-number="26.16.1">
+<h3 data-number="26.16.1" class="anchored" data-anchor-id="usage-15"><span class="header-section-number">26.16.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-15" class="level3" data-number="21.16.2">
-<h3 data-number="21.16.2" class="anchored" data-anchor-id="arguments-15"><span class="header-section-number">21.16.2</span> Arguments</h3>
+<section id="arguments-15" class="level3" data-number="26.16.2">
+<h3 data-number="26.16.2" class="anchored" data-anchor-id="arguments-15"><span class="header-section-number">26.16.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1271,21 +1313,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-15" class="level3" data-number="21.16.3">
-<h3 data-number="21.16.3" class="anchored" data-anchor-id="value-15"><span class="header-section-number">21.16.3</span> Value</h3>
+<section id="value-15" class="level3" data-number="26.16.3">
+<h3 data-number="26.16.3" class="anchored" data-anchor-id="value-15"><span class="header-section-number">26.16.3</span> Value</h3>
 <p><code>x</code>, invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-did-static-result" class="level2" data-number="21.17">
-<h2 data-number="21.17" class="anchored" data-anchor-id="print-didgpu-did-static-result"><span class="header-section-number">21.17</span> <code>print.didgpu_did_static_result</code></h2>
+<section id="print-didgpu-did-static-result" class="level2" data-number="26.17">
+<h2 data-number="26.17" class="anchored" data-anchor-id="print-didgpu-did-static-result"><span class="header-section-number">26.17</span> <code>print.didgpu_did_static_result</code></h2>
 <p><strong>Print method for didgpu_did_static_result</strong></p>
 <p>Print method for didgpu_did_static_result</p>
-<section id="usage-16" class="level3" data-number="21.17.1">
-<h3 data-number="21.17.1" class="anchored" data-anchor-id="usage-16"><span class="header-section-number">21.17.1</span> Usage</h3>
+<section id="usage-16" class="level3" data-number="26.17.1">
+<h3 data-number="26.17.1" class="anchored" data-anchor-id="usage-16"><span class="header-section-number">26.17.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-16" class="level3" data-number="21.17.2">
-<h3 data-number="21.17.2" class="anchored" data-anchor-id="arguments-16"><span class="header-section-number">21.17.2</span> Arguments</h3>
+<section id="arguments-16" class="level3" data-number="26.17.2">
+<h3 data-number="26.17.2" class="anchored" data-anchor-id="arguments-16"><span class="header-section-number">26.17.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1297,21 +1339,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-16" class="level3" data-number="21.17.3">
-<h3 data-number="21.17.3" class="anchored" data-anchor-id="value-16"><span class="header-section-number">21.17.3</span> Value</h3>
+<section id="value-16" class="level3" data-number="26.17.3">
+<h3 data-number="26.17.3" class="anchored" data-anchor-id="value-16"><span class="header-section-number">26.17.3</span> Value</h3>
 <p><code>x</code>, invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-equivalence" class="level2" data-number="21.18">
-<h2 data-number="21.18" class="anchored" data-anchor-id="print-didgpu-equivalence"><span class="header-section-number">21.18</span> <code>print.didgpu_equivalence</code></h2>
+<section id="print-didgpu-equivalence" class="level2" data-number="26.18">
+<h2 data-number="26.18" class="anchored" data-anchor-id="print-didgpu-equivalence"><span class="header-section-number">26.18</span> <code>print.didgpu_equivalence</code></h2>
 <p><strong>Print method for didgpu_equivalence</strong></p>
 <p>Print method for didgpu_equivalence</p>
-<section id="usage-17" class="level3" data-number="21.18.1">
-<h3 data-number="21.18.1" class="anchored" data-anchor-id="usage-17"><span class="header-section-number">21.18.1</span> Usage</h3>
+<section id="usage-17" class="level3" data-number="26.18.1">
+<h3 data-number="26.18.1" class="anchored" data-anchor-id="usage-17"><span class="header-section-number">26.18.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-17" class="level3" data-number="21.18.2">
-<h3 data-number="21.18.2" class="anchored" data-anchor-id="arguments-17"><span class="header-section-number">21.18.2</span> Arguments</h3>
+<section id="arguments-17" class="level3" data-number="26.18.2">
+<h3 data-number="26.18.2" class="anchored" data-anchor-id="arguments-17"><span class="header-section-number">26.18.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1323,21 +1365,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-17" class="level3" data-number="21.18.3">
-<h3 data-number="21.18.3" class="anchored" data-anchor-id="value-17"><span class="header-section-number">21.18.3</span> Value</h3>
+<section id="value-17" class="level3" data-number="26.18.3">
+<h3 data-number="26.18.3" class="anchored" data-anchor-id="value-17"><span class="header-section-number">26.18.3</span> Value</h3>
 <p><code>x</code>, invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-fect-placebo" class="level2" data-number="21.19">
-<h2 data-number="21.19" class="anchored" data-anchor-id="print-didgpu-fect-placebo"><span class="header-section-number">21.19</span> <code>print.didgpu_fect_placebo</code></h2>
+<section id="print-didgpu-fect-placebo" class="level2" data-number="26.19">
+<h2 data-number="26.19" class="anchored" data-anchor-id="print-didgpu-fect-placebo"><span class="header-section-number">26.19</span> <code>print.didgpu_fect_placebo</code></h2>
 <p><strong>Print method for didgpu_fect_placebo</strong></p>
 <p>Print method for didgpu_fect_placebo</p>
-<section id="usage-18" class="level3" data-number="21.19.1">
-<h3 data-number="21.19.1" class="anchored" data-anchor-id="usage-18"><span class="header-section-number">21.19.1</span> Usage</h3>
+<section id="usage-18" class="level3" data-number="26.19.1">
+<h3 data-number="26.19.1" class="anchored" data-anchor-id="usage-18"><span class="header-section-number">26.19.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-18" class="level3" data-number="21.19.2">
-<h3 data-number="21.19.2" class="anchored" data-anchor-id="arguments-18"><span class="header-section-number">21.19.2</span> Arguments</h3>
+<section id="arguments-18" class="level3" data-number="26.19.2">
+<h3 data-number="26.19.2" class="anchored" data-anchor-id="arguments-18"><span class="header-section-number">26.19.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1349,21 +1391,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-18" class="level3" data-number="21.19.3">
-<h3 data-number="21.19.3" class="anchored" data-anchor-id="value-18"><span class="header-section-number">21.19.3</span> Value</h3>
+<section id="value-18" class="level3" data-number="26.19.3">
+<h3 data-number="26.19.3" class="anchored" data-anchor-id="value-18"><span class="header-section-number">26.19.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-freyaldenhoven-result" class="level2" data-number="21.20">
-<h2 data-number="21.20" class="anchored" data-anchor-id="print-didgpu-freyaldenhoven-result"><span class="header-section-number">21.20</span> <code>print.didgpu_freyaldenhoven_result</code></h2>
+<section id="print-didgpu-freyaldenhoven-result" class="level2" data-number="26.20">
+<h2 data-number="26.20" class="anchored" data-anchor-id="print-didgpu-freyaldenhoven-result"><span class="header-section-number">26.20</span> <code>print.didgpu_freyaldenhoven_result</code></h2>
 <p><strong>Print method for didgpu_freyaldenhoven_result</strong></p>
 <p>Print method for didgpu_freyaldenhoven_result</p>
-<section id="usage-19" class="level3" data-number="21.20.1">
-<h3 data-number="21.20.1" class="anchored" data-anchor-id="usage-19"><span class="header-section-number">21.20.1</span> Usage</h3>
+<section id="usage-19" class="level3" data-number="26.20.1">
+<h3 data-number="26.20.1" class="anchored" data-anchor-id="usage-19"><span class="header-section-number">26.20.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-19" class="level3" data-number="21.20.2">
-<h3 data-number="21.20.2" class="anchored" data-anchor-id="arguments-19"><span class="header-section-number">21.20.2</span> Arguments</h3>
+<section id="arguments-19" class="level3" data-number="26.20.2">
+<h3 data-number="26.20.2" class="anchored" data-anchor-id="arguments-19"><span class="header-section-number">26.20.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1375,21 +1417,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-19" class="level3" data-number="21.20.3">
-<h3 data-number="21.20.3" class="anchored" data-anchor-id="value-19"><span class="header-section-number">21.20.3</span> Value</h3>
+<section id="value-19" class="level3" data-number="26.20.3">
+<h3 data-number="26.20.3" class="anchored" data-anchor-id="value-19"><span class="header-section-number">26.20.3</span> Value</h3>
 <p><code>x</code>, invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-honest-did-result" class="level2" data-number="21.21">
-<h2 data-number="21.21" class="anchored" data-anchor-id="print-didgpu-honest-did-result"><span class="header-section-number">21.21</span> <code>print.didgpu_honest_did_result</code></h2>
+<section id="print-didgpu-honest-did-result" class="level2" data-number="26.21">
+<h2 data-number="26.21" class="anchored" data-anchor-id="print-didgpu-honest-did-result"><span class="header-section-number">26.21</span> <code>print.didgpu_honest_did_result</code></h2>
 <p><strong>Print method for didgpu_honest_did_result</strong></p>
 <p>Print method for didgpu_honest_did_result</p>
-<section id="usage-20" class="level3" data-number="21.21.1">
-<h3 data-number="21.21.1" class="anchored" data-anchor-id="usage-20"><span class="header-section-number">21.21.1</span> Usage</h3>
+<section id="usage-20" class="level3" data-number="26.21.1">
+<h3 data-number="26.21.1" class="anchored" data-anchor-id="usage-20"><span class="header-section-number">26.21.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-20" class="level3" data-number="21.21.2">
-<h3 data-number="21.21.2" class="anchored" data-anchor-id="arguments-20"><span class="header-section-number">21.21.2</span> Arguments</h3>
+<section id="arguments-20" class="level3" data-number="26.21.2">
+<h3 data-number="26.21.2" class="anchored" data-anchor-id="arguments-20"><span class="header-section-number">26.21.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1401,21 +1443,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-20" class="level3" data-number="21.21.3">
-<h3 data-number="21.21.3" class="anchored" data-anchor-id="value-20"><span class="header-section-number">21.21.3</span> Value</h3>
+<section id="value-20" class="level3" data-number="26.21.3">
+<h3 data-number="26.21.3" class="anchored" data-anchor-id="value-20"><span class="header-section-number">26.21.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-joint-placebo" class="level2" data-number="21.22">
-<h2 data-number="21.22" class="anchored" data-anchor-id="print-didgpu-joint-placebo"><span class="header-section-number">21.22</span> <code>print.didgpu_joint_placebo</code></h2>
+<section id="print-didgpu-joint-placebo" class="level2" data-number="26.22">
+<h2 data-number="26.22" class="anchored" data-anchor-id="print-didgpu-joint-placebo"><span class="header-section-number">26.22</span> <code>print.didgpu_joint_placebo</code></h2>
 <p><strong>Print method for didgpu_joint_placebo</strong></p>
 <p>Print method for didgpu_joint_placebo</p>
-<section id="usage-21" class="level3" data-number="21.22.1">
-<h3 data-number="21.22.1" class="anchored" data-anchor-id="usage-21"><span class="header-section-number">21.22.1</span> Usage</h3>
+<section id="usage-21" class="level3" data-number="26.22.1">
+<h3 data-number="26.22.1" class="anchored" data-anchor-id="usage-21"><span class="header-section-number">26.22.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-21" class="level3" data-number="21.22.2">
-<h3 data-number="21.22.2" class="anchored" data-anchor-id="arguments-21"><span class="header-section-number">21.22.2</span> Arguments</h3>
+<section id="arguments-21" class="level3" data-number="26.22.2">
+<h3 data-number="26.22.2" class="anchored" data-anchor-id="arguments-21"><span class="header-section-number">26.22.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1427,21 +1469,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-21" class="level3" data-number="21.22.3">
-<h3 data-number="21.22.3" class="anchored" data-anchor-id="value-21"><span class="header-section-number">21.22.3</span> Value</h3>
+<section id="value-21" class="level3" data-number="26.22.3">
+<h3 data-number="26.22.3" class="anchored" data-anchor-id="value-21"><span class="header-section-number">26.22.3</span> Value</h3>
 <p><code>x</code>, invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-loo-result" class="level2" data-number="21.23">
-<h2 data-number="21.23" class="anchored" data-anchor-id="print-didgpu-loo-result"><span class="header-section-number">21.23</span> <code>print.didgpu_loo_result</code></h2>
+<section id="print-didgpu-loo-result" class="level2" data-number="26.23">
+<h2 data-number="26.23" class="anchored" data-anchor-id="print-didgpu-loo-result"><span class="header-section-number">26.23</span> <code>print.didgpu_loo_result</code></h2>
 <p><strong>Print method for didgpu_loo_result</strong></p>
 <p>Print method for didgpu_loo_result</p>
-<section id="usage-22" class="level3" data-number="21.23.1">
-<h3 data-number="21.23.1" class="anchored" data-anchor-id="usage-22"><span class="header-section-number">21.23.1</span> Usage</h3>
+<section id="usage-22" class="level3" data-number="26.23.1">
+<h3 data-number="26.23.1" class="anchored" data-anchor-id="usage-22"><span class="header-section-number">26.23.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, <span class="at">n =</span> <span class="dv">10</span>L, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-22" class="level3" data-number="21.23.2">
-<h3 data-number="21.23.2" class="anchored" data-anchor-id="arguments-22"><span class="header-section-number">21.23.2</span> Arguments</h3>
+<section id="arguments-22" class="level3" data-number="26.23.2">
+<h3 data-number="26.23.2" class="anchored" data-anchor-id="arguments-22"><span class="header-section-number">26.23.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1457,21 +1499,21 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-22" class="level3" data-number="21.23.3">
-<h3 data-number="21.23.3" class="anchored" data-anchor-id="value-22"><span class="header-section-number">21.23.3</span> Value</h3>
+<section id="value-22" class="level3" data-number="26.23.3">
+<h3 data-number="26.23.3" class="anchored" data-anchor-id="value-22"><span class="header-section-number">26.23.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-result" class="level2" data-number="21.24">
-<h2 data-number="21.24" class="anchored" data-anchor-id="print-didgpu-result"><span class="header-section-number">21.24</span> <code>print.didgpu_result</code></h2>
+<section id="print-didgpu-result" class="level2" data-number="26.24">
+<h2 data-number="26.24" class="anchored" data-anchor-id="print-didgpu-result"><span class="header-section-number">26.24</span> <code>print.didgpu_result</code></h2>
 <p><strong>Print method for didgpu_result</strong></p>
 <p>Prints the estimation tables exactly as <code>DIDmultiplegtDYN::did_multiplegt_dyn()</code> prints its own: the event-study effects and their joint test, the average total effect, and the placebos and their joint test.</p>
-<section id="usage-23" class="level3" data-number="21.24.1">
-<h3 data-number="21.24.1" class="anchored" data-anchor-id="usage-23"><span class="header-section-number">21.24.1</span> Usage</h3>
+<section id="usage-23" class="level3" data-number="26.24.1">
+<h3 data-number="26.24.1" class="anchored" data-anchor-id="usage-23"><span class="header-section-number">26.24.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-23" class="level3" data-number="21.24.2">
-<h3 data-number="21.24.2" class="anchored" data-anchor-id="arguments-23"><span class="header-section-number">21.24.2</span> Arguments</h3>
+<section id="arguments-23" class="level3" data-number="26.24.2">
+<h3 data-number="26.24.2" class="anchored" data-anchor-id="arguments-23"><span class="header-section-number">26.24.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1483,21 +1525,21 @@ Unused (for S3 method compatibility).
 </dd>
 </dl>
 </section>
-<section id="value-23" class="level3" data-number="21.24.3">
-<h3 data-number="21.24.3" class="anchored" data-anchor-id="value-23"><span class="header-section-number">21.24.3</span> Value</h3>
+<section id="value-23" class="level3" data-number="26.24.3">
+<h3 data-number="26.24.3" class="anchored" data-anchor-id="value-23"><span class="header-section-number">26.24.3</span> Value</h3>
 <p>The input invisibly.</p>
 </section>
 </section>
-<section id="print-didgpu-twfe-result" class="level2" data-number="21.25">
-<h2 data-number="21.25" class="anchored" data-anchor-id="print-didgpu-twfe-result"><span class="header-section-number">21.25</span> <code>print.didgpu_twfe_result</code></h2>
+<section id="print-didgpu-twfe-result" class="level2" data-number="26.25">
+<h2 data-number="26.25" class="anchored" data-anchor-id="print-didgpu-twfe-result"><span class="header-section-number">26.25</span> <code>print.didgpu_twfe_result</code></h2>
 <p><strong>Print method for didgpu_twfe_result</strong></p>
 <p>Print method for didgpu_twfe_result</p>
-<section id="usage-24" class="level3" data-number="21.25.1">
-<h3 data-number="21.25.1" class="anchored" data-anchor-id="usage-24"><span class="header-section-number">21.25.1</span> Usage</h3>
+<section id="usage-24" class="level3" data-number="26.25.1">
+<h3 data-number="26.25.1" class="anchored" data-anchor-id="usage-24"><span class="header-section-number">26.25.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-24" class="level3" data-number="21.25.2">
-<h3 data-number="21.25.2" class="anchored" data-anchor-id="arguments-24"><span class="header-section-number">21.25.2</span> Arguments</h3>
+<section id="arguments-24" class="level3" data-number="26.25.2">
+<h3 data-number="26.25.2" class="anchored" data-anchor-id="arguments-24"><span class="header-section-number">26.25.2</span> Arguments</h3>
 <dl>
 <dt><code>x</code></dt>
 <dd>
@@ -1509,8 +1551,8 @@ Unused.
 </dd>
 </dl>
 </section>
-<section id="value-24" class="level3" data-number="21.25.3">
-<h3 data-number="21.25.3" class="anchored" data-anchor-id="value-24"><span class="header-section-number">21.25.3</span> Value</h3>
+<section id="value-24" class="level3" data-number="26.25.3">
+<h3 data-number="26.25.3" class="anchored" data-anchor-id="value-24"><span class="header-section-number">26.25.3</span> Value</h3>
 <p><code>x</code>, invisibly.</p>
 
 
@@ -2019,18 +2061,31 @@ Unused.
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../reference/estimate.html" class="pagination-link" aria-label="Estimators">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../reference/diagnostics-and-sensitivity.html" class="pagination-link" aria-label="Tests, sensitivity and comparisons">
-        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/reference/results.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/reference/results.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>

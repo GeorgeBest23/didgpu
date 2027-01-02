@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <title>5&nbsp; Choosing an estimator – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
@@ -50,7 +51,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/03-dynamic-did.html" rel="next">
+<link href="../chapters/L1-four-numbers.html" rel="next">
 <link href="../chapters/02a-key-terms.html" rel="prev">
 <link href="../assets/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -64,9 +65,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -118,11 +119,11 @@ window.Quarto = {
 };
 </script><link rel="stylesheet" href="../assets/fonts/fonts.css">
 <meta property="og:title" content="5&nbsp; Choosing an estimator – didgpu">
-<meta property="og:description" content="">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
 <meta name="twitter:title" content="5&nbsp; Choosing an estimator – didgpu">
-<meta name="twitter:description" content="">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -351,8 +352,8 @@ window.Quarto = {
 <span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
-<span class="menu-text">GPU</span></a>
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/13-faq.html"> 
@@ -425,7 +426,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimators</span></a>
+ <span class="menu-text">Learn DiD</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -433,32 +434,32 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
   </div>
 </li>
       </ul>
@@ -466,7 +467,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced</span></a>
+ <span class="menu-text">Estimators</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -474,26 +475,32 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
@@ -501,7 +508,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">Advanced</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -509,26 +516,26 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
@@ -536,7 +543,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Function reference</span></a>
+ <span class="menu-text">Reference</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -544,44 +551,79 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
   </div>
 </li>
       </ul>
@@ -594,20 +636,21 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#decision-table" id="toc-decision-table" class="nav-link active" data-scroll-target="#decision-table"><span class="header-section-number">5.1</span> Decision table</a></li>
-  <li><a href="#the-six-estimators" id="toc-the-six-estimators" class="nav-link" data-scroll-target="#the-six-estimators"><span class="header-section-number">5.2</span> The six estimators</a></li>
+<li><a href="#six-situations-six-estimators" id="toc-six-situations-six-estimators" class="nav-link active" data-scroll-target="#six-situations-six-estimators"><span class="header-section-number">5.1</span> Six situations, six estimators</a></li>
+  <li><a href="#decision-table" id="toc-decision-table" class="nav-link" data-scroll-target="#decision-table"><span class="header-section-number">5.2</span> Decision table</a></li>
+  <li><a href="#the-six-estimators" id="toc-the-six-estimators" class="nav-link" data-scroll-target="#the-six-estimators"><span class="header-section-number">5.3</span> The six estimators</a></li>
   <li>
-<a href="#a-decision-guide" id="toc-a-decision-guide" class="nav-link" data-scroll-target="#a-decision-guide"><span class="header-section-number">5.3</span> A decision guide</a>
+<a href="#a-decision-guide" id="toc-a-decision-guide" class="nav-link" data-scroll-target="#a-decision-guide"><span class="header-section-number">5.4</span> A decision guide</a>
   <ul class="collapse">
-<li><a href="#is-the-treatment-continuous" id="toc-is-the-treatment-continuous" class="nav-link" data-scroll-target="#is-the-treatment-continuous"><span class="header-section-number">5.3.1</span> Is the treatment continuous?</a></li>
-  <li><a href="#can-the-treatment-switch-off" id="toc-can-the-treatment-switch-off" class="nav-link" data-scroll-target="#can-the-treatment-switch-off"><span class="header-section-number">5.3.2</span> Can the treatment switch off?</a></li>
-  <li><a href="#do-units-start-treatment-at-different-times" id="toc-do-units-start-treatment-at-different-times" class="nav-link" data-scroll-target="#do-units-start-treatment-at-different-times"><span class="header-section-number">5.3.3</span> Do units start treatment at different times?</a></li>
-  <li><a href="#which-assumption-can-you-defend" id="toc-which-assumption-can-you-defend" class="nav-link" data-scroll-target="#which-assumption-can-you-defend"><span class="header-section-number">5.3.4</span> Which assumption can you defend?</a></li>
+<li><a href="#is-the-treatment-continuous" id="toc-is-the-treatment-continuous" class="nav-link" data-scroll-target="#is-the-treatment-continuous"><span class="header-section-number">5.4.1</span> Is the treatment continuous?</a></li>
+  <li><a href="#can-the-treatment-switch-off" id="toc-can-the-treatment-switch-off" class="nav-link" data-scroll-target="#can-the-treatment-switch-off"><span class="header-section-number">5.4.2</span> Can the treatment switch off?</a></li>
+  <li><a href="#do-units-start-treatment-at-different-times" id="toc-do-units-start-treatment-at-different-times" class="nav-link" data-scroll-target="#do-units-start-treatment-at-different-times"><span class="header-section-number">5.4.3</span> Do units start treatment at different times?</a></li>
+  <li><a href="#which-assumption-can-you-defend" id="toc-which-assumption-can-you-defend" class="nav-link" data-scroll-target="#which-assumption-can-you-defend"><span class="header-section-number">5.4.4</span> Which assumption can you defend?</a></li>
   </ul>
 </li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.4</span> Summary</a></li>
-  <li><a href="#didgpu-or-the-reference-package" id="toc-didgpu-or-the-reference-package" class="nav-link" data-scroll-target="#didgpu-or-the-reference-package"><span class="header-section-number">5.5</span> didgpu or the reference package?</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">5.6</span> References</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.5</span> Summary</a></li>
+  <li><a href="#didgpu-or-the-reference-package" id="toc-didgpu-or-the-reference-package" class="nav-link" data-scroll-target="#didgpu-or-the-reference-package"><span class="header-section-number">5.6</span> didgpu or the reference package?</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">5.7</span> References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/02b-choosing-estimator.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
@@ -629,8 +672,18 @@ window.Quarto = {
 
 
 </header><p>didgpu has six estimators. They answer related questions under different assumptions, and which one fits depends on three things: how the treatment is coded (binary or continuous, absorbing or not), whether units start treatment at different times, and which identifying assumption you are prepared to defend. This chapter goes through those questions; <a href="../chapters/02a-key-terms.html">Key terms</a> explains the vocabulary. The table at the end summarizes the answers.</p>
-<section id="decision-table" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="decision-table">
-<span class="header-section-number">5.1</span> Decision table</h2>
+<section id="six-situations-six-estimators" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="six-situations-six-estimators">
+<span class="header-section-number">5.1</span> Six situations, six estimators</h2>
+<p>Which estimator fits depends on how the treatment behaves in your data. Each situation below is invented, and each points to the estimator built for it. The table after them gives the same advice in general terms.</p>
+<ol type="1">
+<li><p>Cities adopt a four-day school week in different years, and some later go back to five days. The treatment switches on and off, and its effect may grow over the first few years. Use <code>didgpu()</code>, which compares each city that changes with cities that have not changed yet.</p></li>
+<li><p>States expand a health program in different years, and none reverses it. You want the effect for each group of states that started in the same year, in each later year, perhaps allowing for differences in state income. Use <code>didgpu_cs()</code>.</p></li>
+<li><p>Some stores in a chain start a loyalty app, but stores were never on parallel paths: tourist towns rise and fall with the seasons. If those shared patterns can be described by a few underlying factors, use <code>didgpu_fect()</code>, which models them instead of assuming parallel trends.</p></li>
+<li><p>Schools switch a uniform rule on and off from year to year, and you are willing to assume this year’s rule affects only this year’s results. Use <code>didgpu_did_static()</code>.</p></li>
+<li><p>In one year, each county receives a different amount of road-repair money, and some receive none. The treatment is a dose, all doses start at the same time, and there are untreated counties. Use <code>didgpu_cs_continuous()</code>. Its estimate of the effect at each dose rests on parallel trends; its slopes, which say how the effect changes as the dose rises, need a stronger assumption, strong parallel trends.</p></li>
+<li><p>Between two years, every country’s import tax changes: a lot for some, barely at all for others. No unit is untreated, but some barely change. Use <code>didgpu_did_continuous()</code>, which uses the units that barely change, called quasi-stayers, as the comparison.</p></li>
+</ol></section><section id="decision-table" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="decision-table">
+<span class="header-section-number">5.2</span> Decision table</h2>
 <p>Find the row that matches your treatment, then check that you can defend the assumption in the third column.</p>
 <table class="caption-top table">
 <colgroup>
@@ -660,7 +713,7 @@ window.Quarto = {
 <td><code>didgpu()</code></td>
 </tr>
 <tr class="odd">
-<td>Binary</td>
+<td>Binary or a few values</td>
 <td>Yes</td>
 <td>Parallel trends; no dynamic effects</td>
 <td><code>didgpu_did_static()</code></td>
@@ -678,11 +731,11 @@ window.Quarto = {
 <td><code>didgpu()</code></td>
 </tr>
 <tr class="even">
-<td>Continuous, changes at different dates <!-- REVIEW: didgpu(continuous = 1) with staggered dose changes; confirm with Josh -->
-</td>
+<td>Continuous, changes at different dates</td>
 <td>Yes or no</td>
 <td>Parallel trends</td>
-<td><code>didgpu(continuous = 1)</code></td>
+<td>
+<code>didgpu()</code>, adding <code>continuous = 1</code> if units’ starting doses all differ</td>
 </tr>
 <tr class="odd">
 <td>Continuous dose, one cohort, plus untreated units</td>
@@ -698,34 +751,34 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<!-- REVIEW: the "Switches on and off" column for didgpu_fect() rests on its help
-page, which mentions reversing units; check against fect's own documentation. --></section><section id="the-six-estimators" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="the-six-estimators">
-<span class="header-section-number">5.2</span> The six estimators</h2>
-<p><code>didgpu()</code> is the event-study estimator of <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="02-quickstart.html#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span>, a reimplementation of <code>DIDmultiplegtDYN</code>. It handles binary, multivalued and continuous treatments, absorbing or not, with staggered timing. It reports the effect at each horizon after the first change in treatment, placebos before it, and an average effect per unit of treatment, with analytic standard errors.</p>
-<p><code>didgpu_cs()</code> is the estimator of <span class="citation" data-cites="callaway2021difference">Callaway and Sant’Anna (<a href="02-quickstart.html#ref-callaway2021difference" role="doc-biblioref">2021</a>)</span>, a reimplementation of <code>did</code>. It estimates <span class="math inline">\(ATT(g, t)\)</span> for each cohort <span class="math inline">\(g\)</span> and period <span class="math inline">\(t\)</span> under staggered adoption of a binary, absorbing treatment, with outcome regression, inverse probability weighting or doubly robust adjustment for covariates, and aggregates them into an event study, cohort effects, period effects or one overall effect. Its standard errors are analytic by default.</p>
-<p><code>didgpu_fect()</code> implements the counterfactual estimators of <span class="citation" data-cites="liu2024practical">Liu et al. (<a href="02-quickstart.html#ref-liu2024practical" role="doc-biblioref">2024</a>)</span> and the matrix completion estimator of <span class="citation" data-cites="athey2021matrix">Athey et al. (<a href="02-quickstart.html#ref-athey2021matrix" role="doc-biblioref">2021</a>)</span>, a reimplementation of <code>fect</code>. It fits a model of the untreated outcome (two-way fixed effects, interactive fixed effects or matrix completion), predicts the untreated outcome of treated observations, and averages the differences. Treatment may switch on and off. Standard errors come from fect’s bootstrap.</p>
-<p><code>didgpu_did_static()</code> is the <span class="math inline">\(DID_M\)</span> estimator of <span class="citation" data-cites="dechaisemartin2020twoway"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="02-quickstart.html#ref-dechaisemartin2020twoway" role="doc-biblioref">2020</a>)</span>: the average effect among units that switch treatment, in the periods when they switch. It allows treatment to switch on and off but assumes that past treatment does not affect current outcomes.</p>
-<p><code>didgpu_cs_continuous()</code> is the continuous-treatment estimator of <span class="citation" data-cites="callaway2024continuous">Callaway et al. (<a href="02-quickstart.html#ref-callaway2024continuous" role="doc-biblioref">2024</a>)</span>. It estimates the effect of each dose, <span class="math inline">\(ATT(d)\)</span>, and its slope, <span class="math inline">\(ACRT(d)\)</span>, against a group of untreated units. It covers one treated cohort compared with never-treated units. Interpreting <span class="math inline">\(ACRT(d)\)</span> as a causal response requires a stronger parallel trends assumption than <span class="math inline">\(ATT(d)\)</span> does.</p>
-<p><code>didgpu_did_continuous()</code> is the estimator of <span class="citation" data-cites="dechaisemartin2024continuous"><span class="nocase">de Chaisemartin et al.</span> (<a href="02-quickstart.html#ref-dechaisemartin2024continuous" role="doc-biblioref">2024</a>)</span> for designs in which every unit’s dose changes. It uses units whose dose changes very little, “quasi-stayers,” as the comparison group, and reports <span class="math inline">\(effect(d)\)</span> and its slope <span class="math inline">\(ACR(d)\)</span> for dose changes <span class="math inline">\(d\)</span>. There is no R reference package for it.</p>
-</section><section id="a-decision-guide" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="a-decision-guide">
-<span class="header-section-number">5.3</span> A decision guide</h2>
-<section id="is-the-treatment-continuous" class="level3" data-number="5.3.1"><h3 data-number="5.3.1" class="anchored" data-anchor-id="is-the-treatment-continuous">
-<span class="header-section-number">5.3.1</span> Is the treatment continuous?</h3>
+<p><code>continuous</code> is needed only when every unit starts with a different dose, so that no two units share a starting value. It then assumes that a unit’s outcome, had its dose not changed, would have evolved as a polynomial in its starting dose, of the degree given by <code>continuous</code>. When all units start untreated and then receive doses of different sizes, plain <code>didgpu()</code> applies. <code>DIDmultiplegtDYN</code>’s documentation notes that the analytic standard errors with <code>continuous</code> are not backed by a proven asymptotic result and recommends a bootstrap.</p>
+</section><section id="the-six-estimators" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="the-six-estimators">
+<span class="header-section-number">5.3</span> The six estimators</h2>
+<p><code>didgpu()</code> is the event-study estimator of <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span>, a reimplementation of <code>DIDmultiplegtDYN</code>. It handles binary, multivalued and continuous treatments, absorbing or not, with staggered timing. It reports the effect at each horizon after the first change in treatment, placebos before it, and an average effect per unit of treatment, with analytic standard errors.</p>
+<p><code>didgpu_cs()</code> is the estimator of <span class="citation" data-cites="callaway2021difference">Callaway and Sant’Anna (<a href="#ref-callaway2021difference" role="doc-biblioref">2021</a>)</span>, a reimplementation of <code>did</code>. It estimates <span class="math inline">\(ATT(g, t)\)</span> for each cohort <span class="math inline">\(g\)</span> and period <span class="math inline">\(t\)</span> under staggered adoption of a binary, absorbing treatment, with outcome regression, inverse probability weighting or doubly robust adjustment for covariates, and aggregates them into an event study, cohort effects, period effects or one overall effect. Its standard errors are analytic by default.</p>
+<p><code>didgpu_fect()</code> implements the counterfactual estimators of <span class="citation" data-cites="liu2024practical">Liu et al. (<a href="#ref-liu2024practical" role="doc-biblioref">2024</a>)</span> and the matrix completion estimator of <span class="citation" data-cites="athey2021matrix">Athey et al. (<a href="#ref-athey2021matrix" role="doc-biblioref">2021</a>)</span>, a reimplementation of <code>fect</code>. It fits a model of the untreated outcome (two-way fixed effects, interactive fixed effects or matrix completion), predicts the untreated outcome of treated observations, and averages the differences. Treatment may switch on and off. Standard errors come from fect’s bootstrap.</p>
+<p><code>didgpu_did_static()</code> is the <span class="math inline">\(DID_M\)</span> estimator of <span class="citation" data-cites="dechaisemartin2020twoway"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="#ref-dechaisemartin2020twoway" role="doc-biblioref">2020</a>)</span>: the average effect among units that switch treatment, in the periods when they switch. It allows treatment to switch on and off but assumes that past treatment does not affect current outcomes.</p>
+<p><code>didgpu_cs_continuous()</code> is the continuous-treatment estimator of <span class="citation" data-cites="callaway2024continuous">Callaway et al. (<a href="#ref-callaway2024continuous" role="doc-biblioref">2024</a>)</span>. It estimates the effect of each dose, <span class="math inline">\(ATT(d)\)</span>, and its slope, <span class="math inline">\(ACRT(d)\)</span>, against a group of untreated units. It covers one treated cohort compared with never-treated units. Interpreting <span class="math inline">\(ACRT(d)\)</span> as a causal response requires a stronger parallel trends assumption than <span class="math inline">\(ATT(d)\)</span> does.</p>
+<p><code>didgpu_did_continuous()</code> is the estimator of <span class="citation" data-cites="dechaisemartin2024continuous"><span class="nocase">de Chaisemartin et al.</span> (<a href="#ref-dechaisemartin2024continuous" role="doc-biblioref">2024</a>)</span> for designs in which every unit’s dose changes. It uses units whose dose changes very little, “quasi-stayers,” as the comparison group, and reports <span class="math inline">\(effect(d)\)</span> and its slope <span class="math inline">\(ACR(d)\)</span> for dose changes <span class="math inline">\(d\)</span>. There is no R reference package for it.</p>
+</section><section id="a-decision-guide" class="level2" data-number="5.4"><h2 data-number="5.4" class="anchored" data-anchor-id="a-decision-guide">
+<span class="header-section-number">5.4</span> A decision guide</h2>
+<section id="is-the-treatment-continuous" class="level3" data-number="5.4.1"><h3 data-number="5.4.1" class="anchored" data-anchor-id="is-the-treatment-continuous">
+<span class="header-section-number">5.4.1</span> Is the treatment continuous?</h3>
 <p>If treatment is a dose measured on a continuous scale (a tax rate, an amount, hours), use one of the two continuous estimators. Which one depends on whether some units receive no dose:</p>
 <ul>
 <li>With a group of untreated units, use <code>didgpu_cs_continuous()</code>.</li>
 <li>If every unit’s dose changes, use <code>didgpu_did_continuous()</code>.</li>
 </ul>
-<p><code>didgpu()</code> with <code>continuous = 1</code> is a third option when you want effects by time since the dose changed.</p>
-</section><section id="can-the-treatment-switch-off" class="level3" data-number="5.3.2"><h3 data-number="5.3.2" class="anchored" data-anchor-id="can-the-treatment-switch-off">
-<span class="header-section-number">5.3.2</span> Can the treatment switch off?</h3>
+<p><code>didgpu()</code> is a third option when you want effects by time since the dose changed, and the only one of the three that allows doses to change at different dates. As in the decision table, add <code>continuous = 1</code> only if every unit starts with a different dose; when all units start untreated, plain <code>didgpu()</code> applies.</p>
+</section><section id="can-the-treatment-switch-off" class="level3" data-number="5.4.2"><h3 data-number="5.4.2" class="anchored" data-anchor-id="can-the-treatment-switch-off">
+<span class="header-section-number">5.4.2</span> Can the treatment switch off?</h3>
 <p>If treatment is absorbing, go to the next question. If it can switch off (a policy repealed, a subsidy that ends):</p>
 <ul>
 <li>If past treatment cannot affect current outcomes, <code>didgpu_did_static()</code> is the most direct estimator.</li>
 <li>If effects can build up or persist, use <code>didgpu()</code>, which estimates dynamic effects.</li>
 <li>If you suspect unobserved confounders that vary over time, use <code>didgpu_fect()</code> with <code>method = "ife"</code> or <code>"mc"</code>.</li>
-</ul></section><section id="do-units-start-treatment-at-different-times" class="level3" data-number="5.3.3"><h3 data-number="5.3.3" class="anchored" data-anchor-id="do-units-start-treatment-at-different-times">
-<span class="header-section-number">5.3.3</span> Do units start treatment at different times?</h3>
+</ul></section><section id="do-units-start-treatment-at-different-times" class="level3" data-number="5.4.3"><h3 data-number="5.4.3" class="anchored" data-anchor-id="do-units-start-treatment-at-different-times">
+<span class="header-section-number">5.4.3</span> Do units start treatment at different times?</h3>
 <p>If every treated unit starts in the same period, a standard two-group, two-period comparison is enough, and any regression package will do. If start dates differ, the two-way fixed effects regression can be badly biased when effects vary, and the two main options are:</p>
 <ul>
 <li>
@@ -734,8 +787,8 @@ page, which mentions reversing units; check against fect's own documentation. --
 <code>didgpu_cs()</code>, which gives every <span class="math inline">\(ATT(g, t)\)</span> and several ways to aggregate them. Choose it when you want effects broken down by cohort or by period, or covariate adjustment by inverse probability weighting or a doubly robust estimator.</li>
 </ul>
 <p><code>didgpu_fect()</code> is a useful robustness check with either.</p>
-</section><section id="which-assumption-can-you-defend" class="level3" data-number="5.3.4"><h3 data-number="5.3.4" class="anchored" data-anchor-id="which-assumption-can-you-defend">
-<span class="header-section-number">5.3.4</span> Which assumption can you defend?</h3>
+</section><section id="which-assumption-can-you-defend" class="level3" data-number="5.4.4"><h3 data-number="5.4.4" class="anchored" data-anchor-id="which-assumption-can-you-defend">
+<span class="header-section-number">5.4.4</span> Which assumption can you defend?</h3>
 <ul>
 <li>
 <code>didgpu()</code> and <code>didgpu_cs()</code> assume parallel trends, possibly conditional on covariates.</li>
@@ -746,8 +799,8 @@ page, which mentions reversing units; check against fect's own documentation. --
 <li>The continuous estimators assume parallel trends in outcome changes across doses. Their slope parameters, <span class="math inline">\(ACRT(d)\)</span> and <span class="math inline">\(ACR(d)\)</span>, need stronger versions of that assumption than the level parameters.</li>
 </ul>
 <p>No estimator here rescues a design in which parallel trends fails in a way a few factors cannot capture.</p>
-</section></section><section id="summary" class="level2" data-number="5.4"><h2 data-number="5.4" class="anchored" data-anchor-id="summary">
-<span class="header-section-number">5.4</span> Summary</h2>
+</section></section><section id="summary" class="level2" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="summary">
+<span class="header-section-number">5.5</span> Summary</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 16%">
@@ -768,7 +821,7 @@ page, which mentions reversing units; check against fect's own documentation. --
 <tbody>
 <tr class="odd">
 <td><code>didgpu()</code></td>
-<td><span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="02-quickstart.html#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span></td>
+<td><span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span></td>
 <td>Binary, multivalued or continuous; may switch off</td>
 <td>Any</td>
 <td>Not-yet-switchers with the same initial treatment</td>
@@ -776,7 +829,7 @@ page, which mentions reversing units; check against fect's own documentation. --
 </tr>
 <tr class="even">
 <td><code>didgpu_cs()</code></td>
-<td><span class="citation" data-cites="callaway2021difference">Callaway and Sant’Anna (<a href="02-quickstart.html#ref-callaway2021difference" role="doc-biblioref">2021</a>)</span></td>
+<td><span class="citation" data-cites="callaway2021difference">Callaway and Sant’Anna (<a href="#ref-callaway2021difference" role="doc-biblioref">2021</a>)</span></td>
 <td>Binary, absorbing</td>
 <td>Staggered</td>
 <td>Never treated or not yet treated</td>
@@ -785,7 +838,7 @@ page, which mentions reversing units; check against fect's own documentation. --
 <tr class="odd">
 <td><code>didgpu_fect()</code></td>
 <td>
-<span class="citation" data-cites="liu2024practical">Liu et al. (<a href="02-quickstart.html#ref-liu2024practical" role="doc-biblioref">2024</a>)</span>; <span class="citation" data-cites="athey2021matrix">Athey et al. (<a href="02-quickstart.html#ref-athey2021matrix" role="doc-biblioref">2021</a>)</span>
+<span class="citation" data-cites="liu2024practical">Liu et al. (<a href="#ref-liu2024practical" role="doc-biblioref">2024</a>)</span>; <span class="citation" data-cites="athey2021matrix">Athey et al. (<a href="#ref-athey2021matrix" role="doc-biblioref">2021</a>)</span>
 </td>
 <td>Binary; may switch off</td>
 <td>Any</td>
@@ -794,7 +847,7 @@ page, which mentions reversing units; check against fect's own documentation. --
 </tr>
 <tr class="even">
 <td><code>didgpu_did_static()</code></td>
-<td><span class="citation" data-cites="dechaisemartin2020twoway"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="02-quickstart.html#ref-dechaisemartin2020twoway" role="doc-biblioref">2020</a>)</span></td>
+<td><span class="citation" data-cites="dechaisemartin2020twoway"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="#ref-dechaisemartin2020twoway" role="doc-biblioref">2020</a>)</span></td>
 <td>Binary or a few values; may switch off</td>
 <td>Any</td>
 <td>Units keeping their treatment</td>
@@ -802,7 +855,7 @@ page, which mentions reversing units; check against fect's own documentation. --
 </tr>
 <tr class="odd">
 <td><code>didgpu_cs_continuous()</code></td>
-<td><span class="citation" data-cites="callaway2024continuous">Callaway et al. (<a href="02-quickstart.html#ref-callaway2024continuous" role="doc-biblioref">2024</a>)</span></td>
+<td><span class="citation" data-cites="callaway2024continuous">Callaway et al. (<a href="#ref-callaway2024continuous" role="doc-biblioref">2024</a>)</span></td>
 <td>Continuous dose</td>
 <td>One cohort</td>
 <td>Untreated units</td>
@@ -810,21 +863,20 @@ page, which mentions reversing units; check against fect's own documentation. --
 </tr>
 <tr class="even">
 <td><code>didgpu_did_continuous()</code></td>
-<td><span class="citation" data-cites="dechaisemartin2024continuous"><span class="nocase">de Chaisemartin et al.</span> (<a href="02-quickstart.html#ref-dechaisemartin2024continuous" role="doc-biblioref">2024</a>)</span></td>
+<td><span class="citation" data-cites="dechaisemartin2024continuous"><span class="nocase">de Chaisemartin et al.</span> (<a href="#ref-dechaisemartin2024continuous" role="doc-biblioref">2024</a>)</span></td>
 <td>Continuous dose, changing for all units</td>
 <td>Two periods</td>
 <td>Quasi-stayers</td>
 <td>Bootstrap, 200 draws</td>
 </tr>
 </tbody>
-</table></section><section id="didgpu-or-the-reference-package" class="level2" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="didgpu-or-the-reference-package">
-<span class="header-section-number">5.5</span> didgpu or the reference package?</h2>
+</table></section><section id="didgpu-or-the-reference-package" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="didgpu-or-the-reference-package">
+<span class="header-section-number">5.6</span> didgpu or the reference package?</h2>
 <p>With matching options, didgpu returns the reference packages’ estimates, and the analytic standard errors of <code>didgpu()</code> and <code>didgpu_cs()</code> match those of <code>DIDmultiplegtDYN</code> and <code>did</code>; <a href="../chapters/12a-verification.html">Agreement with the reference packages</a> shows the comparisons. Bootstrap standard errors match where didgpu draws the same samples as the reference package (<code>didgpu()</code>, <code>didgpu_fect()</code>) and otherwise agree up to simulation noise.</p>
-<p>The reasons to use didgpu are speed, memory and long runs. On the benchmarks in <a href="../chapters/08-gpu-and-performance.html">GPU and performance</a>, <code>didgpu()</code> needed a tenth of the memory or less of <code>DIDmultiplegtDYN</code> and bootstrapped 1,000 units with 100 draws in 28 s instead of 538 s.</p>
-<p>#| include: false # “A tenth of the memory or less”: check every didgpu() run on the CPU # against the matching DIDmultiplegtDYN run. d &lt;- .bench[.bench<span class="math inline">\(exp == "dcdh" &amp; .bench\)</span>status == “ok”, ] ours &lt;- d[d<span class="math inline">\(tool == "r", ]; ref &lt;- d[d\)</span>tool == “ref”, ] m &lt;- match(paste(ours<span class="math inline">\(variant, ours\)</span>B, ours<span class="math inline">\(T, ours\)</span>n), paste(ref<span class="math inline">\(variant, ref\)</span>B, ref<span class="math inline">\(T, ref\)</span>n)) stopifnot(max(ours<span class="math inline">\(peak_gb[!is.na(m)] / ref\)</span>peak_gb[m[!is.na(m)]]) &lt;= 0.1) ``<code>Long bootstraps can be checkpointed and resumed after a crash.</code>didgpu_cs()<code>is the exception: without a GPU its bootstrap is slower than</code>did`’s.</p>
+<p>The reasons to use didgpu are speed, memory and long runs. On the benchmarks in <a href="../chapters/08-gpu-and-performance.html">GPU and performance</a>, R reserved no more than a tenth as much memory for <code>didgpu()</code> as for <code>DIDmultiplegtDYN</code>, and <code>didgpu()</code> bootstrapped 1,000 units with 100 draws in 28 s instead of 538 s. Without a GPU, though, the bootstrap of <code>didgpu_cs()</code> is slower than <code>did</code>’s. Long bootstraps can be checkpointed and resumed after a crash.</p>
 <p>The reference packages are maintained by the methods’ authors and offer features didgpu does not, such as additional plots and helpers. If a referee asks for numbers from the original package, the comparisons in this book show how to produce them with matching options.</p>
-</section><section id="references" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="references">
-<span class="header-section-number">5.6</span> References</h2>
+</section><section id="references" class="level2" data-number="5.7"><h2 data-number="5.7" class="anchored" data-anchor-id="references">
+<span class="header-section-number">5.7</span> References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-athey2021matrix" class="csl-entry" role="listitem">
 Athey, Susan, Mohsen Bayati, Nikolay Doudchenko, Guido Imbens, and Khashayar Khosravi. 2021. <span>“Matrix Completion Methods for Causal Panel Data Models.”</span> <em>Journal of the American Statistical Association</em> 116 (536): 1716–30. <a href="https://doi.org/10.1080/01621459.2021.1891924">https://doi.org/10.1080/01621459.2021.1891924</a>.
@@ -1352,13 +1404,24 @@ Liu, Licheng, Ye Wang, and Yiqing Xu. 2024. <span>“A Practical Guide to Counte
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/03-dynamic-did.html" class="pagination-link" aria-label="Dynamic DiD: `didgpu()`">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/L1-four-numbers.html" class="pagination-link" aria-label="Did the policy cost jobs? Difference-in-differences with four numbers">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/02b-choosing-estimator.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
-
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/02b-choosing-estimator.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>

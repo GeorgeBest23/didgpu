@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>17&nbsp; FAQ – didgpu</title>
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<title>22&nbsp; FAQ – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -45,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -73,10 +74,12 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><link rel="stylesheet" href="../assets/fonts/fonts.css">
-<meta property="og:title" content="17&nbsp; FAQ – didgpu">
+<meta property="og:title" content="22&nbsp; FAQ – didgpu">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
-<meta name="twitter:title" content="17&nbsp; FAQ – didgpu">
+<meta name="twitter:title" content="22&nbsp; FAQ – didgpu">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -305,8 +308,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
-<span class="menu-text">GPU</span></a>
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/13-faq.html"> 
@@ -327,7 +330,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12a-verification.html">Reference</a></li><li class="breadcrumb-item"><a href="../chapters/13-faq.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12a-verification.html">Reference</a></li><li class="breadcrumb-item"><a href="../chapters/13-faq.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -379,7 +382,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimators</span></a>
+ <span class="menu-text">Learn DiD</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -387,32 +390,32 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
   </div>
 </li>
       </ul>
@@ -420,7 +423,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced</span></a>
+ <span class="menu-text">Estimators</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -428,26 +431,32 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
@@ -455,7 +464,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">Advanced</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -463,26 +472,26 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
@@ -490,7 +499,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Function reference</span></a>
+ <span class="menu-text">Reference</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -498,44 +507,79 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
   </div>
 </li>
       </ul>
@@ -549,55 +593,55 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
 <li>
-<a href="#installing" id="toc-installing" class="nav-link active" data-scroll-target="#installing"><span class="header-section-number">17.1</span> Installing</a>
+<a href="#installing" id="toc-installing" class="nav-link active" data-scroll-target="#installing"><span class="header-section-number">22.1</span> Installing</a>
   <ul class="collapse">
-<li><a href="#do-i-need-a-gpu" id="toc-do-i-need-a-gpu" class="nav-link" data-scroll-target="#do-i-need-a-gpu"><span class="header-section-number">17.1.1</span> Do I need a GPU?</a></li>
-  <li><a href="#the-install-fails-with-a-compiler-error." id="toc-the-install-fails-with-a-compiler-error." class="nav-link" data-scroll-target="#the-install-fails-with-a-compiler-error."><span class="header-section-number">17.1.2</span> The install fails with a compiler error.</a></li>
+<li><a href="#do-i-need-a-gpu" id="toc-do-i-need-a-gpu" class="nav-link" data-scroll-target="#do-i-need-a-gpu"><span class="header-section-number">22.1.1</span> Do I need a GPU?</a></li>
+  <li><a href="#the-install-fails-with-a-compiler-error." id="toc-the-install-fails-with-a-compiler-error." class="nav-link" data-scroll-target="#the-install-fails-with-a-compiler-error."><span class="header-section-number">22.1.2</span> The install fails with a compiler error.</a></li>
   </ul>
 </li>
   <li>
-<a href="#cuda-not-found" id="toc-cuda-not-found" class="nav-link" data-scroll-target="#cuda-not-found"><span class="header-section-number">17.2</span> CUDA not found</a>
+<a href="#cuda-not-found" id="toc-cuda-not-found" class="nav-link" data-scroll-target="#cuda-not-found"><span class="header-section-number">22.2</span> CUDA not found</a>
   <ul class="collapse">
-<li><a href="#i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false." id="toc-i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false." class="nav-link" data-scroll-target="#i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false."><span class="header-section-number">17.2.1</span> I installed the CUDA Toolkit, but <code>didgpu_has_cuda_support()</code> is <code>FALSE</code>.</a></li>
-  <li><a href="#the-install-says-cuda-toolkit-not-found.-building-cpu-only." id="toc-the-install-says-cuda-toolkit-not-found.-building-cpu-only." class="nav-link" data-scroll-target="#the-install-says-cuda-toolkit-not-found.-building-cpu-only."><span class="header-section-number">17.2.2</span> The install says <code>CUDA toolkit not found. Building CPU-only.</code></a></li>
-  <li><a href="#my-cuda-build-returns-all-zeros." id="toc-my-cuda-build-returns-all-zeros." class="nav-link" data-scroll-target="#my-cuda-build-returns-all-zeros."><span class="header-section-number">17.2.3</span> My CUDA build returns all zeros.</a></li>
+<li><a href="#i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false." id="toc-i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false." class="nav-link" data-scroll-target="#i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false."><span class="header-section-number">22.2.1</span> I installed the CUDA Toolkit, but <code>didgpu_has_cuda_support()</code> is <code>FALSE</code>.</a></li>
+  <li><a href="#the-install-says-cuda-toolkit-not-found.-building-cpu-only." id="toc-the-install-says-cuda-toolkit-not-found.-building-cpu-only." class="nav-link" data-scroll-target="#the-install-says-cuda-toolkit-not-found.-building-cpu-only."><span class="header-section-number">22.2.2</span> The install says <code>CUDA toolkit not found. Building CPU-only.</code></a></li>
+  <li><a href="#my-cuda-build-returns-all-zeros." id="toc-my-cuda-build-returns-all-zeros." class="nav-link" data-scroll-target="#my-cuda-build-returns-all-zeros."><span class="header-section-number">22.2.3</span> My CUDA build returns all zeros.</a></li>
   </ul>
 </li>
   <li>
-<a href="#gpu-memory" id="toc-gpu-memory" class="nav-link" data-scroll-target="#gpu-memory"><span class="header-section-number">17.3</span> GPU memory</a>
+<a href="#gpu-memory" id="toc-gpu-memory" class="nav-link" data-scroll-target="#gpu-memory"><span class="header-section-number">22.3</span> GPU memory</a>
   <ul class="collapse">
-<li><a href="#what-happens-if-the-gpu-runs-out-of-memory" id="toc-what-happens-if-the-gpu-runs-out-of-memory" class="nav-link" data-scroll-target="#what-happens-if-the-gpu-runs-out-of-memory"><span class="header-section-number">17.3.1</span> What happens if the GPU runs out of memory?</a></li>
-  <li><a href="#how-much-memory-does-didgpu-need" id="toc-how-much-memory-does-didgpu-need" class="nav-link" data-scroll-target="#how-much-memory-does-didgpu-need"><span class="header-section-number">17.3.2</span> How much memory does <code>didgpu()</code> need?</a></li>
+<li><a href="#what-happens-if-the-gpu-runs-out-of-memory" id="toc-what-happens-if-the-gpu-runs-out-of-memory" class="nav-link" data-scroll-target="#what-happens-if-the-gpu-runs-out-of-memory"><span class="header-section-number">22.3.1</span> What happens if the GPU runs out of memory?</a></li>
+  <li><a href="#how-much-memory-does-didgpu-need" id="toc-how-much-memory-does-didgpu-need" class="nav-link" data-scroll-target="#how-much-memory-does-didgpu-need"><span class="header-section-number">22.3.2</span> How much memory does <code>didgpu()</code> need?</a></li>
   </ul>
 </li>
   <li>
-<a href="#results-differ-from-another-package" id="toc-results-differ-from-another-package" class="nav-link" data-scroll-target="#results-differ-from-another-package"><span class="header-section-number">17.4</span> Results differ from another package</a>
+<a href="#results-differ-from-another-package" id="toc-results-differ-from-another-package" class="nav-link" data-scroll-target="#results-differ-from-another-package"><span class="header-section-number">22.4</span> Results differ from another package</a>
   <ul class="collapse">
-<li><a href="#my-numbers-differ-from-didmultiplegtdyn-did-or-fect." id="toc-my-numbers-differ-from-didmultiplegtdyn-did-or-fect." class="nav-link" data-scroll-target="#my-numbers-differ-from-didmultiplegtdyn-did-or-fect."><span class="header-section-number">17.4.1</span> My numbers differ from <code>DIDmultiplegtDYN</code>, <code>did</code> or <code>fect</code>.</a></li>
-  <li><a href="#my-results-changed-after-updating-didgpu." id="toc-my-results-changed-after-updating-didgpu." class="nav-link" data-scroll-target="#my-results-changed-after-updating-didgpu."><span class="header-section-number">17.4.2</span> My results changed after updating didgpu.</a></li>
+<li><a href="#my-numbers-differ-from-didmultiplegtdyn-did-or-fect." id="toc-my-numbers-differ-from-didmultiplegtdyn-did-or-fect." class="nav-link" data-scroll-target="#my-numbers-differ-from-didmultiplegtdyn-did-or-fect."><span class="header-section-number">22.4.1</span> My numbers differ from <code>DIDmultiplegtDYN</code>, <code>did</code> or <code>fect</code>.</a></li>
+  <li><a href="#my-results-changed-after-updating-didgpu." id="toc-my-results-changed-after-updating-didgpu." class="nav-link" data-scroll-target="#my-results-changed-after-updating-didgpu."><span class="header-section-number">22.4.2</span> My results changed after updating didgpu.</a></li>
   </ul>
 </li>
   <li>
-<a href="#resuming-a-bootstrap" id="toc-resuming-a-bootstrap" class="nav-link" data-scroll-target="#resuming-a-bootstrap"><span class="header-section-number">17.5</span> Resuming a bootstrap</a>
+<a href="#resuming-a-bootstrap" id="toc-resuming-a-bootstrap" class="nav-link" data-scroll-target="#resuming-a-bootstrap"><span class="header-section-number">22.5</span> Resuming a bootstrap</a>
   <ul class="collapse">
-<li><a href="#my-bootstrap-stopped-after-hours.-do-i-have-to-start-over" id="toc-my-bootstrap-stopped-after-hours.-do-i-have-to-start-over" class="nav-link" data-scroll-target="#my-bootstrap-stopped-after-hours.-do-i-have-to-start-over"><span class="header-section-number">17.5.1</span> My bootstrap stopped after hours. Do I have to start over?</a></li>
-  <li><a href="#i-want-more-bootstrap-draws-than-i-first-ran." id="toc-i-want-more-bootstrap-draws-than-i-first-ran." class="nav-link" data-scroll-target="#i-want-more-bootstrap-draws-than-i-first-ran."><span class="header-section-number">17.5.2</span> I want more bootstrap draws than I first ran.</a></li>
+<li><a href="#my-bootstrap-stopped-after-hours.-do-i-have-to-start-over" id="toc-my-bootstrap-stopped-after-hours.-do-i-have-to-start-over" class="nav-link" data-scroll-target="#my-bootstrap-stopped-after-hours.-do-i-have-to-start-over"><span class="header-section-number">22.5.1</span> My bootstrap stopped after hours. Do I have to start over?</a></li>
+  <li><a href="#i-want-more-bootstrap-draws-than-i-first-ran." id="toc-i-want-more-bootstrap-draws-than-i-first-ran." class="nav-link" data-scroll-target="#i-want-more-bootstrap-draws-than-i-first-ran."><span class="header-section-number">22.5.2</span> I want more bootstrap draws than I first ran.</a></li>
   </ul>
 </li>
   <li>
-<a href="#other-questions" id="toc-other-questions" class="nav-link" data-scroll-target="#other-questions"><span class="header-section-number">17.6</span> Other questions</a>
+<a href="#other-questions" id="toc-other-questions" class="nav-link" data-scroll-target="#other-questions"><span class="header-section-number">22.6</span> Other questions</a>
   <ul class="collapse">
-<li><a href="#can-i-use-sampling-weights" id="toc-can-i-use-sampling-weights" class="nav-link" data-scroll-target="#can-i-use-sampling-weights"><span class="header-section-number">17.6.1</span> Can I use sampling weights?</a></li>
-  <li><a href="#how-do-i-cite-didgpu" id="toc-how-do-i-cite-didgpu" class="nav-link" data-scroll-target="#how-do-i-cite-didgpu"><span class="header-section-number">17.6.2</span> How do I cite didgpu?</a></li>
-  <li><a href="#where-do-i-report-a-bug" id="toc-where-do-i-report-a-bug" class="nav-link" data-scroll-target="#where-do-i-report-a-bug"><span class="header-section-number">17.6.3</span> Where do I report a bug?</a></li>
+<li><a href="#can-i-use-sampling-weights" id="toc-can-i-use-sampling-weights" class="nav-link" data-scroll-target="#can-i-use-sampling-weights"><span class="header-section-number">22.6.1</span> Can I use sampling weights?</a></li>
+  <li><a href="#how-do-i-cite-didgpu" id="toc-how-do-i-cite-didgpu" class="nav-link" data-scroll-target="#how-do-i-cite-didgpu"><span class="header-section-number">22.6.2</span> How do I cite didgpu?</a></li>
+  <li><a href="#where-do-i-report-a-bug" id="toc-where-do-i-report-a-bug" class="nav-link" data-scroll-target="#where-do-i-report-a-bug"><span class="header-section-number">22.6.3</span> Where do I report a bug?</a></li>
   </ul>
 </li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/13-faq.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12a-verification.html">Reference</a></li><li class="breadcrumb-item"><a href="../chapters/13-faq.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12a-verification.html">Reference</a></li><li class="breadcrumb-item"><a href="../chapters/13-faq.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></a></li></ol></nav><div class="quarto-title">
 <h1 class="title">
-<span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span>
+<span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span>
 </h1>
 </div>
 
@@ -612,42 +656,41 @@ ul.task-list li input[type="checkbox"] {
   
 
 
-</header><section id="installing" class="level2" data-number="17.1"><h2 data-number="17.1" class="anchored" data-anchor-id="installing">
-<span class="header-section-number">17.1</span> Installing</h2>
-<section id="do-i-need-a-gpu" class="level3" data-number="17.1.1"><h3 data-number="17.1.1" class="anchored" data-anchor-id="do-i-need-a-gpu">
-<span class="header-section-number">17.1.1</span> Do I need a GPU?</h3>
+</header><section id="installing" class="level2" data-number="22.1"><h2 data-number="22.1" class="anchored" data-anchor-id="installing">
+<span class="header-section-number">22.1</span> Installing</h2>
+<section id="do-i-need-a-gpu" class="level3" data-number="22.1.1"><h3 data-number="22.1.1" class="anchored" data-anchor-id="do-i-need-a-gpu">
+<span class="header-section-number">22.1.1</span> Do I need a GPU?</h3>
 <p>No.&nbsp;Every estimator runs in R and C++, and every example in this book was run on a laptop without one. The CUDA backend is optional and speeds up only the bootstrap of <code>didgpu_cs()</code>; see <a href="../chapters/08-gpu-and-performance.html">GPU and performance</a>.</p>
-</section><section id="the-install-fails-with-a-compiler-error." class="level3" data-number="17.1.2"><h3 data-number="17.1.2" class="anchored" data-anchor-id="the-install-fails-with-a-compiler-error.">
-<span class="header-section-number">17.1.2</span> The install fails with a compiler error.</h3>
+</section><section id="the-install-fails-with-a-compiler-error." class="level3" data-number="22.1.2"><h3 data-number="22.1.2" class="anchored" data-anchor-id="the-install-fails-with-a-compiler-error.">
+<span class="header-section-number">22.1.2</span> The install fails with a compiler error.</h3>
 <p>On macOS, install the Command Line Tools with <code>xcode-select --install</code>; on Windows, install Rtools45. <a href="../chapters/01-installation.html#common-install-problems">Installation</a> lists the common errors and their fixes.</p>
-</section></section><section id="cuda-not-found" class="level2" data-number="17.2"><h2 data-number="17.2" class="anchored" data-anchor-id="cuda-not-found">
-<span class="header-section-number">17.2</span> CUDA not found</h2>
-<section id="i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false." class="level3" data-number="17.2.1"><h3 data-number="17.2.1" class="anchored" data-anchor-id="i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false.">
-<span class="header-section-number">17.2.1</span> I installed the CUDA Toolkit, but <code>didgpu_has_cuda_support()</code> is <code>FALSE</code>.</h3>
+</section></section><section id="cuda-not-found" class="level2" data-number="22.2"><h2 data-number="22.2" class="anchored" data-anchor-id="cuda-not-found">
+<span class="header-section-number">22.2</span> CUDA not found</h2>
+<section id="i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false." class="level3" data-number="22.2.1"><h3 data-number="22.2.1" class="anchored" data-anchor-id="i-installed-the-cuda-toolkit-but-didgpu_has_cuda_support-is-false.">
+<span class="header-section-number">22.2.1</span> I installed the CUDA Toolkit, but <code>didgpu_has_cuda_support()</code> is <code>FALSE</code>.</h3>
 <p>The configure script did not find <code>nvcc</code> when the package was installed. Set <code>CUDA_HOME</code> (Linux) or <code>CUDA_PATH</code> (Windows) to the toolkit’s directory and install didgpu from source again. The install log shows what the configure script found, in the lines starting with <code>didgpu configure</code>.</p>
-</section><section id="the-install-says-cuda-toolkit-not-found.-building-cpu-only." class="level3" data-number="17.2.2"><h3 data-number="17.2.2" class="anchored" data-anchor-id="the-install-says-cuda-toolkit-not-found.-building-cpu-only.">
-<span class="header-section-number">17.2.2</span> The install says <code>CUDA toolkit not found. Building CPU-only.</code>
+</section><section id="the-install-says-cuda-toolkit-not-found.-building-cpu-only." class="level3" data-number="22.2.2"><h3 data-number="22.2.2" class="anchored" data-anchor-id="the-install-says-cuda-toolkit-not-found.-building-cpu-only.">
+<span class="header-section-number">22.2.2</span> The install says <code>CUDA toolkit not found. Building CPU-only.</code>
 </h3>
 <p>That is the expected message on any machine without the toolkit, including every Mac. The package installs with the R and C++ backends.</p>
-</section><section id="my-cuda-build-returns-all-zeros." class="level3" data-number="17.2.3"><h3 data-number="17.2.3" class="anchored" data-anchor-id="my-cuda-build-returns-all-zeros.">
-<span class="header-section-number">17.2.3</span> My CUDA build returns all zeros.</h3>
+</section><section id="my-cuda-build-returns-all-zeros." class="level3" data-number="22.2.3"><h3 data-number="22.2.3" class="anchored" data-anchor-id="my-cuda-build-returns-all-zeros.">
+<span class="header-section-number">22.2.3</span> My CUDA build returns all zeros.</h3>
 <p>You are probably using a Blackwell card (RTX 50 series, RTX PRO Blackwell) with didgpu older than 0.1.1, whose kernels were not compiled for it. Update didgpu; 0.1.1 and later include <code>sm_120</code> and a <code>compute_120</code> PTX target.</p>
-</section></section><section id="gpu-memory" class="level2" data-number="17.3"><h2 data-number="17.3" class="anchored" data-anchor-id="gpu-memory">
-<span class="header-section-number">17.3</span> GPU memory</h2>
-<section id="what-happens-if-the-gpu-runs-out-of-memory" class="level3" data-number="17.3.1"><h3 data-number="17.3.1" class="anchored" data-anchor-id="what-happens-if-the-gpu-runs-out-of-memory">
-<span class="header-section-number">17.3.1</span> What happens if the GPU runs out of memory?</h3>
+</section></section><section id="gpu-memory" class="level2" data-number="22.3"><h2 data-number="22.3" class="anchored" data-anchor-id="gpu-memory">
+<span class="header-section-number">22.3</span> GPU memory</h2>
+<section id="what-happens-if-the-gpu-runs-out-of-memory" class="level3" data-number="22.3.1"><h3 data-number="22.3.1" class="anchored" data-anchor-id="what-happens-if-the-gpu-runs-out-of-memory">
+<span class="header-section-number">22.3.1</span> What happens if the GPU runs out of memory?</h3>
 <p>On a card shared with other jobs, a CUDA kernel can fail for lack of memory. <code>didgpu()</code> then computes that fit with its CPU kernel, which gives the same numbers, and prints a message saying so. Other CUDA errors stop the fit. To keep a fit off the GPU, pass <code>backend = "cpu"</code> or <code>backend = "r"</code>.</p>
-</section><section id="how-much-memory-does-didgpu-need" class="level3" data-number="17.3.2"><h3 data-number="17.3.2" class="anchored" data-anchor-id="how-much-memory-does-didgpu-need">
-<span class="header-section-number">17.3.2</span> How much memory does <code>didgpu()</code> need?</h3>
-<p>Far less than <code>DIDmultiplegtDYN</code>. In the benchmarks, the R process peaked at 0.6 GB for 1,000 units and 1.3 GB for 100,000 units without a GPU, where <code>DIDmultiplegtDYN</code> reserved 6.6 GB and 22 GB; see <a href="../chapters/08-gpu-and-performance.html">GPU and performance</a>.</p>
-</section></section><section id="results-differ-from-another-package" class="level2" data-number="17.4"><h2 data-number="17.4" class="anchored" data-anchor-id="results-differ-from-another-package">
-<span class="header-section-number">17.4</span> Results differ from another package</h2>
-<section id="my-numbers-differ-from-didmultiplegtdyn-did-or-fect." class="level3" data-number="17.4.1"><h3 data-number="17.4.1" class="anchored" data-anchor-id="my-numbers-differ-from-didmultiplegtdyn-did-or-fect.">
-<span class="header-section-number">17.4.1</span> My numbers differ from <code>DIDmultiplegtDYN</code>, <code>did</code> or <code>fect</code>.</h3>
+</section><section id="how-much-memory-does-didgpu-need" class="level3" data-number="22.3.2"><h3 data-number="22.3.2" class="anchored" data-anchor-id="how-much-memory-does-didgpu-need">
+<span class="header-section-number">22.3.2</span> How much memory does <code>didgpu()</code> need?</h3>
+<p>Far less than <code>DIDmultiplegtDYN</code>. In the benchmarks, the memory the R process reserved peaked at 0.6 GB for 1,000 units and 1.3 GB for 100,000 units without a GPU, where with <code>DIDmultiplegtDYN</code> it reserved 6.6 GB and 22 GB; see <a href="../chapters/08-gpu-and-performance.html">GPU and performance</a>.</p>
+</section></section><section id="results-differ-from-another-package" class="level2" data-number="22.4"><h2 data-number="22.4" class="anchored" data-anchor-id="results-differ-from-another-package">
+<span class="header-section-number">22.4</span> Results differ from another package</h2>
+<section id="my-numbers-differ-from-didmultiplegtdyn-did-or-fect." class="level3" data-number="22.4.1"><h3 data-number="22.4.1" class="anchored" data-anchor-id="my-numbers-differ-from-didmultiplegtdyn-did-or-fect.">
+<span class="header-section-number">22.4.1</span> My numbers differ from <code>DIDmultiplegtDYN</code>, <code>did</code> or <code>fect</code>.</h3>
 <p>Check the options first. The differences people meet most often are:</p>
 <ul>
-<li>
-<code>didgpu_cs()</code> uses outcome regression by default and <code><a href="https://bcallaway11.github.io/did/reference/att_gt.html">did::att_gt()</a></code> the doubly robust estimator; pass the same <code>est_method</code> to both.</li>
+<li>Both default to the doubly robust estimator from didgpu 0.2.3 on. Earlier versions default to outcome regression, and copies of 0.2.2 exist with either default. Pass the same <code>est_method</code> to both.</li>
 <li>
 <code><a href="https://bcallaway11.github.io/did/reference/att_gt.html">did::att_gt()</a></code> bootstraps standard errors by default; pass <code>bstrap = FALSE</code> to compare with the analytic standard errors of <code>didgpu_cs()</code>.</li>
 <li>
@@ -655,27 +698,27 @@ ul.task-list li input[type="checkbox"] {
 <li>Bootstrap standard errors differ unless both packages draw the same samples, which didgpu does for <code>DIDmultiplegtDYN</code> and <code>fect</code> with the same <code>seed</code>.</li>
 </ul>
 <p><a href="../chapters/12a-verification.html">Agreement with the reference packages</a> shows matching calls for each package, and <code>didgpu_compare()</code> checks <code>didgpu()</code> against <code>DIDmultiplegtDYN</code> on your own data. Known differences are listed on the help pages and in <code>NEWS.md</code>.</p>
-</section><section id="my-results-changed-after-updating-didgpu." class="level3" data-number="17.4.2"><h3 data-number="17.4.2" class="anchored" data-anchor-id="my-results-changed-after-updating-didgpu.">
-<span class="header-section-number">17.4.2</span> My results changed after updating didgpu.</h3>
+</section><section id="my-results-changed-after-updating-didgpu." class="level3" data-number="22.4.2"><h3 data-number="22.4.2" class="anchored" data-anchor-id="my-results-changed-after-updating-didgpu.">
+<span class="header-section-number">22.4.2</span> My results changed after updating didgpu.</h3>
 <p>Version 0.2.2 corrected errors found by comparing every estimator with its reference package on thousands of random panels. <code>NEWS.md</code> lists each change and which results it affects.</p>
-</section></section><section id="resuming-a-bootstrap" class="level2" data-number="17.5"><h2 data-number="17.5" class="anchored" data-anchor-id="resuming-a-bootstrap">
-<span class="header-section-number">17.5</span> Resuming a bootstrap</h2>
-<section id="my-bootstrap-stopped-after-hours.-do-i-have-to-start-over" class="level3" data-number="17.5.1"><h3 data-number="17.5.1" class="anchored" data-anchor-id="my-bootstrap-stopped-after-hours.-do-i-have-to-start-over">
-<span class="header-section-number">17.5.1</span> My bootstrap stopped after hours. Do I have to start over?</h3>
+</section></section><section id="resuming-a-bootstrap" class="level2" data-number="22.5"><h2 data-number="22.5" class="anchored" data-anchor-id="resuming-a-bootstrap">
+<span class="header-section-number">22.5</span> Resuming a bootstrap</h2>
+<section id="my-bootstrap-stopped-after-hours.-do-i-have-to-start-over" class="level3" data-number="22.5.1"><h3 data-number="22.5.1" class="anchored" data-anchor-id="my-bootstrap-stopped-after-hours.-do-i-have-to-start-over">
+<span class="header-section-number">22.5.1</span> My bootstrap stopped after hours. Do I have to start over?</h3>
 <p>No, if you passed <code>checkpoint_dir</code>. Run the same call again, or <code>didgpu_resume()</code>, and it continues from the last saved draw, with the same result as an uninterrupted run. Without <code>checkpoint_dir</code>, nothing was saved. See <a href="../chapters/10-reproducibility-checkpointing.html">Reproducibility and checkpointing</a>.</p>
-</section><section id="i-want-more-bootstrap-draws-than-i-first-ran." class="level3" data-number="17.5.2"><h3 data-number="17.5.2" class="anchored" data-anchor-id="i-want-more-bootstrap-draws-than-i-first-ran.">
-<span class="header-section-number">17.5.2</span> I want more bootstrap draws than I first ran.</h3>
+</section><section id="i-want-more-bootstrap-draws-than-i-first-ran." class="level3" data-number="22.5.2"><h3 data-number="22.5.2" class="anchored" data-anchor-id="i-want-more-bootstrap-draws-than-i-first-ran.">
+<span class="header-section-number">22.5.2</span> I want more bootstrap draws than I first ran.</h3>
 <p><code>didgpu_bootstrap_more()</code> adds draws to an existing checkpoint and computes only the new ones.</p>
-</section></section><section id="other-questions" class="level2" data-number="17.6"><h2 data-number="17.6" class="anchored" data-anchor-id="other-questions">
-<span class="header-section-number">17.6</span> Other questions</h2>
-<section id="can-i-use-sampling-weights" class="level3" data-number="17.6.1"><h3 data-number="17.6.1" class="anchored" data-anchor-id="can-i-use-sampling-weights">
-<span class="header-section-number">17.6.1</span> Can I use sampling weights?</h3>
+</section></section><section id="other-questions" class="level2" data-number="22.6"><h2 data-number="22.6" class="anchored" data-anchor-id="other-questions">
+<span class="header-section-number">22.6</span> Other questions</h2>
+<section id="can-i-use-sampling-weights" class="level3" data-number="22.6.1"><h3 data-number="22.6.1" class="anchored" data-anchor-id="can-i-use-sampling-weights">
+<span class="header-section-number">22.6.1</span> Can I use sampling weights?</h3>
 <p><code>didgpu()</code>, <code>didgpu_cs()</code> and <code>didgpu_did_static()</code> take a <code>weight</code> argument. The other three estimators do not.</p>
-</section><section id="how-do-i-cite-didgpu" class="level3" data-number="17.6.2"><h3 data-number="17.6.2" class="anchored" data-anchor-id="how-do-i-cite-didgpu">
-<span class="header-section-number">17.6.2</span> How do I cite didgpu?</h3>
+</section><section id="how-do-i-cite-didgpu" class="level3" data-number="22.6.2"><h3 data-number="22.6.2" class="anchored" data-anchor-id="how-do-i-cite-didgpu">
+<span class="header-section-number">22.6.2</span> How do I cite didgpu?</h3>
 <p>Run <code>citation("didgpu")</code>, and cite the method paper of each estimator you used; each estimator’s chapter lists it.</p>
-</section><section id="where-do-i-report-a-bug" class="level3" data-number="17.6.3"><h3 data-number="17.6.3" class="anchored" data-anchor-id="where-do-i-report-a-bug">
-<span class="header-section-number">17.6.3</span> Where do I report a bug?</h3>
+</section><section id="where-do-i-report-a-bug" class="level3" data-number="22.6.3"><h3 data-number="22.6.3" class="anchored" data-anchor-id="where-do-i-report-a-bug">
+<span class="header-section-number">22.6.3</span> Where do I report a bug?</h3>
 <p>At <a href="https://github.com/JoshuaAmmons/didgpu/issues" class="uri">https://github.com/JoshuaAmmons/didgpu/issues</a>. A small reproducible example helps most: <code>didgpu_simulate_panel()</code> can generate one, and the output of <code>didgpu_tidy()</code> and <code><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo()</a></code> is easy to paste.</p>
 
 
@@ -1177,17 +1220,28 @@ ul.task-list li input[type="checkbox"] {
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
       <a href="../chapters/12-methodology.html" class="pagination-link" aria-label="Methodology notes">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/14-changelog.html" class="pagination-link" aria-label="Changelog">
-        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/13-faq.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
-
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/13-faq.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>

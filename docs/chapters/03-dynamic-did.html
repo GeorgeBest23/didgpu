@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>6&nbsp; Dynamic DiD: didgpu() – didgpu</title>
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<title>11&nbsp; Dynamic DiD: didgpu() – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,7 +87,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../chapters/04-callaway-santanna.html" rel="next">
-<link href="../chapters/02b-choosing-estimator.html" rel="prev">
+<link href="../chapters/L5-minimum-wage-data.html" rel="prev">
 <link href="../assets/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -99,9 +100,12 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -152,12 +156,12 @@ window.Quarto = {
   typesetMath
 };
 </script><link rel="stylesheet" href="../assets/fonts/fonts.css">
-<meta property="og:title" content="6&nbsp; Dynamic DiD: didgpu() – didgpu">
-<meta property="og:description" content="">
+<meta property="og:title" content="11&nbsp; Dynamic DiD: didgpu() – didgpu">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
-<meta name="twitter:title" content="6&nbsp; Dynamic DiD: didgpu() – didgpu">
-<meta name="twitter:description" content="">
+<meta name="twitter:title" content="11&nbsp; Dynamic DiD: didgpu() – didgpu">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -386,8 +390,8 @@ window.Quarto = {
 <span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
-<span class="menu-text">GPU</span></a>
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/13-faq.html"> 
@@ -408,7 +412,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html">Estimators</a></li><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html">Estimators</a></li><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -460,7 +464,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimators</span></a>
+ <span class="menu-text">Learn DiD</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -468,32 +472,32 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
   </div>
 </li>
       </ul>
@@ -501,7 +505,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced</span></a>
+ <span class="menu-text">Estimators</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -509,26 +513,32 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
@@ -536,7 +546,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">Advanced</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -544,26 +554,26 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
@@ -571,7 +581,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Function reference</span></a>
+ <span class="menu-text">Reference</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -579,44 +589,79 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
   </div>
 </li>
       </ul>
@@ -629,25 +674,25 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#when-to-use-it" id="toc-when-to-use-it" class="nav-link active" data-scroll-target="#when-to-use-it"><span class="header-section-number">6.1</span> When to use it</a></li>
-  <li><a href="#when-not-to-use-it" id="toc-when-not-to-use-it" class="nav-link" data-scroll-target="#when-not-to-use-it"><span class="header-section-number">6.2</span> When not to use it</a></li>
-  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions"><span class="header-section-number">6.3</span> Assumptions</a></li>
-  <li><a href="#what-it-estimates" id="toc-what-it-estimates" class="nav-link" data-scroll-target="#what-it-estimates"><span class="header-section-number">6.4</span> What it estimates</a></li>
-  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example"><span class="header-section-number">6.5</span> Example</a></li>
-  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output"><span class="header-section-number">6.6</span> Output</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">6.7</span> Interpretation</a></li>
-  <li><a href="#working-with-the-results" id="toc-working-with-the-results" class="nav-link" data-scroll-target="#working-with-the-results"><span class="header-section-number">6.8</span> Working with the results</a></li>
-  <li><a href="#options" id="toc-options" class="nav-link" data-scroll-target="#options"><span class="header-section-number">6.9</span> Options</a></li>
-  <li><a href="#treatment-that-switches-on-and-off" id="toc-treatment-that-switches-on-and-off" class="nav-link" data-scroll-target="#treatment-that-switches-on-and-off"><span class="header-section-number">6.10</span> Treatment that switches on and off</a></li>
-  <li><a href="#standard-errors" id="toc-standard-errors" class="nav-link" data-scroll-target="#standard-errors"><span class="header-section-number">6.11</span> Standard errors</a></li>
-  <li><a href="#pitfalls" id="toc-pitfalls" class="nav-link" data-scroll-target="#pitfalls"><span class="header-section-number">6.12</span> Pitfalls</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">6.13</span> References</a></li>
+<li><a href="#when-to-use-it" id="toc-when-to-use-it" class="nav-link active" data-scroll-target="#when-to-use-it"><span class="header-section-number">11.1</span> When to use it</a></li>
+  <li><a href="#when-not-to-use-it" id="toc-when-not-to-use-it" class="nav-link" data-scroll-target="#when-not-to-use-it"><span class="header-section-number">11.2</span> When not to use it</a></li>
+  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions"><span class="header-section-number">11.3</span> Assumptions</a></li>
+  <li><a href="#what-it-estimates" id="toc-what-it-estimates" class="nav-link" data-scroll-target="#what-it-estimates"><span class="header-section-number">11.4</span> What it estimates</a></li>
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example"><span class="header-section-number">11.5</span> Example</a></li>
+  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output"><span class="header-section-number">11.6</span> Output</a></li>
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">11.7</span> Interpretation</a></li>
+  <li><a href="#working-with-the-results" id="toc-working-with-the-results" class="nav-link" data-scroll-target="#working-with-the-results"><span class="header-section-number">11.8</span> Working with the results</a></li>
+  <li><a href="#options" id="toc-options" class="nav-link" data-scroll-target="#options"><span class="header-section-number">11.9</span> Options</a></li>
+  <li><a href="#treatment-that-switches-on-and-off" id="toc-treatment-that-switches-on-and-off" class="nav-link" data-scroll-target="#treatment-that-switches-on-and-off"><span class="header-section-number">11.10</span> Treatment that switches on and off</a></li>
+  <li><a href="#standard-errors" id="toc-standard-errors" class="nav-link" data-scroll-target="#standard-errors"><span class="header-section-number">11.11</span> Standard errors</a></li>
+  <li><a href="#pitfalls" id="toc-pitfalls" class="nav-link" data-scroll-target="#pitfalls"><span class="header-section-number">11.12</span> Pitfalls</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">11.13</span> References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/03-dynamic-did.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html">Estimators</a></li><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html">Estimators</a></li><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></a></li></ol></nav><div class="quarto-title">
 <h1 class="title">
-<span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span>
+<span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span>
 </h1>
 </div>
 
@@ -662,34 +707,34 @@ window.Quarto = {
   
 
 
-</header><p><code>didgpu()</code> estimates the event-study effects of <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="02-quickstart.html#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span>. It reimplements <code><a href="https://rdrr.io/pkg/DIDmultiplegtDYN/man/did_multiplegt_dyn.html">DIDmultiplegtDYN::did_multiplegt_dyn()</a></code>: the argument names are the same, it prints the same tables, and with matching options it returns the same numbers (see <a href="../chapters/12a-verification.html">Agreement with the reference packages</a>). If you already have code that calls <code>did_multiplegt_dyn()</code>, renaming the function is usually all it takes.</p>
+</header><p><code>didgpu()</code> estimates the event-study effects of <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span>. It reimplements <code><a href="https://rdrr.io/pkg/DIDmultiplegtDYN/man/did_multiplegt_dyn.html">DIDmultiplegtDYN::did_multiplegt_dyn()</a></code>: the argument names are the same, it prints the same tables, and with matching options it returns the same numbers (see <a href="../chapters/12a-verification.html">Agreement with the reference packages</a>). If you already have code that calls <code>did_multiplegt_dyn()</code>, renaming the function is usually all it takes.</p>
 <p>The estimator handles binary, multivalued and continuous treatments. Treatment can start at different dates for different groups, and it does not have to be absorbing: a group’s treatment can go up, go down, or switch on and off.</p>
-<section id="when-to-use-it" class="level2" data-number="6.1"><h2 data-number="6.1" class="anchored" data-anchor-id="when-to-use-it">
-<span class="header-section-number">6.1</span> When to use it</h2>
+<section id="when-to-use-it" class="level2" data-number="11.1"><h2 data-number="11.1" class="anchored" data-anchor-id="when-to-use-it">
+<span class="header-section-number">11.1</span> When to use it</h2>
 <ul>
 <li>Treatment starts at different times for different groups, and you want effects by time since it started.</li>
 <li>Treatment is binary, takes several values, or is continuous.</li>
 <li>Treatment can go up, go down, or switch on and off.</li>
 <li>You already use <code>DIDmultiplegtDYN</code>, or a referee asks for its estimator.</li>
-</ul></section><section id="when-not-to-use-it" class="level2" data-number="6.2"><h2 data-number="6.2" class="anchored" data-anchor-id="when-not-to-use-it">
-<span class="header-section-number">6.2</span> When not to use it</h2>
+</ul></section><section id="when-not-to-use-it" class="level2" data-number="11.2"><h2 data-number="11.2" class="anchored" data-anchor-id="when-not-to-use-it">
+<span class="header-section-number">11.2</span> When not to use it</h2>
 <ul>
 <li>You want effects broken down by cohort and calendar period, or covariate adjustment by inverse probability weighting: use <a href="../chapters/04-callaway-santanna.html"><code>didgpu_cs()</code></a>.</li>
 <li>Parallel trends is doubtful because of unobserved factors that vary over time: use <a href="../chapters/05-fect-ifect-mc.html"><code>didgpu_fect()</code></a>.</li>
 <li>Every unit’s treatment changes at once and no group keeps its initial treatment: no comparison group exists for <code>didgpu()</code>.</li>
-</ul></section><section id="assumptions" class="level2" data-number="6.3"><h2 data-number="6.3" class="anchored" data-anchor-id="assumptions">
-<span class="header-section-number">6.3</span> Assumptions</h2>
+</ul></section><section id="assumptions" class="level2" data-number="11.3"><h2 data-number="11.3" class="anchored" data-anchor-id="assumptions">
+<span class="header-section-number">11.3</span> Assumptions</h2>
 <ul>
 <li>Parallel trends: without the change in treatment, switchers’ outcomes would have moved like those of groups with the same period-1 treatment that had not switched yet.</li>
 <li>No anticipation: outcomes do not respond before treatment changes.</li>
-<li>Controls (<code>controls</code>) and group-specific trends (<code>trends_nonparam</code>, <code>trends_lin</code>) relax parallel trends in the ways <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="02-quickstart.html#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span> describe.</li>
-</ul></section><section id="what-it-estimates" class="level2" data-number="6.4"><h2 data-number="6.4" class="anchored" data-anchor-id="what-it-estimates">
-<span class="header-section-number">6.4</span> What it estimates</h2>
+<li>Controls (<code>controls</code>) and group-specific trends (<code>trends_nonparam</code>, <code>trends_lin</code>) relax parallel trends in the ways <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span> describe.</li>
+</ul></section><section id="what-it-estimates" class="level2" data-number="11.4"><h2 data-number="11.4" class="anchored" data-anchor-id="what-it-estimates">
+<span class="header-section-number">11.4</span> What it estimates</h2>
 <p>Let <span class="math inline">\(F_g\)</span> be the first period in which group <span class="math inline">\(g\)</span>’s treatment differs from its treatment in period 1. For <span class="math inline">\(\ell = 1, 2, \dots\)</span>, the estimator <code>Effect_ℓ</code> compares the change in the outcome of these “switchers” from <span class="math inline">\(F_g - 1\)</span> to <span class="math inline">\(F_g - 1 + \ell\)</span> with the change over the same periods among groups that had the same period-1 treatment and had not switched yet. Under parallel trends and no anticipation, <code>Effect_ℓ</code> is the average effect of the switch in the <span class="math inline">\(\ell\)</span>-th period of the new treatment, counting the switch period as the first, compared with keeping the period-1 treatment.</p>
 <p>The placebos, <code>Placebo_ℓ</code>, make the same comparison for the <span class="math inline">\(\ell\)</span> periods before the switch. Under the same assumptions they should be close to zero.</p>
 <p>The printout also reports the average cumulative effect per unit of treatment, which <code>didgpu_tidy()</code> labels <code>ATE</code>, and joint tests that all effects, and all placebos, are zero.</p>
-</section><section id="example" class="level2" data-number="6.5"><h2 data-number="6.5" class="anchored" data-anchor-id="example">
-<span class="header-section-number">6.5</span> Example</h2>
+</section><section id="example" class="level2" data-number="11.5"><h2 data-number="11.5" class="anchored" data-anchor-id="example">
+<span class="header-section-number">11.5</span> Example</h2>
 <p><code>didgpu_simulate_panel()</code> creates a panel in which the true effects are known. Here 60 units are observed for 12 periods. Some start treatment between periods 4 and 9 and stay treated; the rest are never treated. The effect of treatment is 0.5 in the first period, then 1.0, 1.2, 1.0 and 0.8.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">panel</span> <span class="op">&lt;-</span> <span class="fu">didgpu_simulate_panel</span><span class="op">(</span></span>
@@ -720,8 +765,8 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">didgpu</span><span class="op">(</span><span class="va">panel</span>, outcome <span class="op">=</span> <span class="st">"Y"</span>, group <span class="op">=</span> <span class="st">"unit"</span>, time <span class="op">=</span> <span class="st">"period"</span>,</span>
 <span>              treatment <span class="op">=</span> <span class="st">"D"</span>, effects <span class="op">=</span> <span class="fl">5</span>, placebo <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="output" class="level2" data-number="6.6"><h2 data-number="6.6" class="anchored" data-anchor-id="output">
-<span class="header-section-number">6.6</span> Output</h2>
+</section><section id="output" class="level2" data-number="11.6"><h2 data-number="11.6" class="anchored" data-anchor-id="output">
+<span class="header-section-number">11.6</span> Output</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -756,22 +801,25 @@ Test of joint nullity of the placebos : p-value = 0.1026</code></pre>
 </div>
 </div>
 <p>The printout has three blocks, as in <code>DIDmultiplegtDYN</code>. The first gives each effect with its standard error, 95% confidence interval, the number of observations used (<code>N</code>) and the number of switchers that contribute (<code>Switchers</code>), then a joint test that all effects are zero. The second is the average total effect per unit of treatment, with the average number of periods over which it accumulates. The third gives the placebos and their joint test.</p>
-</section><section id="interpretation" class="level2" data-number="6.7"><h2 data-number="6.7" class="anchored" data-anchor-id="interpretation">
-<span class="header-section-number">6.7</span> Interpretation</h2>
+</section><section id="interpretation" class="level2" data-number="11.7"><h2 data-number="11.7" class="anchored" data-anchor-id="interpretation">
+<span class="header-section-number">11.7</span> Interpretation</h2>
 <p>All 5 of the 95% confidence intervals for the effects contain the true values (0.5, 1.0, 1.2, 1.0, 0.8). The joint test of the placebos has a p-value of 0.10, so it does not reject parallel trends at conventional levels, even though two of the three placebos are individually significant at 5%. The simulated data have no pre-trend, so those two are chance rejections; with several placebos, read the joint test before the individual ones.</p>
 <p>By default <code>didgpu()</code> also draws the event-study graph, as <code>did_multiplegt_dyn()</code> does. It is kept in <code>fit$plot</code>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit</span><span class="op">$</span><span class="va">plot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="03-dynamic-did_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Event-study plot with 95% confidence intervals. Placebo estimates, from one period before treatment back: 0.04, 0.22, 0.24. Effect estimates, from the first treated period on: 0.47, 1.04, 1.29, 1.09, 0.85."></p>
+<figure class="figure"><div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="03-dynamic-did_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Event-study estimates with 95% confidence intervals. Period 0 is the last period before the switch."><img src="03-dynamic-did_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Event-study plot with 95% confidence intervals. Placebo estimates, from one period before treatment back: 0.04, 0.22, 0.24. Effect estimates, from the first treated period on: 0.47, 1.04, 1.29, 1.09, 0.85."></a></p>
+</figure>
+</div>
 <figcaption>Event-study estimates with 95% confidence intervals. Period 0 is the last period before the switch.</figcaption></figure>
 </div>
 </div>
 </div>
 <p>Pass <code>graph_off = TRUE</code> to skip the graph.</p>
-</section><section id="working-with-the-results" class="level2" data-number="6.8"><h2 data-number="6.8" class="anchored" data-anchor-id="working-with-the-results">
-<span class="header-section-number">6.8</span> Working with the results</h2>
+</section><section id="working-with-the-results" class="level2" data-number="11.8"><h2 data-number="11.8" class="anchored" data-anchor-id="working-with-the-results">
+<span class="header-section-number">11.8</span> Working with the results</h2>
 <p><code>didgpu_tidy()</code> returns one row per estimate, with standard errors, p-values and confidence intervals. <code><a href="https://generics.r-lib.org/reference/tidy.html">broom::tidy()</a></code> returns the same table.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">didgpu_tidy</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -805,8 +853,8 @@ Test of joint nullity of the placebos : p-value = 0.1026</code></pre>
 [10] "p_jointplacebo"    "n_boot"            "n_boot_dropped"   </code></pre>
 </div>
 </div>
-</section><section id="options" class="level2" data-number="6.9"><h2 data-number="6.9" class="anchored" data-anchor-id="options">
-<span class="header-section-number">6.9</span> Options</h2>
+</section><section id="options" class="level2" data-number="11.9"><h2 data-number="11.9" class="anchored" data-anchor-id="options">
+<span class="header-section-number">11.9</span> Options</h2>
 <p>The options follow <code>did_multiplegt_dyn()</code>. The table groups the ones most often used; <code>?didgpu</code> documents all of them.</p>
 <table class="caption-top table">
 <colgroup>
@@ -890,29 +938,311 @@ Test of joint nullity of the placebos : p-value = 0.1026</code></pre>
 5 Effect_5   0.1700   0.02495</code></pre>
 </div>
 </div>
-</section><section id="treatment-that-switches-on-and-off" class="level2" data-number="6.10"><h2 data-number="6.10" class="anchored" data-anchor-id="treatment-that-switches-on-and-off">
-<span class="header-section-number">6.10</span> Treatment that switches on and off</h2>
+</section><section id="treatment-that-switches-on-and-off" class="level2" data-number="11.10"><h2 data-number="11.10" class="anchored" data-anchor-id="treatment-that-switches-on-and-off">
+<span class="header-section-number">11.10</span> Treatment that switches on and off</h2>
 <p><code>didgpu_simulate_panel_bidir()</code> creates a panel in which some groups switch treatment on and others, treated from the start, switch it off. In this simulation treatment raises the outcome: switching on adds 0.5, 1.0 and 1.2 in the first three periods, and switching off removes 0.5, 0.8 and 1.0. <code>switchers</code> estimates the two directions separately:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bidir</span> <span class="op">&lt;-</span> <span class="fu">didgpu_simulate_panel_bidir</span><span class="op">(</span>n_units <span class="op">=</span> <span class="fl">100</span>, n_periods <span class="op">=</span> <span class="fl">12</span>, seed <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="va">fit_in</span>  <span class="op">&lt;-</span> <span class="fu">didgpu</span><span class="op">(</span><span class="va">bidir</span>, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>, effects <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>                  switchers <span class="op">=</span> <span class="st">"in"</span>, graph_off <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">fit_out</span> <span class="op">&lt;-</span> <span class="fu">didgpu</span><span class="op">(</span><span class="va">bidir</span>, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>, effects <span class="op">=</span> <span class="fl">3</span>,</span>
-<span>                  switchers <span class="op">=</span> <span class="st">"out"</span>, graph_off <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span>switch_in <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_in</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, switch_out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit_out</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>                  switchers <span class="op">=</span> <span class="st">"out"</span>, graph_off <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As in <code>DIDmultiplegtDYN</code>, the effects of switchers out are reported as the effect of the treatment they gave up, not as the change in their outcome. A treatment that raises outcomes therefore gives positive estimates in both directions, and the true values to compare with are 0.5, 1.0 and 1.2 for the switchers in and 0.5, 0.8 and 1.0 for the switchers out. With the default <code>switchers = ""</code>, the two directions are pooled into one estimate.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">direction</th>
+<th style="text-align: left;">effect</th>
+<th style="text-align: right;">truth</th>
+<th style="text-align: right;">estimate</th>
+<th style="text-align: right;">std.error</th>
+<th style="text-align: left;">ci_95</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: left;">[0.06, 0.55]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_2</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: left;">[0.67, 1.03]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_3</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: left;">[0.76, 1.18]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: left;">[-0.05, 0.75]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_2</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: left;">[0.60, 1.13]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_3</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: left;">[0.68, 1.19]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Five of the six 95% confidence intervals contain the true effect. The one that misses, Effect_3 for switchers in, misses by 0.03. One panel cannot tell whether a gap like that is noise or a bias. The code below fits both directions on 200 panels of the same kind, drawn with seeds 1 to 200, and records for each effect the average gap between estimate and truth (the bias) and the share of panels whose 95% interval contains the truth (the coverage, which should be close to 95%). It takes a few minutes.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">onoff_sim</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n_units</span>, <span class="va">seeds</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">200</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">truth</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>`in` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">1.0</span>, <span class="fl">1.2</span><span class="op">)</span>, out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.8</span>, <span class="fl">1.0</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">seeds</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">p</span> <span class="op">&lt;-</span> <span class="fu">didgpu_simulate_panel_bidir</span><span class="op">(</span>n_units <span class="op">=</span> <span class="va">n_units</span>, n_periods <span class="op">=</span> <span class="fl">12</span>, seed <span class="op">=</span> <span class="va">s</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"in"</span>, <span class="st">"out"</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">dir</span><span class="op">)</span> <span class="op">{</span></span>
+<span>      <span class="va">f</span> <span class="op">&lt;-</span> <span class="fu">didgpu</span><span class="op">(</span><span class="va">p</span>, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>, effects <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>                  switchers <span class="op">=</span> <span class="va">dir</span>, graph_off <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>      <span class="va">t</span> <span class="op">&lt;-</span> <span class="fu">didgpu_tidy</span><span class="op">(</span><span class="va">f</span><span class="op">)</span></span>
+<span>      <span class="va">t</span> <span class="op">&lt;-</span> <span class="va">t</span><span class="op">[</span><span class="va">t</span><span class="op">$</span><span class="va">kind</span> <span class="op">==</span> <span class="st">"effect"</span>, <span class="op">]</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>direction <span class="op">=</span> <span class="va">dir</span>, effect <span class="op">=</span> <span class="va">t</span><span class="op">$</span><span class="va">term</span>, truth <span class="op">=</span> <span class="va">truth</span><span class="op">[[</span><span class="va">dir</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>                 est <span class="op">=</span> <span class="va">t</span><span class="op">$</span><span class="va">estimate</span>, se <span class="op">=</span> <span class="va">t</span><span class="op">$</span><span class="va">std.error</span>,</span>
+<span>                 covers <span class="op">=</span> <span class="va">t</span><span class="op">$</span><span class="va">conf.low</span> <span class="op">&lt;=</span> <span class="va">truth</span><span class="op">[[</span><span class="va">dir</span><span class="op">]</span><span class="op">]</span> <span class="op">&amp;</span> <span class="va">truth</span><span class="op">[[</span><span class="va">dir</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;=</span> <span class="va">t</span><span class="op">$</span><span class="va">conf.high</span><span class="op">)</span></span>
+<span>    <span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/split.html">split</a></span><span class="op">(</span><span class="va">r</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">direction</span>, <span class="va">r</span><span class="op">$</span><span class="va">effect</span><span class="op">)</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>direction <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">direction</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, effect <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">effect</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
+<span>               truth <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">truth</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, bias <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">est</span> <span class="op">-</span> <span class="va">x</span><span class="op">$</span><span class="va">truth</span><span class="op">)</span>,</span>
+<span>               bias_mc_se <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">est</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span>, sd_estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">est</span><span class="op">)</span>,</span>
+<span>               mean_se <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">se</span><span class="op">)</span>, coverage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">covers</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">sim100</span> <span class="op">&lt;-</span> <span class="fu">onoff_sim</span><span class="op">(</span><span class="fl">100</span><span class="op">)</span></span>
+<span><span class="va">sim400</span> <span class="op">&lt;-</span> <span class="fu">onoff_sim</span><span class="op">(</span><span class="fl">400</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">sim100</span>, digits <span class="op">=</span> <span class="fl">3</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>             caption <span class="op">=</span> <span class="st">"Switching on and off: 200 simulated panels of 100 units."</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Switching on and off: 200 simulated panels of 100 units.</caption>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 15%">
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 12%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">direction</th>
+<th style="text-align: left;">effect</th>
+<th style="text-align: right;">truth</th>
+<th style="text-align: right;">bias</th>
+<th style="text-align: right;">bias_mc_se</th>
+<th style="text-align: right;">sd_estimate</th>
+<th style="text-align: right;">mean_se</th>
+<th style="text-align: right;">coverage</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.009</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.107</td>
+<td style="text-align: right;">0.875</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.136</td>
+<td style="text-align: right;">0.144</td>
+<td style="text-align: right;">0.940</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_2</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">-0.009</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.110</td>
+<td style="text-align: right;">0.110</td>
+<td style="text-align: right;">0.935</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_2</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.169</td>
+<td style="text-align: right;">0.167</td>
+<td style="text-align: right;">0.925</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_3</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">-0.010</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.930</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_3</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.199</td>
+<td style="text-align: right;">0.202</td>
+<td style="text-align: right;">0.920</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">sim400</span>, digits <span class="op">=</span> <span class="fl">3</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>             caption <span class="op">=</span> <span class="st">"The same with 400 units per panel."</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>The same with 400 units per panel.</caption>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 15%">
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 12%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">direction</th>
+<th style="text-align: left;">effect</th>
+<th style="text-align: right;">truth</th>
+<th style="text-align: right;">bias</th>
+<th style="text-align: right;">bias_mc_se</th>
+<th style="text-align: right;">sd_estimate</th>
+<th style="text-align: right;">mean_se</th>
+<th style="text-align: right;">coverage</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.058</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.965</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">-0.009</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.067</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">0.960</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_2</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.930</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_2</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">-0.006</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">0.080</td>
+<td style="text-align: right;">0.930</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Effect_3</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.055</td>
+<td style="text-align: right;">0.920</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Effect_3</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: right;">0.094</td>
+<td style="text-align: right;">0.930</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Across the 200 panels the estimates are close to the truth on average: the largest bias is 0.025, at most 2.1 times its simulation standard error (<code>bias_mc_se</code>), which noise alone can produce. Coverage is another matter. The lowest of the six coverage rates is for switchers in, Effect_1: its interval contained the truth in 87.5% of the panels (simulation standard error 2.3 points), not 95%. Its average standard error, 0.107, is smaller than the actual spread of the estimates, 0.124. With 400 units per panel, the same interval contained the truth in 96.5% of 200 panels (simulation standard error 1.3 points).</p>
+<p>These are the standard errors of <code>DIDmultiplegtDYN</code>. On the panel of this section, the two packages’ standard errors differ by at most:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://pola-rs.github.io/r-polars/">polars</a></span><span class="op">)</span>   <span class="co"># DIDmultiplegtDYN needs polars attached</span></span>
+<span><span class="va">se_gap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"in"</span>, <span class="st">"out"</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">dir</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">ours</span> <span class="op">&lt;-</span> <span class="fu">didgpu</span><span class="op">(</span><span class="va">bidir</span>, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>, effects <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>                 switchers <span class="op">=</span> <span class="va">dir</span>, graph_off <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/invisible.html">invisible</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/capture.output.html">capture.output</a></span><span class="op">(</span><span class="va">ref</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/message.html">suppressMessages</a></span><span class="op">(</span></span>
+<span>    <span class="fu">DIDmultiplegtDYN</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/DIDmultiplegtDYN/man/did_multiplegt_dyn.html">did_multiplegt_dyn</a></span><span class="op">(</span><span class="va">bidir</span>, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
+<span>                                         effects <span class="op">=</span> <span class="fl">3</span>, switchers <span class="op">=</span> <span class="va">dir</span>,</span>
+<span>                                         graph_off <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">ours</span><span class="op">$</span><span class="va">results</span><span class="op">$</span><span class="va">Effects</span><span class="op">[</span>, <span class="st">"SE"</span><span class="op">]</span> <span class="op">-</span> <span class="va">ref</span><span class="op">$</span><span class="va">results</span><span class="op">$</span><span class="va">Effects</span><span class="op">[</span>, <span class="st">"SE"</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">se_gap</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>           Effect_1 Effect_2 Effect_3
-switch_in    0.3067   0.8538   0.9688
-switch_out   0.3486   0.8636   0.9386</code></pre>
+<pre><code>       in       out 
+2.776e-17 2.776e-17 </code></pre>
 </div>
 </div>
-<p>As in <code>DIDmultiplegtDYN</code>, the effects of switchers out are reported as the effect of the treatment they gave up, not as the change in their outcome. A treatment that raises outcomes therefore gives positive estimates in both directions: here 0.35, 0.86 and 0.94 for the switchers out, against true values of 0.5, 0.8 and 1.0. With the default <code>switchers = ""</code>, the two directions are pooled into one estimate.</p>
-</section><section id="standard-errors" class="level2" data-number="6.11"><h2 data-number="6.11" class="anchored" data-anchor-id="standard-errors">
-<span class="header-section-number">6.11</span> Standard errors</h2>
-<p>Standard errors are analytic by default and clustered by <code>group</code>; set <code>cluster</code> to cluster on another variable. They are the standard errors of <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="02-quickstart.html#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span>, computed as <code>DIDmultiplegtDYN</code> computes them.</p>
+<p>So the low coverage is how the estimator’s analytic standard errors behave in panels of this size, not a difference between the two packages. In small panels, treat the interval of Effect_1 for switchers in as somewhat too narrow.</p>
+</section><section id="standard-errors" class="level2" data-number="11.11"><h2 data-number="11.11" class="anchored" data-anchor-id="standard-errors">
+<span class="header-section-number">11.11</span> Standard errors</h2>
+<p>Standard errors are analytic by default and clustered by <code>group</code>; set <code>cluster</code> to cluster on another variable. They are the standard errors of <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span>, computed as <code>DIDmultiplegtDYN</code> computes them.</p>
 <p><code>bootstrap_reps</code> replaces them with a bootstrap of the groups (or of the clusters). As in <code>DIDmultiplegtDYN</code>, this is recommended only together with <code>continuous</code>, where the analytic standard errors can be too small. With the same <code>seed</code>, the bootstrap draws are those of <code>DIDmultiplegtDYN</code>. For long bootstraps, <code>n_workers</code> runs the draws in parallel and <code>checkpoint_dir</code> saves each draw to disk so an interrupted run can resume; see <a href="../chapters/10-reproducibility-checkpointing.html">Reproducibility and checkpointing</a>.</p>
-</section><section id="pitfalls" class="level2" data-number="6.12"><h2 data-number="6.12" class="anchored" data-anchor-id="pitfalls">
-<span class="header-section-number">6.12</span> Pitfalls</h2>
+</section><section id="pitfalls" class="level2" data-number="11.12"><h2 data-number="11.12" class="anchored" data-anchor-id="pitfalls">
+<span class="header-section-number">11.12</span> Pitfalls</h2>
 <ul>
 <li>With a binary treatment, report the analytic standard errors. <code>didgpu()</code> prints the <code>DIDmultiplegtDYN</code> note that recommends a bootstrap only with <code>continuous</code>.</li>
 <li>Effects of switchers out are reported as the effect of the treatment they gave up, so a treatment that raises outcomes gives positive estimates in both directions.</li>
@@ -920,8 +1250,8 @@ switch_out   0.3486   0.8636   0.9386</code></pre>
 <li>With several placebos, some will be significant by chance. Read the joint test first.</li>
 <li>
 <code>normalized = TRUE</code> reports the effect per unit of treatment received, which answers a different question from the effect of having switched.</li>
-</ul></section><section id="references" class="level2" data-number="6.13"><h2 data-number="6.13" class="anchored" data-anchor-id="references">
-<span class="header-section-number">6.13</span> References</h2>
+</ul></section><section id="references" class="level2" data-number="11.13"><h2 data-number="11.13" class="anchored" data-anchor-id="references">
+<span class="header-section-number">11.13</span> References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-dechaisemartin2024dynamic" class="csl-entry" role="listitem">
 <span class="nocase">de Chaisemartin, Clément, and Xavier D’Haultfœuille</span>. 2024. <span>“Difference-in-Differences Estimators of Intertemporal Treatment Effects.”</span> <em>The Review of Economics and Statistics</em>, ahead of print. <a href="https://doi.org/10.1162/rest_a_01414">https://doi.org/10.1162/rest_a_01414</a>.
@@ -1426,18 +1756,60 @@ switch_out   0.3486   0.8636   0.9386</code></pre>
     }
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
-      <a href="../chapters/02b-choosing-estimator.html" class="pagination-link" aria-label="Choosing an estimator">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Choosing an estimator</span></span>
+      <a href="../chapters/L5-minimum-wage-data.html" class="pagination-link" aria-label="From real data to an answer: minimum wages and teen employment">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/04-callaway-santanna.html" class="pagination-link" aria-label="Callaway-Sant'Anna: `didgpu_cs()`">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/03-dynamic-did.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
-
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/03-dynamic-did.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>

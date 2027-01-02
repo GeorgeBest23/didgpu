@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 
-<title>23&nbsp; Checkpoints – didgpu</title>
+<title>28&nbsp; Checkpoints – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -84,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -116,12 +117,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<meta property="og:title" content="23&nbsp; Checkpoints – didgpu">
-<meta property="og:description" content="">
+<meta property="og:title" content="28&nbsp; Checkpoints – didgpu">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/reference/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
-<meta name="twitter:title" content="23&nbsp; Checkpoints – didgpu">
-<meta name="twitter:description" content="">
+<meta name="twitter:title" content="28&nbsp; Checkpoints – didgpu">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/reference/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -355,8 +356,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
-<span class="menu-text">GPU</span></a>
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/13-faq.html"> 
@@ -379,7 +380,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/checkpoints.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/checkpoints.html"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -435,7 +436,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimators</span></a>
+ <span class="menu-text">Learn DiD</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -443,32 +444,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
   </div>
 </li>
       </ul>
@@ -476,7 +477,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced</span></a>
+ <span class="menu-text">Estimators</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -484,26 +485,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
@@ -511,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">Advanced</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -519,26 +526,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
@@ -546,7 +553,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Function reference</span></a>
+ <span class="menu-text">Reference</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -554,44 +561,79 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
   </div>
 </li>
       </ul>
@@ -606,42 +648,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#didgpu-resume" id="toc-didgpu-resume" class="nav-link active" data-scroll-target="#didgpu-resume"><span class="header-section-number">23.1</span> <code>didgpu_resume()</code></a>
+  <li><a href="#didgpu-resume" id="toc-didgpu-resume" class="nav-link active" data-scroll-target="#didgpu-resume"><span class="header-section-number">28.1</span> <code>didgpu_resume()</code></a>
   <ul class="collapse">
-  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage"><span class="header-section-number">23.1.1</span> Usage</a></li>
-  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments"><span class="header-section-number">23.1.2</span> Arguments</a></li>
-  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details"><span class="header-section-number">23.1.3</span> Details</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value"><span class="header-section-number">23.1.4</span> Value</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">23.1.5</span> Examples</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage"><span class="header-section-number">28.1.1</span> Usage</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments"><span class="header-section-number">28.1.2</span> Arguments</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details"><span class="header-section-number">28.1.3</span> Details</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value"><span class="header-section-number">28.1.4</span> Value</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">28.1.5</span> Examples</a></li>
   </ul></li>
-  <li><a href="#didgpu-bootstrap-more" id="toc-didgpu-bootstrap-more" class="nav-link" data-scroll-target="#didgpu-bootstrap-more"><span class="header-section-number">23.2</span> <code>didgpu_bootstrap_more()</code></a>
+  <li><a href="#didgpu-bootstrap-more" id="toc-didgpu-bootstrap-more" class="nav-link" data-scroll-target="#didgpu-bootstrap-more"><span class="header-section-number">28.2</span> <code>didgpu_bootstrap_more()</code></a>
   <ul class="collapse">
-  <li><a href="#usage-1" id="toc-usage-1" class="nav-link" data-scroll-target="#usage-1"><span class="header-section-number">23.2.1</span> Usage</a></li>
-  <li><a href="#arguments-1" id="toc-arguments-1" class="nav-link" data-scroll-target="#arguments-1"><span class="header-section-number">23.2.2</span> Arguments</a></li>
-  <li><a href="#details-1" id="toc-details-1" class="nav-link" data-scroll-target="#details-1"><span class="header-section-number">23.2.3</span> Details</a></li>
-  <li><a href="#value-1" id="toc-value-1" class="nav-link" data-scroll-target="#value-1"><span class="header-section-number">23.2.4</span> Value</a></li>
-  <li><a href="#examples-1" id="toc-examples-1" class="nav-link" data-scroll-target="#examples-1"><span class="header-section-number">23.2.5</span> Examples</a></li>
+  <li><a href="#usage-1" id="toc-usage-1" class="nav-link" data-scroll-target="#usage-1"><span class="header-section-number">28.2.1</span> Usage</a></li>
+  <li><a href="#arguments-1" id="toc-arguments-1" class="nav-link" data-scroll-target="#arguments-1"><span class="header-section-number">28.2.2</span> Arguments</a></li>
+  <li><a href="#details-1" id="toc-details-1" class="nav-link" data-scroll-target="#details-1"><span class="header-section-number">28.2.3</span> Details</a></li>
+  <li><a href="#value-1" id="toc-value-1" class="nav-link" data-scroll-target="#value-1"><span class="header-section-number">28.2.4</span> Value</a></li>
+  <li><a href="#examples-1" id="toc-examples-1" class="nav-link" data-scroll-target="#examples-1"><span class="header-section-number">28.2.5</span> Examples</a></li>
   </ul></li>
-  <li><a href="#didgpu-init-checkpoint" id="toc-didgpu-init-checkpoint" class="nav-link" data-scroll-target="#didgpu-init-checkpoint"><span class="header-section-number">23.3</span> <code>didgpu_init_checkpoint()</code></a>
+  <li><a href="#didgpu-init-checkpoint" id="toc-didgpu-init-checkpoint" class="nav-link" data-scroll-target="#didgpu-init-checkpoint"><span class="header-section-number">28.3</span> <code>didgpu_init_checkpoint()</code></a>
   <ul class="collapse">
-  <li><a href="#usage-2" id="toc-usage-2" class="nav-link" data-scroll-target="#usage-2"><span class="header-section-number">23.3.1</span> Usage</a></li>
-  <li><a href="#arguments-2" id="toc-arguments-2" class="nav-link" data-scroll-target="#arguments-2"><span class="header-section-number">23.3.2</span> Arguments</a></li>
-  <li><a href="#value-2" id="toc-value-2" class="nav-link" data-scroll-target="#value-2"><span class="header-section-number">23.3.3</span> Value</a></li>
-  <li><a href="#examples-2" id="toc-examples-2" class="nav-link" data-scroll-target="#examples-2"><span class="header-section-number">23.3.4</span> Examples</a></li>
+  <li><a href="#usage-2" id="toc-usage-2" class="nav-link" data-scroll-target="#usage-2"><span class="header-section-number">28.3.1</span> Usage</a></li>
+  <li><a href="#arguments-2" id="toc-arguments-2" class="nav-link" data-scroll-target="#arguments-2"><span class="header-section-number">28.3.2</span> Arguments</a></li>
+  <li><a href="#value-2" id="toc-value-2" class="nav-link" data-scroll-target="#value-2"><span class="header-section-number">28.3.3</span> Value</a></li>
+  <li><a href="#examples-2" id="toc-examples-2" class="nav-link" data-scroll-target="#examples-2"><span class="header-section-number">28.3.4</span> Examples</a></li>
   </ul></li>
-  <li><a href="#didgpu-load-checkpoint" id="toc-didgpu-load-checkpoint" class="nav-link" data-scroll-target="#didgpu-load-checkpoint"><span class="header-section-number">23.4</span> <code>didgpu_load_checkpoint()</code></a>
+  <li><a href="#didgpu-load-checkpoint" id="toc-didgpu-load-checkpoint" class="nav-link" data-scroll-target="#didgpu-load-checkpoint"><span class="header-section-number">28.4</span> <code>didgpu_load_checkpoint()</code></a>
   <ul class="collapse">
-  <li><a href="#usage-3" id="toc-usage-3" class="nav-link" data-scroll-target="#usage-3"><span class="header-section-number">23.4.1</span> Usage</a></li>
-  <li><a href="#arguments-3" id="toc-arguments-3" class="nav-link" data-scroll-target="#arguments-3"><span class="header-section-number">23.4.2</span> Arguments</a></li>
-  <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3"><span class="header-section-number">23.4.3</span> Value</a></li>
-  <li><a href="#examples-3" id="toc-examples-3" class="nav-link" data-scroll-target="#examples-3"><span class="header-section-number">23.4.4</span> Examples</a></li>
+  <li><a href="#usage-3" id="toc-usage-3" class="nav-link" data-scroll-target="#usage-3"><span class="header-section-number">28.4.1</span> Usage</a></li>
+  <li><a href="#arguments-3" id="toc-arguments-3" class="nav-link" data-scroll-target="#arguments-3"><span class="header-section-number">28.4.2</span> Arguments</a></li>
+  <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3"><span class="header-section-number">28.4.3</span> Value</a></li>
+  <li><a href="#examples-3" id="toc-examples-3" class="nav-link" data-scroll-target="#examples-3"><span class="header-section-number">28.4.4</span> Examples</a></li>
   </ul></li>
-  <li><a href="#didgpu-aggregate-cells" id="toc-didgpu-aggregate-cells" class="nav-link" data-scroll-target="#didgpu-aggregate-cells"><span class="header-section-number">23.5</span> <code>didgpu_aggregate_cells()</code></a>
+  <li><a href="#didgpu-aggregate-cells" id="toc-didgpu-aggregate-cells" class="nav-link" data-scroll-target="#didgpu-aggregate-cells"><span class="header-section-number">28.5</span> <code>didgpu_aggregate_cells()</code></a>
   <ul class="collapse">
-  <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4"><span class="header-section-number">23.5.1</span> Usage</a></li>
-  <li><a href="#arguments-4" id="toc-arguments-4" class="nav-link" data-scroll-target="#arguments-4"><span class="header-section-number">23.5.2</span> Arguments</a></li>
-  <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4"><span class="header-section-number">23.5.3</span> Value</a></li>
-  <li><a href="#examples-4" id="toc-examples-4" class="nav-link" data-scroll-target="#examples-4"><span class="header-section-number">23.5.4</span> Examples</a></li>
+  <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4"><span class="header-section-number">28.5.1</span> Usage</a></li>
+  <li><a href="#arguments-4" id="toc-arguments-4" class="nav-link" data-scroll-target="#arguments-4"><span class="header-section-number">28.5.2</span> Arguments</a></li>
+  <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4"><span class="header-section-number">28.5.3</span> Value</a></li>
+  <li><a href="#examples-4" id="toc-examples-4" class="nav-link" data-scroll-target="#examples-4"><span class="header-section-number">28.5.4</span> Examples</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/reference/checkpoints.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -650,9 +692,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/checkpoints.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/index.html">Function reference</a></li><li class="breadcrumb-item"><a href="../reference/checkpoints.html"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></h1>
+<h1 class="title"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></h1>
 </div>
 
 
@@ -671,16 +713,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <!-- Generated by tools/build-reference.R from man/*.Rd. Do not edit by hand. -->
 <p>Save, resume and extend long bootstrap runs.</p>
-<section id="didgpu-resume" class="level2" data-number="23.1">
-<h2 data-number="23.1" class="anchored" data-anchor-id="didgpu-resume"><span class="header-section-number">23.1</span> <code>didgpu_resume()</code></h2>
+<section id="didgpu-resume" class="level2" data-number="28.1">
+<h2 data-number="28.1" class="anchored" data-anchor-id="didgpu-resume"><span class="header-section-number">28.1</span> <code>didgpu_resume()</code></h2>
 <p><strong>Quick resume helper</strong></p>
 <p>Equivalent to calling <a href="../reference/estimate.html#didgpu"><code>didgpu(...)</code></a> with the same arguments and <code>checkpoint_dir = checkpoint_dir, resume = TRUE</code>, but pulls the estimation arguments from <code>meta.json</code> so the caller does not have to repeat them (not <code>design</code>, <code>date_first_switch</code>, <code>n_workers</code>, <code>verbose</code>, <code>graph_off</code>, <code>by</code>, <code>by_path</code> or <code>save_results</code>: pass those again). The panel must still be supplied (panels are not stored on disk; only the panel hash, for integrity checks).</p>
-<section id="usage" class="level3" data-number="23.1.1">
-<h3 data-number="23.1.1" class="anchored" data-anchor-id="usage"><span class="header-section-number">23.1.1</span> Usage</h3>
+<section id="usage" class="level3" data-number="28.1.1">
+<h3 data-number="28.1.1" class="anchored" data-anchor-id="usage"><span class="header-section-number">28.1.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_resume</span>(checkpoint_dir, df, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments" class="level3" data-number="23.1.2">
-<h3 data-number="23.1.2" class="anchored" data-anchor-id="arguments"><span class="header-section-number">23.1.2</span> Arguments</h3>
+<section id="arguments" class="level3" data-number="28.1.2">
+<h3 data-number="28.1.2" class="anchored" data-anchor-id="arguments"><span class="header-section-number">28.1.2</span> Arguments</h3>
 <dl>
 <dt><code>checkpoint_dir</code></dt>
 <dd>
@@ -696,16 +738,16 @@ Optional overrides forwarded to <a href="../reference/estimate.html#didgpu"><cod
 </dd>
 </dl>
 </section>
-<section id="details" class="level3" data-number="23.1.3">
-<h3 data-number="23.1.3" class="anchored" data-anchor-id="details"><span class="header-section-number">23.1.3</span> Details</h3>
+<section id="details" class="level3" data-number="28.1.3">
+<h3 data-number="28.1.3" class="anchored" data-anchor-id="details"><span class="header-section-number">28.1.3</span> Details</h3>
 <p>All optional arguments may be overridden by passing them through <code>...</code>; the override takes precedence over the checkpointed value. Use this to (for example) switch <code>backend</code> mid-run. Fields that define the cells (outcome, group, time, treatment, effects, placebo, seed, <code>bootstrap_reps</code>, …) cannot change: a different value stops with a config mismatch. To add bootstrap replicates use <a href="../reference/checkpoints.html#didgpu-bootstrap-more"><code>didgpu_bootstrap_more()</code></a>.</p>
 </section>
-<section id="value" class="level3" data-number="23.1.4">
-<h3 data-number="23.1.4" class="anchored" data-anchor-id="value"><span class="header-section-number">23.1.4</span> Value</h3>
+<section id="value" class="level3" data-number="28.1.4">
+<h3 data-number="28.1.4" class="anchored" data-anchor-id="value"><span class="header-section-number">28.1.4</span> Value</h3>
 <p>The aggregated result, same shape as <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a>.</p>
 </section>
-<section id="examples" class="level3" data-number="23.1.5">
-<h3 data-number="23.1.5" class="anchored" data-anchor-id="examples"><span class="header-section-number">23.1.5</span> Examples</h3>
+<section id="examples" class="level3" data-number="28.1.5">
+<h3 data-number="28.1.5" class="anchored" data-anchor-id="examples"><span class="header-section-number">28.1.5</span> Examples</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">40</span>L, <span class="at">n_periods =</span> <span class="dv">10</span>L,</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>), <span class="at">seed =</span> <span class="dv">17</span>L)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>cdir <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">"didgpu_resume_demo_"</span>)</span>
@@ -718,16 +760,16 @@ Optional overrides forwarded to <a href="../reference/estimate.html#didgpu"><cod
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">unlink</span>(cdir, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="didgpu-bootstrap-more" class="level2" data-number="23.2">
-<h2 data-number="23.2" class="anchored" data-anchor-id="didgpu-bootstrap-more"><span class="header-section-number">23.2</span> <code>didgpu_bootstrap_more()</code></h2>
+<section id="didgpu-bootstrap-more" class="level2" data-number="28.2">
+<h2 data-number="28.2" class="anchored" data-anchor-id="didgpu-bootstrap-more"><span class="header-section-number">28.2</span> <code>didgpu_bootstrap_more()</code></h2>
 <p><strong>Add more bootstrap reps to an existing checkpoint</strong></p>
 <p>Use this when you already have, say, 100 reps committed and you realise you want 200. Rather than throwing away the 100 you have and starting over, this function patches the checkpoint’s recorded <code>bootstrap_reps</code> upward and re-invokes <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> with <code>resume = TRUE</code>, so only the new (<code>extra_reps</code>) cells are computed.</p>
-<section id="usage-1" class="level3" data-number="23.2.1">
-<h3 data-number="23.2.1" class="anchored" data-anchor-id="usage-1"><span class="header-section-number">23.2.1</span> Usage</h3>
+<section id="usage-1" class="level3" data-number="28.2.1">
+<h3 data-number="28.2.1" class="anchored" data-anchor-id="usage-1"><span class="header-section-number">28.2.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_bootstrap_more</span>(checkpoint_dir, df, extra_reps, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-1" class="level3" data-number="23.2.2">
-<h3 data-number="23.2.2" class="anchored" data-anchor-id="arguments-1"><span class="header-section-number">23.2.2</span> Arguments</h3>
+<section id="arguments-1" class="level3" data-number="28.2.2">
+<h3 data-number="28.2.2" class="anchored" data-anchor-id="arguments-1"><span class="header-section-number">28.2.2</span> Arguments</h3>
 <dl>
 <dt><code>checkpoint_dir</code></dt>
 <dd>
@@ -747,16 +789,16 @@ Additional arguments forwarded to <a href="../reference/estimate.html#didgpu"><c
 </dd>
 </dl>
 </section>
-<section id="details-1" class="level3" data-number="23.2.3">
-<h3 data-number="23.2.3" class="anchored" data-anchor-id="details-1"><span class="header-section-number">23.2.3</span> Details</h3>
+<section id="details-1" class="level3" data-number="28.2.3">
+<h3 data-number="28.2.3" class="anchored" data-anchor-id="details-1"><span class="header-section-number">28.2.3</span> Details</h3>
 <p>The new cells use seeds <code>seed + (current_reps + 1)..(current_reps + extra_reps)</code>, which is exactly what <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a> would have done on a fresh run with the larger bootstrap count. The result is therefore identical to starting from scratch with the larger count.</p>
 </section>
-<section id="value-1" class="level3" data-number="23.2.4">
-<h3 data-number="23.2.4" class="anchored" data-anchor-id="value-1"><span class="header-section-number">23.2.4</span> Value</h3>
+<section id="value-1" class="level3" data-number="28.2.4">
+<h3 data-number="28.2.4" class="anchored" data-anchor-id="value-1"><span class="header-section-number">28.2.4</span> Value</h3>
 <p>The aggregated result, same shape as <a href="../reference/estimate.html#didgpu"><code>didgpu()</code></a>.</p>
 </section>
-<section id="examples-1" class="level3" data-number="23.2.5">
-<h3 data-number="23.2.5" class="anchored" data-anchor-id="examples-1"><span class="header-section-number">23.2.5</span> Examples</h3>
+<section id="examples-1" class="level3" data-number="28.2.5">
+<h3 data-number="28.2.5" class="anchored" data-anchor-id="examples-1"><span class="header-section-number">28.2.5</span> Examples</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">40</span>L, <span class="at">n_periods =</span> <span class="dv">10</span>L,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">tau_profile =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>), <span class="at">seed =</span> <span class="dv">17</span>L)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>cdir <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">"didgpu_more_demo_"</span>)</span>
@@ -770,16 +812,16 @@ Additional arguments forwarded to <a href="../reference/estimate.html#didgpu"><c
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">unlink</span>(cdir, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="didgpu-init-checkpoint" class="level2" data-number="23.3">
-<h2 data-number="23.3" class="anchored" data-anchor-id="didgpu-init-checkpoint"><span class="header-section-number">23.3</span> <code>didgpu_init_checkpoint()</code></h2>
+<section id="didgpu-init-checkpoint" class="level2" data-number="28.3">
+<h2 data-number="28.3" class="anchored" data-anchor-id="didgpu-init-checkpoint"><span class="header-section-number">28.3</span> <code>didgpu_init_checkpoint()</code></h2>
 <p><strong>Initialise a checkpoint directory</strong></p>
 <p>Creates <code>checkpoint_dir</code>, writes <code>meta.json</code> recording the run configuration, and seeds an empty <code>manifest.csv</code>. Refuses to overwrite an existing manifest unless <code>force = TRUE</code>.</p>
-<section id="usage-2" class="level3" data-number="23.3.1">
-<h3 data-number="23.3.1" class="anchored" data-anchor-id="usage-2"><span class="header-section-number">23.3.1</span> Usage</h3>
+<section id="usage-2" class="level3" data-number="28.3.1">
+<h3 data-number="28.3.1" class="anchored" data-anchor-id="usage-2"><span class="header-section-number">28.3.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_init_checkpoint</span>(checkpoint_dir, meta, <span class="at">force =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-2" class="level3" data-number="23.3.2">
-<h3 data-number="23.3.2" class="anchored" data-anchor-id="arguments-2"><span class="header-section-number">23.3.2</span> Arguments</h3>
+<section id="arguments-2" class="level3" data-number="28.3.2">
+<h3 data-number="28.3.2" class="anchored" data-anchor-id="arguments-2"><span class="header-section-number">28.3.2</span> Arguments</h3>
 <dl>
 <dt><code>checkpoint_dir</code></dt>
 <dd>
@@ -795,12 +837,12 @@ If TRUE, wipe any existing cells/ and manifest.csv before initialising. Default 
 </dd>
 </dl>
 </section>
-<section id="value-2" class="level3" data-number="23.3.3">
-<h3 data-number="23.3.3" class="anchored" data-anchor-id="value-2"><span class="header-section-number">23.3.3</span> Value</h3>
+<section id="value-2" class="level3" data-number="28.3.3">
+<h3 data-number="28.3.3" class="anchored" data-anchor-id="value-2"><span class="header-section-number">28.3.3</span> Value</h3>
 <p>Invisibly, the normalised <code>checkpoint_dir</code> path.</p>
 </section>
-<section id="examples-2" class="level3" data-number="23.3.4">
-<h3 data-number="23.3.4" class="anchored" data-anchor-id="examples-2"><span class="header-section-number">23.3.4</span> Examples</h3>
+<section id="examples-2" class="level3" data-number="28.3.4">
+<h3 data-number="28.3.4" class="anchored" data-anchor-id="examples-2"><span class="header-section-number">28.3.4</span> Examples</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cdir <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">"init_demo_"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>meta <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">panel_hash =</span> <span class="st">"abc123"</span>, <span class="at">seed =</span> <span class="dv">1</span>L, <span class="at">bootstrap_reps =</span> <span class="dv">5</span>L,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">effects =</span> <span class="dv">2</span>L, <span class="at">placebo =</span> <span class="dv">0</span>L, <span class="at">outcome =</span> <span class="st">"Y"</span>, <span class="at">group =</span> <span class="st">"g"</span>,</span>
@@ -811,16 +853,16 @@ If TRUE, wipe any existing cells/ and manifest.csv before initialising. Default 
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">unlink</span>(cdir, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="didgpu-load-checkpoint" class="level2" data-number="23.4">
-<h2 data-number="23.4" class="anchored" data-anchor-id="didgpu-load-checkpoint"><span class="header-section-number">23.4</span> <code>didgpu_load_checkpoint()</code></h2>
+<section id="didgpu-load-checkpoint" class="level2" data-number="28.4">
+<h2 data-number="28.4" class="anchored" data-anchor-id="didgpu-load-checkpoint"><span class="header-section-number">28.4</span> <code>didgpu_load_checkpoint()</code></h2>
 <p><strong>Load checkpoint metadata and manifest</strong></p>
 <p>Load checkpoint metadata and manifest</p>
-<section id="usage-3" class="level3" data-number="23.4.1">
-<h3 data-number="23.4.1" class="anchored" data-anchor-id="usage-3"><span class="header-section-number">23.4.1</span> Usage</h3>
+<section id="usage-3" class="level3" data-number="28.4.1">
+<h3 data-number="28.4.1" class="anchored" data-anchor-id="usage-3"><span class="header-section-number">28.4.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_load_checkpoint</span>(checkpoint_dir)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-3" class="level3" data-number="23.4.2">
-<h3 data-number="23.4.2" class="anchored" data-anchor-id="arguments-3"><span class="header-section-number">23.4.2</span> Arguments</h3>
+<section id="arguments-3" class="level3" data-number="28.4.2">
+<h3 data-number="28.4.2" class="anchored" data-anchor-id="arguments-3"><span class="header-section-number">28.4.2</span> Arguments</h3>
 <dl>
 <dt><code>checkpoint_dir</code></dt>
 <dd>
@@ -828,12 +870,12 @@ Path to an existing checkpoint directory.
 </dd>
 </dl>
 </section>
-<section id="value-3" class="level3" data-number="23.4.3">
-<h3 data-number="23.4.3" class="anchored" data-anchor-id="value-3"><span class="header-section-number">23.4.3</span> Value</h3>
+<section id="value-3" class="level3" data-number="28.4.3">
+<h3 data-number="28.4.3" class="anchored" data-anchor-id="value-3"><span class="header-section-number">28.4.3</span> Value</h3>
 <p>A list with <code>meta</code> (parsed from meta.json), <code>manifest</code> (data.frame; possibly zero rows), and <code>checkpoint_dir</code> (normalised).</p>
 </section>
-<section id="examples-3" class="level3" data-number="23.4.4">
-<h3 data-number="23.4.4" class="anchored" data-anchor-id="examples-3"><span class="header-section-number">23.4.4</span> Examples</h3>
+<section id="examples-3" class="level3" data-number="28.4.4">
+<h3 data-number="28.4.4" class="anchored" data-anchor-id="examples-3"><span class="header-section-number">28.4.4</span> Examples</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">30</span>L, <span class="at">n_periods =</span> <span class="dv">8</span>L, <span class="at">seed =</span> <span class="dv">1</span>L)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>cdir <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">"load_demo_"</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
@@ -845,16 +887,16 @@ Path to an existing checkpoint directory.
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">unlink</span>(cdir, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
-<section id="didgpu-aggregate-cells" class="level2" data-number="23.5">
-<h2 data-number="23.5" class="anchored" data-anchor-id="didgpu-aggregate-cells"><span class="header-section-number">23.5</span> <code>didgpu_aggregate_cells()</code></h2>
+<section id="didgpu-aggregate-cells" class="level2" data-number="28.5">
+<h2 data-number="28.5" class="anchored" data-anchor-id="didgpu-aggregate-cells"><span class="header-section-number">28.5</span> <code>didgpu_aggregate_cells()</code></h2>
 <p><strong>Read all committed cells back into memory</strong></p>
 <p>Uses the manifest as source of truth: skips any .rds not in the manifest, and warns about manifest rows whose .rds is missing.</p>
-<section id="usage-4" class="level3" data-number="23.5.1">
-<h3 data-number="23.5.1" class="anchored" data-anchor-id="usage-4"><span class="header-section-number">23.5.1</span> Usage</h3>
+<section id="usage-4" class="level3" data-number="28.5.1">
+<h3 data-number="28.5.1" class="anchored" data-anchor-id="usage-4"><span class="header-section-number">28.5.1</span> Usage</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu_aggregate_cells</span>(checkpoint_dir)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="arguments-4" class="level3" data-number="23.5.2">
-<h3 data-number="23.5.2" class="anchored" data-anchor-id="arguments-4"><span class="header-section-number">23.5.2</span> Arguments</h3>
+<section id="arguments-4" class="level3" data-number="28.5.2">
+<h3 data-number="28.5.2" class="anchored" data-anchor-id="arguments-4"><span class="header-section-number">28.5.2</span> Arguments</h3>
 <dl>
 <dt><code>checkpoint_dir</code></dt>
 <dd>
@@ -862,12 +904,12 @@ Path to an existing checkpoint directory.
 </dd>
 </dl>
 </section>
-<section id="value-4" class="level3" data-number="23.5.3">
-<h3 data-number="23.5.3" class="anchored" data-anchor-id="value-4"><span class="header-section-number">23.5.3</span> Value</h3>
+<section id="value-4" class="level3" data-number="28.5.3">
+<h3 data-number="28.5.3" class="anchored" data-anchor-id="value-4"><span class="header-section-number">28.5.3</span> Value</h3>
 <p>Named list: cell <code>b</code> is at position <code>as.character(b)</code>.</p>
 </section>
-<section id="examples-4" class="level3" data-number="23.5.4">
-<h3 data-number="23.5.4" class="anchored" data-anchor-id="examples-4"><span class="header-section-number">23.5.4</span> Examples</h3>
+<section id="examples-4" class="level3" data-number="28.5.4">
+<h3 data-number="28.5.4" class="anchored" data-anchor-id="examples-4"><span class="header-section-number">28.5.4</span> Examples</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">didgpu_simulate_panel</span>(<span class="at">n_units =</span> <span class="dv">30</span>L, <span class="at">n_periods =</span> <span class="dv">8</span>L, <span class="at">seed =</span> <span class="dv">1</span>L)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>cdir <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">"agg_demo_"</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">didgpu</span>(p, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
@@ -1383,18 +1425,31 @@ Path to an existing checkpoint directory.
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../reference/diagnostics-and-sensitivity.html" class="pagination-link" aria-label="Tests, sensitivity and comparisons">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../reference/data.html" class="pagination-link" aria-label="Data and planning">
-        <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/reference/checkpoints.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/reference/checkpoints.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>

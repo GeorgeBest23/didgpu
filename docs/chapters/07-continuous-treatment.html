@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>10&nbsp; Continuous treatments – didgpu</title>
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<title>15&nbsp; Continuous treatments – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -99,9 +100,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -152,12 +153,12 @@ window.Quarto = {
   typesetMath
 };
 </script><link rel="stylesheet" href="../assets/fonts/fonts.css">
-<meta property="og:title" content="10&nbsp; Continuous treatments – didgpu">
-<meta property="og:description" content="">
+<meta property="og:title" content="15&nbsp; Continuous treatments – didgpu">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
-<meta name="twitter:title" content="10&nbsp; Continuous treatments – didgpu">
-<meta name="twitter:description" content="">
+<meta name="twitter:title" content="15&nbsp; Continuous treatments – didgpu">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -386,8 +387,8 @@ window.Quarto = {
 <span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
-<span class="menu-text">GPU</span></a>
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/13-faq.html"> 
@@ -408,7 +409,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html">Estimators</a></li><li class="breadcrumb-item"><a href="../chapters/07-continuous-treatment.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html">Estimators</a></li><li class="breadcrumb-item"><a href="../chapters/07-continuous-treatment.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -460,7 +461,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimators</span></a>
+ <span class="menu-text">Learn DiD</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -468,32 +469,32 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
   </div>
 </li>
       </ul>
@@ -501,7 +502,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced</span></a>
+ <span class="menu-text">Estimators</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -509,26 +510,32 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
@@ -536,7 +543,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">Advanced</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -544,26 +551,26 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
@@ -571,7 +578,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Function reference</span></a>
+ <span class="menu-text">Reference</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -579,44 +586,79 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
   </div>
 </li>
       </ul>
@@ -630,34 +672,34 @@ window.Quarto = {
    
   <ul>
 <li>
-<a href="#doses-against-an-untreated-group-didgpu_cs_continuous" id="toc-doses-against-an-untreated-group-didgpu_cs_continuous" class="nav-link active" data-scroll-target="#doses-against-an-untreated-group-didgpu_cs_continuous"><span class="header-section-number">10.1</span> Doses against an untreated group: <code>didgpu_cs_continuous()</code></a>
+<a href="#doses-against-an-untreated-group-didgpu_cs_continuous" id="toc-doses-against-an-untreated-group-didgpu_cs_continuous" class="nav-link active" data-scroll-target="#doses-against-an-untreated-group-didgpu_cs_continuous"><span class="header-section-number">15.1</span> Doses against an untreated group: <code>didgpu_cs_continuous()</code></a>
   <ul class="collapse">
-<li><a href="#when-to-use-it" id="toc-when-to-use-it" class="nav-link" data-scroll-target="#when-to-use-it"><span class="header-section-number">10.1.1</span> When to use it</a></li>
-  <li><a href="#when-not-to-use-it" id="toc-when-not-to-use-it" class="nav-link" data-scroll-target="#when-not-to-use-it"><span class="header-section-number">10.1.2</span> When not to use it</a></li>
-  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions"><span class="header-section-number">10.1.3</span> Assumptions</a></li>
-  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example"><span class="header-section-number">10.1.4</span> Example</a></li>
-  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output"><span class="header-section-number">10.1.5</span> Output</a></li>
-  <li><a href="#pitfalls" id="toc-pitfalls" class="nav-link" data-scroll-target="#pitfalls"><span class="header-section-number">10.1.6</span> Pitfalls</a></li>
+<li><a href="#when-to-use-it" id="toc-when-to-use-it" class="nav-link" data-scroll-target="#when-to-use-it"><span class="header-section-number">15.1.1</span> When to use it</a></li>
+  <li><a href="#when-not-to-use-it" id="toc-when-not-to-use-it" class="nav-link" data-scroll-target="#when-not-to-use-it"><span class="header-section-number">15.1.2</span> When not to use it</a></li>
+  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions"><span class="header-section-number">15.1.3</span> Assumptions</a></li>
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example"><span class="header-section-number">15.1.4</span> Example</a></li>
+  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output"><span class="header-section-number">15.1.5</span> Output</a></li>
+  <li><a href="#pitfalls" id="toc-pitfalls" class="nav-link" data-scroll-target="#pitfalls"><span class="header-section-number">15.1.6</span> Pitfalls</a></li>
   </ul>
 </li>
   <li>
-<a href="#no-untreated-units-didgpu_did_continuous" id="toc-no-untreated-units-didgpu_did_continuous" class="nav-link" data-scroll-target="#no-untreated-units-didgpu_did_continuous"><span class="header-section-number">10.2</span> No untreated units: <code>didgpu_did_continuous()</code></a>
+<a href="#no-untreated-units-didgpu_did_continuous" id="toc-no-untreated-units-didgpu_did_continuous" class="nav-link" data-scroll-target="#no-untreated-units-didgpu_did_continuous"><span class="header-section-number">15.2</span> No untreated units: <code>didgpu_did_continuous()</code></a>
   <ul class="collapse">
-<li><a href="#when-to-use-it-1" id="toc-when-to-use-it-1" class="nav-link" data-scroll-target="#when-to-use-it-1"><span class="header-section-number">10.2.1</span> When to use it</a></li>
-  <li><a href="#when-not-to-use-it-1" id="toc-when-not-to-use-it-1" class="nav-link" data-scroll-target="#when-not-to-use-it-1"><span class="header-section-number">10.2.2</span> When not to use it</a></li>
-  <li><a href="#assumptions-1" id="toc-assumptions-1" class="nav-link" data-scroll-target="#assumptions-1"><span class="header-section-number">10.2.3</span> Assumptions</a></li>
-  <li><a href="#example-1" id="toc-example-1" class="nav-link" data-scroll-target="#example-1"><span class="header-section-number">10.2.4</span> Example</a></li>
-  <li><a href="#output-1" id="toc-output-1" class="nav-link" data-scroll-target="#output-1"><span class="header-section-number">10.2.5</span> Output</a></li>
-  <li><a href="#pitfalls-1" id="toc-pitfalls-1" class="nav-link" data-scroll-target="#pitfalls-1"><span class="header-section-number">10.2.6</span> Pitfalls</a></li>
+<li><a href="#when-to-use-it-1" id="toc-when-to-use-it-1" class="nav-link" data-scroll-target="#when-to-use-it-1"><span class="header-section-number">15.2.1</span> When to use it</a></li>
+  <li><a href="#when-not-to-use-it-1" id="toc-when-not-to-use-it-1" class="nav-link" data-scroll-target="#when-not-to-use-it-1"><span class="header-section-number">15.2.2</span> When not to use it</a></li>
+  <li><a href="#assumptions-1" id="toc-assumptions-1" class="nav-link" data-scroll-target="#assumptions-1"><span class="header-section-number">15.2.3</span> Assumptions</a></li>
+  <li><a href="#example-1" id="toc-example-1" class="nav-link" data-scroll-target="#example-1"><span class="header-section-number">15.2.4</span> Example</a></li>
+  <li><a href="#output-1" id="toc-output-1" class="nav-link" data-scroll-target="#output-1"><span class="header-section-number">15.2.5</span> Output</a></li>
+  <li><a href="#pitfalls-1" id="toc-pitfalls-1" class="nav-link" data-scroll-target="#pitfalls-1"><span class="header-section-number">15.2.6</span> Pitfalls</a></li>
   </ul>
 </li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">10.3</span> References</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">15.3</span> References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/07-continuous-treatment.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html">Estimators</a></li><li class="breadcrumb-item"><a href="../chapters/07-continuous-treatment.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-dynamic-did.html">Estimators</a></li><li class="breadcrumb-item"><a href="../chapters/07-continuous-treatment.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></a></li></ol></nav><div class="quarto-title">
 <h1 class="title">
-<span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span>
+<span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span>
 </h1>
 </div>
 
@@ -706,8 +748,8 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>Method paper</td>
-<td><span class="citation" data-cites="callaway2024continuous">Callaway et al. (<a href="02-quickstart.html#ref-callaway2024continuous" role="doc-biblioref">2024</a>)</span></td>
-<td><span class="citation" data-cites="dechaisemartin2024continuous"><span class="nocase">de Chaisemartin et al.</span> (<a href="02-quickstart.html#ref-dechaisemartin2024continuous" role="doc-biblioref">2024</a>)</span></td>
+<td><span class="citation" data-cites="callaway2024continuous">Callaway et al. (<a href="#ref-callaway2024continuous" role="doc-biblioref">2024</a>)</span></td>
+<td><span class="citation" data-cites="dechaisemartin2024continuous"><span class="nocase">de Chaisemartin et al.</span> (<a href="#ref-dechaisemartin2024continuous" role="doc-biblioref">2024</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>Reference package</td>
@@ -716,27 +758,27 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>A third option is <code>didgpu()</code> with <code>continuous = 1</code>, which applies the dynamic estimator of <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="02-quickstart.html#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span> to a continuous treatment and reports effects by time since the dose changed; see <a href="../chapters/03-dynamic-did.html">Dynamic DiD</a>.</p>
-<section id="doses-against-an-untreated-group-didgpu_cs_continuous" class="level2" data-number="10.1"><h2 data-number="10.1" class="anchored" data-anchor-id="doses-against-an-untreated-group-didgpu_cs_continuous">
-<span class="header-section-number">10.1</span> Doses against an untreated group: <code>didgpu_cs_continuous()</code>
+<p>A third option is <code>didgpu()</code>, which applies the dynamic estimator of <span class="citation" data-cites="dechaisemartin2024dynamic"><span class="nocase">de Chaisemartin and D’Haultfœuille</span> (<a href="#ref-dechaisemartin2024dynamic" role="doc-biblioref">2024</a>)</span> to a continuous treatment and reports effects by time since the dose changed; see <a href="../chapters/03-dynamic-did.html">Dynamic DiD</a>. It needs <code>continuous = 1</code> only when every unit starts with a different dose; when all units start untreated, plain <code>didgpu()</code> applies (<a href="../chapters/02b-choosing-estimator.html">Choosing an estimator</a> explains why).</p>
+<section id="doses-against-an-untreated-group-didgpu_cs_continuous" class="level2" data-number="15.1"><h2 data-number="15.1" class="anchored" data-anchor-id="doses-against-an-untreated-group-didgpu_cs_continuous">
+<span class="header-section-number">15.1</span> Doses against an untreated group: <code>didgpu_cs_continuous()</code>
 </h2>
-<p><span class="citation" data-cites="callaway2024continuous">Callaway et al. (<a href="02-quickstart.html#ref-callaway2024continuous" role="doc-biblioref">2024</a>)</span> define <span class="math inline">\(ATT(d)\)</span>, the average effect of dose <span class="math inline">\(d\)</span> among units that received dose <span class="math inline">\(d\)</span>, and its derivative <span class="math inline">\(ACRT(d)\)</span>, the average causal response to a marginal increase in the dose. With an untreated comparison group, <span class="math inline">\(ATT(d)\)</span> is identified by comparing the outcome change of units with dose <span class="math inline">\(d\)</span> to the outcome change of untreated units. <code>didgpu_cs_continuous()</code> fits the dose-response with a B-spline regression of the outcome change on the dose and differentiates the spline for <span class="math inline">\(ACRT(d)\)</span>.</p>
+<p><span class="citation" data-cites="callaway2024continuous">Callaway et al. (<a href="#ref-callaway2024continuous" role="doc-biblioref">2024</a>)</span> define <span class="math inline">\(ATT(d)\)</span>, the average effect of dose <span class="math inline">\(d\)</span> among units that received dose <span class="math inline">\(d\)</span>, and its derivative <span class="math inline">\(ACRT(d)\)</span>, the average causal response to a marginal increase in the dose. With an untreated comparison group, <span class="math inline">\(ATT(d)\)</span> is identified by comparing the outcome change of units with dose <span class="math inline">\(d\)</span> to the outcome change of untreated units. <code>didgpu_cs_continuous()</code> fits the dose-response with a B-spline regression of the outcome change on the dose and differentiates the spline for <span class="math inline">\(ACRT(d)\)</span>.</p>
 <p>It handles one treated cohort compared with never-treated units, and uses the cohort’s first treated period. On two periods its estimates are those of <code><a href="https://bcallaway11.github.io/contdid/reference/cont_did.html">contdid::cont_did()</a></code>.</p>
-<section id="when-to-use-it" class="level3" data-number="10.1.1"><h3 data-number="10.1.1" class="anchored" data-anchor-id="when-to-use-it">
-<span class="header-section-number">10.1.1</span> When to use it</h3>
+<section id="when-to-use-it" class="level3" data-number="15.1.1"><h3 data-number="15.1.1" class="anchored" data-anchor-id="when-to-use-it">
+<span class="header-section-number">15.1.1</span> When to use it</h3>
 <p>Some units receive a dose and the rest receive none, and you want the effect of each dose and how it changes with the dose.</p>
-</section><section id="when-not-to-use-it" class="level3" data-number="10.1.2"><h3 data-number="10.1.2" class="anchored" data-anchor-id="when-not-to-use-it">
-<span class="header-section-number">10.1.2</span> When not to use it</h3>
+</section><section id="when-not-to-use-it" class="level3" data-number="15.1.2"><h3 data-number="15.1.2" class="anchored" data-anchor-id="when-not-to-use-it">
+<span class="header-section-number">15.1.2</span> When not to use it</h3>
 <ul>
 <li>Every unit’s dose changes and none stays at zero: use <code>didgpu_did_continuous()</code> below.</li>
-<li>Several cohorts start treatment at different dates: only one treated cohort is supported. <code>didgpu()</code> with <code>continuous = 1</code> handles staggered timing.</li>
-</ul></section><section id="assumptions" class="level3" data-number="10.1.3"><h3 data-number="10.1.3" class="anchored" data-anchor-id="assumptions">
-<span class="header-section-number">10.1.3</span> Assumptions</h3>
+<li>Several cohorts start treatment at different dates: only one treated cohort is supported. <code>didgpu()</code> handles staggered timing, with <code>continuous = 1</code> only if every unit starts with a different dose.</li>
+</ul></section><section id="assumptions" class="level3" data-number="15.1.3"><h3 data-number="15.1.3" class="anchored" data-anchor-id="assumptions">
+<span class="header-section-number">15.1.3</span> Assumptions</h3>
 <ul>
 <li>Parallel trends: without treatment, units at every dose would have moved like the untreated units. This identifies <span class="math inline">\(ATT(d)\)</span>.</li>
-<li>Interpreting <span class="math inline">\(ACRT(d)\)</span>, or comparisons of <span class="math inline">\(ATT(d)\)</span> across doses, as causal needs “strong” parallel trends: units at each dose would have responded to other doses as the units that received those doses did <span class="citation" data-cites="callaway2024continuous">(<a href="02-quickstart.html#ref-callaway2024continuous" role="doc-biblioref">Callaway et al. 2024</a>)</span>.</li>
-</ul></section><section id="example" class="level3" data-number="10.1.4"><h3 data-number="10.1.4" class="anchored" data-anchor-id="example">
-<span class="header-section-number">10.1.4</span> Example</h3>
+<li>Interpreting <span class="math inline">\(ACRT(d)\)</span>, or comparisons of <span class="math inline">\(ATT(d)\)</span> across doses, as causal needs “strong” parallel trends: units at each dose would have responded to other doses as the units that received those doses did <span class="citation" data-cites="callaway2024continuous">(<a href="#ref-callaway2024continuous" role="doc-biblioref">Callaway et al. 2024</a>)</span>.</li>
+</ul></section><section id="example" class="level3" data-number="15.1.4"><h3 data-number="15.1.4" class="anchored" data-anchor-id="example">
+<span class="header-section-number">15.1.4</span> Example</h3>
 <p>1,000 units are observed in two periods. 600 receive a dose drawn uniformly between 0 and 1 in period 2; the rest are never treated. The effect of dose <span class="math inline">\(d\)</span> is <span class="math inline">\(2d^2\)</span>, so the true <span class="math inline">\(ATT(d)\)</span> is <span class="math inline">\(2d^2\)</span> and the true <span class="math inline">\(ACRT(d)\)</span> is <span class="math inline">\(4d\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">7</span><span class="op">)</span></span>
@@ -819,42 +861,42 @@ Dose-response:
 </table>
 </div>
 </div>
-</section><section id="output" class="level3" data-number="10.1.5"><h3 data-number="10.1.5" class="anchored" data-anchor-id="output">
-<span class="header-section-number">10.1.5</span> Output</h3>
+</section><section id="output" class="level3" data-number="15.1.5"><h3 data-number="15.1.5" class="anchored" data-anchor-id="output">
+<span class="header-section-number">15.1.5</span> Output</h3>
 <p>The printout gives the cohort and the number of treated and comparison units, then <span class="math inline">\(ATT(d)\)</span> and <span class="math inline">\(ACRT(d)\)</span> at each value of <code>dvals</code> with their bootstrap standard errors, and the overall averages. In this simulation, the largest error in <span class="math inline">\(ATT(d)\)</span> across the four doses is 0.050. The largest error in <span class="math inline">\(ACRT(d)\)</span>, a slope and so harder to estimate, is 0.103.</p>
 <p><code>degree</code> is the degree of the B-spline and <code>num_knots</code> the number of interior knots; the defaults (a cubic with no interior knots) are those of <code>contdid</code>. Standard errors come from a multiplier bootstrap over units with 200 draws by default; <code>bootstrap_reps = 0</code> skips it.</p>
-</section><section id="pitfalls" class="level3" data-number="10.1.6"><h3 data-number="10.1.6" class="anchored" data-anchor-id="pitfalls">
-<span class="header-section-number">10.1.6</span> Pitfalls</h3>
+</section><section id="pitfalls" class="level3" data-number="15.1.6"><h3 data-number="15.1.6" class="anchored" data-anchor-id="pitfalls">
+<span class="header-section-number">15.1.6</span> Pitfalls</h3>
 <ul>
 <li>
 <code>control_group</code> must be <code>"nevertreated"</code>; other values stop with an error.</li>
 <li>With more than one period after treatment, only the first treated period is used, while <code>contdid</code> averages over all of them, so the two differ.</li>
 <li>The dose-response is only as good as the spline. Check that <code>degree</code> and <code>num_knots</code> are flexible enough for your data.</li>
-</ul></section></section><section id="no-untreated-units-didgpu_did_continuous" class="level2" data-number="10.2"><h2 data-number="10.2" class="anchored" data-anchor-id="no-untreated-units-didgpu_did_continuous">
-<span class="header-section-number">10.2</span> No untreated units: <code>didgpu_did_continuous()</code>
+</ul></section></section><section id="no-untreated-units-didgpu_did_continuous" class="level2" data-number="15.2"><h2 data-number="15.2" class="anchored" data-anchor-id="no-untreated-units-didgpu_did_continuous">
+<span class="header-section-number">15.2</span> No untreated units: <code>didgpu_did_continuous()</code>
 </h2>
-<p>Some designs have no untreated group: every unit’s dose changes from one period to the next, as with prices, temperatures or tax rates. <span class="citation" data-cites="dechaisemartin2024continuous"><span class="nocase">de Chaisemartin et al.</span> (<a href="02-quickstart.html#ref-dechaisemartin2024continuous" role="doc-biblioref">2024</a>)</span> show that effects are still identified if some units’ doses change very little. These “quasi-stayers” play the role of the comparison group. <code>didgpu_did_continuous()</code> works with each unit’s change in outcome <span class="math inline">\(\Delta Y\)</span> and change in dose <span class="math inline">\(\Delta D\)</span> between the first and last period and estimates</p>
+<p>Some designs have no untreated group: every unit’s dose changes from one period to the next, as with prices, temperatures or tax rates. <span class="citation" data-cites="dechaisemartin2024continuous"><span class="nocase">de Chaisemartin et al.</span> (<a href="#ref-dechaisemartin2024continuous" role="doc-biblioref">2024</a>)</span> show that effects are still identified if some units’ doses change very little. These “quasi-stayers” play the role of the comparison group. <code>didgpu_did_continuous()</code> works with each unit’s change in outcome <span class="math inline">\(\Delta Y\)</span> and change in dose <span class="math inline">\(\Delta D\)</span> between the first and last period and estimates</p>
 <p><span class="math display">\[
 effect(d) = E[\Delta Y \mid \Delta D = d] - E[\Delta Y \mid \Delta D = 0],
 \]</span></p>
 <p>the effect of a dose change of <span class="math inline">\(d\)</span>, and its slope <span class="math inline">\(ACR(d)\)</span>, the average causal response.</p>
 <p><code>estimator = "parametric"</code> (the default) fits <span class="math inline">\(E[\Delta Y \mid \Delta D]\)</span> with a polynomial of degree <code>degree</code>. <code>estimator = "nonparametric"</code> uses a local-linear regression around each dose and is slower to converge. There is no R reference package for this estimator. didgpu’s implementation is checked by simulation, as below, and the nonparametric path is marked experimental.</p>
-<section id="when-to-use-it-1" class="level3" data-number="10.2.1"><h3 data-number="10.2.1" class="anchored" data-anchor-id="when-to-use-it-1">
-<span class="header-section-number">10.2.1</span> When to use it</h3>
+<section id="when-to-use-it-1" class="level3" data-number="15.2.1"><h3 data-number="15.2.1" class="anchored" data-anchor-id="when-to-use-it-1">
+<span class="header-section-number">15.2.1</span> When to use it</h3>
 <p>Every unit’s dose changes between the two periods, as with prices, temperatures or tax rates, but some units’ doses change very little.</p>
-</section><section id="when-not-to-use-it-1" class="level3" data-number="10.2.2"><h3 data-number="10.2.2" class="anchored" data-anchor-id="when-not-to-use-it-1">
-<span class="header-section-number">10.2.2</span> When not to use it</h3>
+</section><section id="when-not-to-use-it-1" class="level3" data-number="15.2.2"><h3 data-number="15.2.2" class="anchored" data-anchor-id="when-not-to-use-it-1">
+<span class="header-section-number">15.2.2</span> When not to use it</h3>
 <ul>
 <li>Some units receive no dose at all: use <code>didgpu_cs_continuous()</code> above.</li>
 <li>No unit’s dose change is close to zero: there are no quasi-stayers to compare with.</li>
-</ul></section><section id="assumptions-1" class="level3" data-number="10.2.3"><h3 data-number="10.2.3" class="anchored" data-anchor-id="assumptions-1">
-<span class="header-section-number">10.2.3</span> Assumptions</h3>
+</ul></section><section id="assumptions-1" class="level3" data-number="15.2.3"><h3 data-number="15.2.3" class="anchored" data-anchor-id="assumptions-1">
+<span class="header-section-number">15.2.3</span> Assumptions</h3>
 <ul>
 <li>Parallel trends: without the dose change, outcomes would have moved alike whatever the size of the change.</li>
 <li>Quasi-stayers exist: some units’ dose changes are close to zero.</li>
 <li>With <code>estimator = "parametric"</code>, the polynomial of degree <code>degree</code> describes <span class="math inline">\(E[\Delta Y \mid \Delta D]\)</span> well.</li>
-</ul></section><section id="example-1" class="level3" data-number="10.2.4"><h3 data-number="10.2.4" class="anchored" data-anchor-id="example-1">
-<span class="header-section-number">10.2.4</span> Example</h3>
+</ul></section><section id="example-1" class="level3" data-number="15.2.4"><h3 data-number="15.2.4" class="anchored" data-anchor-id="example-1">
+<span class="header-section-number">15.2.4</span> Example</h3>
 <p>800 units, two periods, every unit’s dose changes. The change in outcome is <span class="math inline">\(0.3 + 2\Delta D - 0.5\Delta D^2\)</span> plus noise, so <span class="math inline">\(effect(d) = 2d - 0.5d^2\)</span> and <span class="math inline">\(ACR(d) = 2 - d\)</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
@@ -932,18 +974,18 @@ effect(d) = E[\Delta Y \mid \Delta D = d] - E[\Delta Y \mid \Delta D = 0],
 </table>
 </div>
 </div>
-</section><section id="output-1" class="level3" data-number="10.2.5"><h3 data-number="10.2.5" class="anchored" data-anchor-id="output-1">
-<span class="header-section-number">10.2.5</span> Output</h3>
+</section><section id="output-1" class="level3" data-number="15.2.5"><h3 data-number="15.2.5" class="anchored" data-anchor-id="output-1">
+<span class="header-section-number">15.2.5</span> Output</h3>
 <p>The printout gives <span class="math inline">\(effect(d)\)</span> and <span class="math inline">\(ACR(d)\)</span> at each dose change in <code>dvals</code>, with their bootstrap standard errors, and the average causal response over all units. Here no estimate of <span class="math inline">\(effect(d)\)</span> or <span class="math inline">\(ACR(d)\)</span> is further than 0.032 from the true value.</p>
 <p><code>bandwidth</code> sets the kernel bandwidth of the nonparametric estimator. As with <code>didgpu_cs_continuous()</code>, standard errors come from 200 bootstrap draws by default.</p>
-</section><section id="pitfalls-1" class="level3" data-number="10.2.6"><h3 data-number="10.2.6" class="anchored" data-anchor-id="pitfalls-1">
-<span class="header-section-number">10.2.6</span> Pitfalls</h3>
+</section><section id="pitfalls-1" class="level3" data-number="15.2.6"><h3 data-number="15.2.6" class="anchored" data-anchor-id="pitfalls-1">
+<span class="header-section-number">15.2.6</span> Pitfalls</h3>
 <ul>
 <li>The nonparametric estimator is marked experimental, and there is no reference package to check it against.</li>
 <li>Only each unit’s first and last periods are used.</li>
 <li>The estimates rest on the units whose dose barely changed; if there are few of them, the comparison is noisy.</li>
-</ul></section></section><section id="references" class="level2" data-number="10.3"><h2 data-number="10.3" class="anchored" data-anchor-id="references">
-<span class="header-section-number">10.3</span> References</h2>
+</ul></section></section><section id="references" class="level2" data-number="15.3"><h2 data-number="15.3" class="anchored" data-anchor-id="references">
+<span class="header-section-number">15.3</span> References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-callaway2024continuous" class="csl-entry" role="listitem">
 Callaway, Brantly, Andrew Goodman-Bacon, and Pedro H. C. Sant’Anna. 2024. <em>Difference-in-Differences with a Continuous Treatment</em>. Working Paper No. 32117. National Bureau of Economic Research. <a href="https://doi.org/10.3386/w32117">https://doi.org/10.3386/w32117</a>.
@@ -1455,17 +1497,28 @@ Callaway, Brantly, Andrew Goodman-Bacon, and Pedro H. C. Sant’Anna. 2024. <em>
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
       <a href="../chapters/06-static-did.html" class="pagination-link" aria-label="Instantaneous effects: `didgpu_did_static()`">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/08-gpu-and-performance.html" class="pagination-link" aria-label="GPU and performance">
-        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/07-continuous-treatment.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
-
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/07-continuous-treatment.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>

@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<title>10&nbsp; From real data to an answer: minimum wages and teen employment – didgpu</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/03-dynamic-did.html" rel="next">
+<link href="../chapters/L4-event-study-plots.html" rel="prev">
+<link href="../assets/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3f243055657a58d4388027c255b55ba4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script><link rel="stylesheet" href="../assets/fonts/fonts.css">
+<meta property="og:title" content="10&nbsp; From real data to an answer: minimum wages and teen employment – didgpu">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
+<meta property="og:site_name" content="didgpu">
+<meta name="twitter:title" content="10&nbsp; From real data to an answer: minimum wages and teen employment – didgpu">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo light-content"><img src="../assets/logo.png" alt="didgpu logo" class="navbar-logo dark-content"></a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+<li class="nav-item">
+    <a class="nav-link active" href="../chapters/01-installation.html" aria-current="page"> 
+<span class="menu-text">Get Started</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-estimators" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Estimators</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-estimators">
+<li>
+    <a class="dropdown-item" href="../chapters/02b-choosing-estimator.html">
+ <span class="dropdown-text">Choosing an estimator</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/03-dynamic-did.html">
+ <span class="dropdown-text">Dynamic DiD: didgpu()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/04-callaway-santanna.html">
+ <span class="dropdown-text">Callaway-Sant’Anna: didgpu_cs()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/05-fect-ifect-mc.html">
+ <span class="dropdown-text">Counterfactual estimators: didgpu_fect()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/06-static-did.html">
+ <span class="dropdown-text">Instantaneous effects: didgpu_did_static()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/07-continuous-treatment.html">
+ <span class="dropdown-text">Continuous treatments</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item">
+    <a class="nav-link" href="../reference/index.html"> 
+<span class="menu-text">Reference</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/13-faq.html"> 
+<span class="menu-text">FAQ</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/14-changelog.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/JoshuaAmmons/didgpu" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/L1-four-numbers.html">Learn DiD</a></li><li class="breadcrumb-item"><a href="../chapters/L5-minimum-wage-data.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">didgpu</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Getting Started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Installation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-quickstart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Quick start</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02a-key-terms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Key terms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02b-choosing-estimator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Choosing an estimator</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Learn DiD</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estimators</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Advanced</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data"><span class="header-section-number">10.1</span> The data</a></li>
+  <li>
+<a href="#fit-the-model" id="toc-fit-the-model" class="nav-link" data-scroll-target="#fit-the-model"><span class="header-section-number">10.2</span> Fit the model</a>
+  <ul class="collapse">
+<li><a href="#reading-one-row" id="toc-reading-one-row" class="nav-link" data-scroll-target="#reading-one-row"><span class="header-section-number">10.2.1</span> Reading one row</a></li>
+  <li><a href="#rows-before-the-increase" id="toc-rows-before-the-increase" class="nav-link" data-scroll-target="#rows-before-the-increase"><span class="header-section-number">10.2.2</span> Rows before the increase</a></li>
+  </ul>
+</li>
+  <li><a href="#one-number-per-year-since-the-increase" id="toc-one-number-per-year-since-the-increase" class="nav-link" data-scroll-target="#one-number-per-year-since-the-increase"><span class="header-section-number">10.3</span> One number per year since the increase</a></li>
+  <li><a href="#are-the-placebos-together-consistent-with-zero" id="toc-are-the-placebos-together-consistent-with-zero" class="nav-link" data-scroll-target="#are-the-placebos-together-consistent-with-zero"><span class="header-section-number">10.4</span> Are the placebos, together, consistent with zero?</a></li>
+  <li><a href="#one-overall-number-and-how-it-is-averaged" id="toc-one-overall-number-and-how-it-is-averaged" class="nav-link" data-scroll-target="#one-overall-number-and-how-it-is-averaged"><span class="header-section-number">10.5</span> One overall number, and how it is averaged</a></li>
+  <li><a href="#checking-against-did" id="toc-checking-against-did" class="nav-link" data-scroll-target="#checking-against-did"><span class="header-section-number">10.6</span> Checking against <code>did</code></a></li>
+  <li><a href="#what-could-make-this-wrong" id="toc-what-could-make-this-wrong" class="nav-link" data-scroll-target="#what-could-make-this-wrong"><span class="header-section-number">10.7</span> What could make this wrong</a></li>
+  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice"><span class="header-section-number">10.8</span> Practice</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">10.9</span> References</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/L5-minimum-wage-data.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/L1-four-numbers.html">Learn DiD</a></li><li class="breadcrumb-item"><a href="../chapters/L5-minimum-wage-data.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title">
+<span class="chapter-number">10</span>&nbsp; <span class="chapter-title">From real data to an answer: minimum wages and teen employment</span>
+</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><p><em>I have real data now: hundreds of counties, some where the minimum wage rose, in different years, and some where it did not. What do I actually run, and what can the answer tell me?</em> This page works through one data set from start to finish with <code>didgpu_cs()</code>, the estimator of <span class="citation" data-cites="callaway2021difference">Callaway and Sant’Anna (<a href="#ref-callaway2021difference" role="doc-biblioref">2021</a>)</span>. It compares every estimate and standard error with <code>did</code>, the package written by the method’s authors. A match shows that the two packages give the same numbers. It does not show that both are right: some of didgpu’s code is adapted from packages that <code>did</code> also uses, so the two could share a mistake. The <a href="../chapters/12a-verification.html">agreement page</a> explains what agreement does and does not show. Nor can any comparison show that the minimum wage caused what we find; that rests on assumptions, which the last section takes up. Unlike the earlier pages, these numbers are real.</p>
+<section id="the-data" class="level2" data-number="10.1"><h2 data-number="10.1" class="anchored" data-anchor-id="the-data">
+<span class="header-section-number">10.1</span> The data</h2>
+<p>The <code>did</code> package comes with a data set called <code>mpdta</code>, a subset of the data <span class="citation" data-cites="callaway2021difference">Callaway and Sant’Anna (<a href="#ref-callaway2021difference" role="doc-biblioref">2021</a>)</span> used: employment of teenagers in US counties, in some of which the minimum wage rose during the period.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">mpdta</span>, package <span class="op">=</span> <span class="st">"did"</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">mpdta</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"countyreal"</span>, <span class="st">"year"</span>, <span class="st">"lemp"</span>, <span class="st">"first.treat"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>             row.names <span class="op">=</span> <span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: right;">countyreal</th>
+<th style="text-align: right;">year</th>
+<th style="text-align: right;">lemp</th>
+<th style="text-align: right;">first.treat</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">8001</td>
+<td style="text-align: right;">2003</td>
+<td style="text-align: right;">8.461</td>
+<td style="text-align: right;">2007</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8001</td>
+<td style="text-align: right;">2004</td>
+<td style="text-align: right;">8.337</td>
+<td style="text-align: right;">2007</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8001</td>
+<td style="text-align: right;">2005</td>
+<td style="text-align: right;">8.340</td>
+<td style="text-align: right;">2007</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8001</td>
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">8.378</td>
+<td style="text-align: right;">2007</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8001</td>
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">8.487</td>
+<td style="text-align: right;">2007</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8019</td>
+<td style="text-align: right;">2003</td>
+<td style="text-align: right;">4.997</td>
+<td style="text-align: right;">2007</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Each row is one county in one year, from 2003 to 2007:</p>
+<ul>
+<li>
+<code>countyreal</code> identifies the county.</li>
+<li>
+<code>lemp</code> is the <em>natural log</em> of teen employment in the county. A difference in logs is close to a proportional change: a difference of 0.05 is about 5%.</li>
+<li>
+<code>first.treat</code> is the year the state containing the county raised its minimum wage, or 0 if it did not in these years.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>first <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">groups</span><span class="op">)</span> <span class="op">==</span> <span class="st">"0"</span>, <span class="st">"Never"</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">groups</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                        n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="va">groups</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Minimum wage first rose in"</span>, <span class="st">"Counties"</span><span class="op">)</span>, align <span class="op">=</span> <span class="st">"lr"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Minimum wage first rose in</th>
+<th style="text-align: right;">Counties</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Never</td>
+<td style="text-align: right;">309</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2004</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2006</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2007</td>
+<td style="text-align: right;">131</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>There are 500 counties. In 309 of them the minimum wage did not rise in these years; the rest start in one of 3 years. Counties that start in the same year form a <em>group</em>, and the method estimates a separate effect for each group in each year.</p>
+</section><section id="fit-the-model" class="level2" data-number="10.2"><h2 data-number="10.2" class="anchored" data-anchor-id="fit-the-model">
+<span class="header-section-number">10.2</span> Fit the model</h2>
+<p><code>didgpu_cs()</code> needs a treatment column that is 1 in the years a county has the higher minimum wage and 0 otherwise, so we build it from <code>first.treat</code>:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mpdta</span><span class="op">$</span><span class="va">D</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">mpdta</span><span class="op">$</span><span class="va">first.treat</span> <span class="op">&gt;</span> <span class="fl">0</span> <span class="op">&amp;</span> <span class="va">mpdta</span><span class="op">$</span><span class="va">year</span> <span class="op">&gt;=</span> <span class="va">mpdta</span><span class="op">$</span><span class="va">first.treat</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">didgpu_cs</span><span class="op">(</span><span class="va">mpdta</span>, outcome <span class="op">=</span> <span class="st">"lemp"</span>, group <span class="op">=</span> <span class="st">"countyreal"</span>, time <span class="op">=</span> <span class="st">"year"</span>,</span>
+<span>                 treatment <span class="op">=</span> <span class="st">"D"</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">gt</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="va">att_gt</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>g <span class="op">=</span> <span class="va">gt</span><span class="op">$</span><span class="va">g</span>, t <span class="op">=</span> <span class="va">gt</span><span class="op">$</span><span class="va">t</span>, att <span class="op">=</span> <span class="fu">f3</span><span class="op">(</span><span class="va">gt</span><span class="op">$</span><span class="va">att</span><span class="op">)</span>, se <span class="op">=</span> <span class="fu">f3</span><span class="op">(</span><span class="va">gt</span><span class="op">$</span><span class="va">se</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Group (first year)"</span>, <span class="st">"Year"</span>, <span class="st">"Estimate"</span>, <span class="st">"Standard error"</span><span class="op">)</span>,</span>
+<span>             align <span class="op">=</span> <span class="st">"rrrr"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: right;">Group (first year)</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Standard error</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2004</td>
+<td style="text-align: right;">2004</td>
+<td style="text-align: right;">-0.011</td>
+<td style="text-align: right;">0.023</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2004</td>
+<td style="text-align: right;">2005</td>
+<td style="text-align: right;">-0.070</td>
+<td style="text-align: right;">0.031</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2004</td>
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">-0.137</td>
+<td style="text-align: right;">0.036</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2004</td>
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">-0.101</td>
+<td style="text-align: right;">0.034</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">2004</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.023</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">2005</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">0.020</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">0.018</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">-0.041</td>
+<td style="text-align: right;">0.020</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">2004</td>
+<td style="text-align: right;">0.031</td>
+<td style="text-align: right;">0.015</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">2005</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">0.016</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">-0.031</td>
+<td style="text-align: right;">0.018</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">-0.026</td>
+<td style="text-align: right;">0.017</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Each row is one <em>group-time effect</em>, written <span class="math inline">\(ATT(g, t)\)</span>: the average effect in year <span class="math inline">\(t\)</span> for the counties whose minimum wage first rose in year <span class="math inline">\(g\)</span>. <span class="math inline">\(ATT\)</span> stands for <em>average treatment effect on the treated</em>, the effect among the counties where it rose. Each county is compared with counties where the minimum wage never rose. The <em>standard error</em> measures how much an estimate would vary from one sample of counties to another; a 95% confidence interval runs about 1.96 standard errors either side of the estimate.</p>
+<section id="reading-one-row" class="level3" data-number="10.2.1"><h3 data-number="10.2.1" class="anchored" data-anchor-id="reading-one-row">
+<span class="header-section-number">10.2.1</span> Reading one row</h3>
+<p>For the counties whose minimum wage rose in 2004, the estimate for 2007 is -0.101. Three years after the increase, teen employment there was about 9.6% lower than it would have been had it moved like employment in counties where the minimum wage did not rise. The standard error is 0.034, so the 95% confidence interval runs from -0.168 to -0.033.</p>
+</section><section id="rows-before-the-increase" class="level3" data-number="10.2.2"><h3 data-number="10.2.2" class="anchored" data-anchor-id="rows-before-the-increase">
+<span class="header-section-number">10.2.2</span> Rows before the increase</h3>
+<p>Rows with <span class="math inline">\(t\)</span> before <span class="math inline">\(g\)</span> are placebos, as on <a href="../chapters/L4-event-study-plots.html">the event-study page</a>. By default, <code>didgpu_cs()</code> and <code>did</code> use a <em>varying base period</em>: before the increase, each row compares year <span class="math inline">\(t\)</span> with the year just before it, so it measures one year’s change. That is not how the plots on the event-study page work, where every dot is measured from one reference period. The next section shows both.</p>
+</section></section><section id="one-number-per-year-since-the-increase" class="level2" data-number="10.3"><h2 data-number="10.3" class="anchored" data-anchor-id="one-number-per-year-since-the-increase">
+<span class="header-section-number">10.3</span> One number per year since the increase</h2>
+<p>Averaging the group-time effects by the number of years since a county’s increase gives an event study. With the default varying base period:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ev</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="va">aggregation</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>e <span class="op">=</span> <span class="va">ev</span><span class="op">$</span><span class="va">event_time</span>, est <span class="op">=</span> <span class="fu">f3</span><span class="op">(</span><span class="va">ev</span><span class="op">$</span><span class="va">estimate</span><span class="op">)</span>, se <span class="op">=</span> <span class="fu">f3</span><span class="op">(</span><span class="va">ev</span><span class="op">$</span><span class="va">se</span><span class="op">)</span>,</span>
+<span>                        ci <span class="op">=</span> <span class="fu">ci</span><span class="op">(</span><span class="va">ev</span><span class="op">$</span><span class="va">estimate</span>, <span class="va">ev</span><span class="op">$</span><span class="va">se</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Years since the increase"</span>, <span class="st">"Estimate"</span>, <span class="st">"Standard error"</span>,</span>
+<span>                           <span class="st">"95% confidence interval"</span><span class="op">)</span>, align <span class="op">=</span> <span class="st">"rrrr"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 12%">
+<col style="width: 20%">
+<col style="width: 32%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: right;">Years since the increase</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Standard error</th>
+<th style="text-align: right;">95% confidence interval</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">-3</td>
+<td style="text-align: right;">0.031</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.001 to 0.060</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">-2</td>
+<td style="text-align: right;">-0.001</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">-0.027 to 0.025</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">-1</td>
+<td style="text-align: right;">-0.024</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">-0.052 to 0.003</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-0.020</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">-0.043 to 0.003</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">-0.051</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">-0.084 to -0.018</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-0.137</td>
+<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">-0.209 to -0.066</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-0.101</td>
+<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">-0.168 to -0.033</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Here the three rows before the increase are one-year changes: 0.031, then -0.001, then -0.024. They fall steadily, and the first interval, three years before the increase, excludes zero.</p>
+<p>To read the event study the way the <a href="../chapters/L4-event-study-plots.html">event-study page</a> taught, set <code>base_period = "universal"</code>. Every estimate is then measured from one reference period, the year before the increase, which is fixed at zero:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_u</span> <span class="op">&lt;-</span> <span class="fu">didgpu_cs</span><span class="op">(</span><span class="va">mpdta</span>, <span class="st">"lemp"</span>, <span class="st">"countyreal"</span>, <span class="st">"year"</span>, <span class="st">"D"</span>,</span>
+<span>                   base_period <span class="op">=</span> <span class="st">"universal"</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">evu</span> <span class="op">&lt;-</span> <span class="va">fit_u</span><span class="op">$</span><span class="va">aggregation</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>e <span class="op">=</span> <span class="va">evu</span><span class="op">$</span><span class="va">event_time</span>, est <span class="op">=</span> <span class="fu">f3</span><span class="op">(</span><span class="va">evu</span><span class="op">$</span><span class="va">estimate</span><span class="op">)</span>,</span>
+<span>                        se <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">evu</span><span class="op">$</span><span class="va">se</span><span class="op">)</span>, <span class="st">""</span>, <span class="fu">f3</span><span class="op">(</span><span class="va">evu</span><span class="op">$</span><span class="va">se</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                        ci <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">evu</span><span class="op">$</span><span class="va">se</span><span class="op">)</span>, <span class="st">"reference, fixed at 0"</span>, <span class="fu">ci</span><span class="op">(</span><span class="va">evu</span><span class="op">$</span><span class="va">estimate</span>, <span class="va">evu</span><span class="op">$</span><span class="va">se</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Years since the increase"</span>, <span class="st">"Estimate"</span>, <span class="st">"Standard error"</span>,</span>
+<span>                           <span class="st">"95% confidence interval"</span><span class="op">)</span>, align <span class="op">=</span> <span class="st">"rrrr"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 12%">
+<col style="width: 20%">
+<col style="width: 32%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: right;">Years since the increase</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Standard error</th>
+<th style="text-align: right;">95% confidence interval</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">-4</td>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">-0.045 to 0.051</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">-3</td>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">0.018</td>
+<td style="text-align: right;">-0.010 to 0.061</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">-2</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">-0.003 to 0.052</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">-1</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">reference, fixed at 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-0.020</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">-0.043 to 0.003</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">-0.051</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">-0.084 to -0.018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-0.137</td>
+<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">-0.209 to -0.066</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-0.101</td>
+<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">-0.168 to -0.033</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The estimates after the increase are the same in both tables, because both settings measure them from the year before the increase. Only the placebos change. With the universal base period they are levels relative to the year before the increase: 0.003 four years before, 0.025 three years before, 0.024 two years before, and none of their intervals excludes zero. These are not new results but the same data added up differently: a level two years out is roughly the sum of the one-year changes in between, with the signs turned around.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ref_u</span> <span class="op">&lt;-</span> <span class="fu">did</span><span class="fu">::</span><span class="fu"><a href="https://bcallaway11.github.io/did/reference/att_gt.html">att_gt</a></span><span class="op">(</span>yname <span class="op">=</span> <span class="st">"lemp"</span>, tname <span class="op">=</span> <span class="st">"year"</span>, idname <span class="op">=</span> <span class="st">"countyreal"</span>,</span>
+<span>                     gname <span class="op">=</span> <span class="st">"first.treat"</span>, data <span class="op">=</span> <span class="va">mpdta</span>, est_method <span class="op">=</span> <span class="st">"dr"</span>,</span>
+<span>                     base_period <span class="op">=</span> <span class="st">"universal"</span>, bstrap <span class="op">=</span> <span class="cn">FALSE</span>, cband <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">ref_u_ev</span> <span class="op">&lt;-</span> <span class="fu">did</span><span class="fu">::</span><span class="fu"><a href="https://bcallaway11.github.io/did/reference/aggte.html">aggte</a></span><span class="op">(</span><span class="va">ref_u</span>, type <span class="op">=</span> <span class="st">"dynamic"</span>, bstrap <span class="op">=</span> <span class="cn">FALSE</span>, cband <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="va">evu</span></span>
+<span><span class="va">pd</span><span class="op">$</span><span class="va">low</span>  <span class="op">&lt;-</span> <span class="va">pd</span><span class="op">$</span><span class="va">estimate</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span> <span class="op">*</span> <span class="va">pd</span><span class="op">$</span><span class="va">se</span></span>
+<span><span class="va">pd</span><span class="op">$</span><span class="va">high</span> <span class="op">&lt;-</span> <span class="va">pd</span><span class="op">$</span><span class="va">estimate</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span> <span class="op">*</span> <span class="va">pd</span><span class="op">$</span><span class="va">se</span></span>
+<span><span class="va">pd</span><span class="op">$</span><span class="va">when</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">pd</span><span class="op">$</span><span class="va">event_time</span> <span class="op">&lt;</span> <span class="op">-</span><span class="fl">1</span>, <span class="st">"before the increase"</span>,</span>
+<span>                  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">pd</span><span class="op">$</span><span class="va">event_time</span> <span class="op">==</span> <span class="op">-</span><span class="fl">1</span>, <span class="st">"reference year, fixed at 0"</span>, <span class="st">"after the increase"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"before the increase"</span>, <span class="st">"reference year, fixed at 0"</span>, <span class="st">"after the increase"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">pd</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">event_time</span>, <span class="va">estimate</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_hline</span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"#8c959f"</span>, linewidth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_vline</span><span class="op">(</span>xintercept <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span>, colour <span class="op">=</span> <span class="st">"#8c959f"</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, linewidth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_pointrange</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">low</span>, ymax <span class="op">=</span> <span class="va">high</span>, colour <span class="op">=</span> <span class="va">when</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">0.35</span>,</span>
+<span>                  linewidth <span class="op">=</span> <span class="fl">0.7</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>event_time <span class="op">=</span> <span class="va">ref_u_ev</span><span class="op">$</span><span class="va">egt</span>, estimate <span class="op">=</span> <span class="va">ref_u_ev</span><span class="op">$</span><span class="va">att.egt</span><span class="op">)</span>,</span>
+<span>             shape <span class="op">=</span> <span class="fl">4</span>, size <span class="op">=</span> <span class="fl">3</span>, colour <span class="op">=</span> <span class="st">"#b35c00"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">scale_colour_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"before the increase"</span> <span class="op">=</span> <span class="st">"#59636e"</span>,</span>
+<span>                                 <span class="st">"reference year, fixed at 0"</span> <span class="op">=</span> <span class="st">"#1f2328"</span>,</span>
+<span>                                 <span class="st">"after the increase"</span> <span class="op">=</span> <span class="st">"#0a6b72"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">scale_x_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="va">evu</span><span class="op">$</span><span class="va">event_time</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Years since the minimum wage rose"</span>,</span>
+<span>       y <span class="op">=</span> <span class="st">"Effect on log teen employment"</span>, colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">theme</span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-mpdta" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Event-study plot of the effect of minimum wage increases on the log of teen employment, by years since the increase from -4 to 3, measured from the year before the increase, with 95% confidence intervals. Estimates: -4: 0.003; -3: 0.025; -2: 0.024; -1: 0.000; 0: -0.020; 1: -0.051; 2: -0.137; 3: -0.101. did's estimates are drawn as crosses on top of them.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-mpdta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="L5-minimum-wage-data_files/figure-html/fig-mpdta-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;10.1: Measured from the year before the increase (the universal base period), the estimates before it are between 0.003 and 0.025 and every interval contains zero. From the year of the increase on, all are negative, the largest -0.137 in logs, about 13% fewer teen jobs, 2 years after. Orange crosses show did’s estimates, which coincide with didgpu_cs()’s."><img src="L5-minimum-wage-data_files/figure-html/fig-mpdta-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Event-study plot of the effect of minimum wage increases on the log of teen employment, by years since the increase from -4 to 3, measured from the year before the increase, with 95% confidence intervals. Estimates: -4: 0.003; -3: 0.025; -2: 0.024; -1: 0.000; 0: -0.020; 1: -0.051; 2: -0.137; 3: -0.101. did's estimates are drawn as crosses on top of them."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mpdta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: Measured from the year before the increase (the universal base period), the estimates before it are between 0.003 and 0.025 and every interval contains zero. From the year of the increase on, all are negative, the largest -0.137 in logs, about 13% fewer teen jobs, 2 years after. Orange crosses show did’s estimates, which coincide with didgpu_cs()’s.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="are-the-placebos-together-consistent-with-zero" class="level2" data-number="10.4"><h2 data-number="10.4" class="anchored" data-anchor-id="are-the-placebos-together-consistent-with-zero">
+<span class="header-section-number">10.4</span> Are the placebos, together, consistent with zero?</h2>
+<p>Each 95% interval is built for one estimate. With several placebos, one of them can exclude zero by chance even when parallel trends holds, as the <a href="../chapters/L4-event-study-plots.html">event-study page</a> showed. A <em>joint pre-test</em> asks whether all the pre-increase group-time effects together are consistent with zero. <code>did</code> reports one:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ref</span> <span class="op">&lt;-</span> <span class="fu">did</span><span class="fu">::</span><span class="fu"><a href="https://bcallaway11.github.io/did/reference/att_gt.html">att_gt</a></span><span class="op">(</span>yname <span class="op">=</span> <span class="st">"lemp"</span>, tname <span class="op">=</span> <span class="st">"year"</span>, idname <span class="op">=</span> <span class="st">"countyreal"</span>,</span>
+<span>                   gname <span class="op">=</span> <span class="st">"first.treat"</span>, data <span class="op">=</span> <span class="va">mpdta</span>, est_method <span class="op">=</span> <span class="st">"dr"</span>,</span>
+<span>                   bstrap <span class="op">=</span> <span class="cn">FALSE</span>, cband <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">pretest</span> <span class="op">&lt;-</span> <span class="va">ref</span><span class="op">$</span><span class="va">Wpval</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Its p-value is 0.168, so at the 5% level the test does not reject that the pre-increase effects are all zero. As on the event-study page, not rejecting is reassurance, not proof: with only a few years before the increase, the test may miss a modest trend.</p>
+</section><section id="one-overall-number-and-how-it-is-averaged" class="level2" data-number="10.5"><h2 data-number="10.5" class="anchored" data-anchor-id="one-overall-number-and-how-it-is-averaged">
+<span class="header-section-number">10.5</span> One overall number, and how it is averaged</h2>
+<p><code>didgpu_cs_aggregate(fit, "overall")</code> averages all the group-time effects after an increase, weighting each one by the number of counties in its group. This is what <code>did</code> calls the <code>"simple"</code> aggregation.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">overall</span> <span class="op">&lt;-</span> <span class="fu">didgpu_cs_aggregate</span><span class="op">(</span><span class="va">fit</span>, <span class="st">"overall"</span><span class="op">)</span><span class="op">$</span><span class="va">aggregation</span></span>
+<span><span class="va">ref_simple</span>  <span class="op">&lt;-</span> <span class="fu">did</span><span class="fu">::</span><span class="fu"><a href="https://bcallaway11.github.io/did/reference/aggte.html">aggte</a></span><span class="op">(</span><span class="va">ref</span>, type <span class="op">=</span> <span class="st">"simple"</span>, bstrap <span class="op">=</span> <span class="cn">FALSE</span>, cband <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">ref_dynamic</span> <span class="op">&lt;-</span> <span class="fu">did</span><span class="fu">::</span><span class="fu"><a href="https://bcallaway11.github.io/did/reference/aggte.html">aggte</a></span><span class="op">(</span><span class="va">ref</span>, type <span class="op">=</span> <span class="st">"dynamic"</span>, bstrap <span class="op">=</span> <span class="cn">FALSE</span>, cband <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">pct_all</span> <span class="op">&lt;-</span> <span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">overall</span><span class="op">$</span><span class="va">estimate</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  what <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"didgpu_cs(), overall"</span>, <span class="st">"did, simple"</span>, <span class="st">"did, average of the event-study estimates"</span><span class="op">)</span>,</span>
+<span>  est <span class="op">=</span> <span class="fu">f3</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">overall</span><span class="op">$</span><span class="va">estimate</span>, <span class="va">ref_simple</span><span class="op">$</span><span class="va">overall.att</span>, <span class="va">ref_dynamic</span><span class="op">$</span><span class="va">overall.att</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  se <span class="op">=</span> <span class="fu">f3</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">overall</span><span class="op">$</span><span class="va">se</span>, <span class="va">ref_simple</span><span class="op">$</span><span class="va">overall.se</span>, <span class="va">ref_dynamic</span><span class="op">$</span><span class="va">overall.se</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Average"</span>, <span class="st">"Estimate"</span>, <span class="st">"Standard error"</span><span class="op">)</span>, align <span class="op">=</span> <span class="st">"lrr"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Average</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Standard error</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">didgpu_cs(), overall</td>
+<td style="text-align: right;">-0.040</td>
+<td style="text-align: right;">0.012</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">did, simple</td>
+<td style="text-align: right;">-0.040</td>
+<td style="text-align: right;">0.012</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">did, average of the event-study estimates</td>
+<td style="text-align: right;">-0.077</td>
+<td style="text-align: right;">0.020</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>On average over the years after an increase, teen employment was about 3.9% lower (-0.040 in logs, 95% interval -0.064 to -0.016).</p>
+<p><code>did</code> also reports a different overall number with its event study, -0.077. That one gives each year since the increase the same weight, whether one group or three contribute to it. The years furthest from the increase rest only on the counties that raised their minimum wage in 2004, whose estimates are the largest in size, so this average is more negative. Both are correct; they answer different questions, so say which one you report.</p>
+</section><section id="checking-against-did" class="level2" data-number="10.6"><h2 data-number="10.6" class="anchored" data-anchor-id="checking-against-did">
+<span class="header-section-number">10.6</span> Checking against <code>did</code>
+</h2>
+<p><code>did</code>’s default standard errors come from a bootstrap, which repeats the estimate on many random resamples of the counties, so they change slightly from run to run. It is switched off here so that both packages compute the standard errors the same way.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ref_ev</span> <span class="op">&lt;-</span> <span class="fu">did</span><span class="fu">::</span><span class="fu"><a href="https://bcallaway11.github.io/did/reference/aggte.html">aggte</a></span><span class="op">(</span><span class="va">ref</span>, type <span class="op">=</span> <span class="st">"dynamic"</span>, bstrap <span class="op">=</span> <span class="cn">FALSE</span>, cband <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">gap</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">a</span> <span class="op">-</span> <span class="va">b</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">m</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">ref</span><span class="op">$</span><span class="va">group</span>, <span class="va">ref</span><span class="op">$</span><span class="va">t</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">gt</span><span class="op">$</span><span class="va">g</span>, <span class="va">gt</span><span class="op">$</span><span class="va">t</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">me</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="va">ref_ev</span><span class="op">$</span><span class="va">egt</span>, <span class="va">ev</span><span class="op">$</span><span class="va">event_time</span><span class="op">)</span></span>
+<span><span class="va">gtu</span> <span class="op">&lt;-</span> <span class="va">fit_u</span><span class="op">$</span><span class="va">att_gt</span></span>
+<span><span class="va">mu</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">ref_u</span><span class="op">$</span><span class="va">group</span>, <span class="va">ref_u</span><span class="op">$</span><span class="va">t</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">gtu</span><span class="op">$</span><span class="va">g</span>, <span class="va">gtu</span><span class="op">$</span><span class="va">t</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">meu</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="va">ref_u_ev</span><span class="op">$</span><span class="va">egt</span>, <span class="va">evu</span><span class="op">$</span><span class="va">event_time</span><span class="op">)</span></span>
+<span><span class="va">diffs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>  <span class="fu">gap</span><span class="op">(</span><span class="va">gt</span><span class="op">$</span><span class="va">att</span><span class="op">[</span><span class="va">m</span><span class="op">]</span>, <span class="va">ref</span><span class="op">$</span><span class="va">att</span><span class="op">)</span>, <span class="fu">gap</span><span class="op">(</span><span class="va">gt</span><span class="op">$</span><span class="va">se</span><span class="op">[</span><span class="va">m</span><span class="op">]</span>, <span class="va">ref</span><span class="op">$</span><span class="va">se</span><span class="op">)</span>,</span>
+<span>  <span class="fu">gap</span><span class="op">(</span><span class="va">ev</span><span class="op">$</span><span class="va">estimate</span><span class="op">[</span><span class="va">me</span><span class="op">]</span>, <span class="va">ref_ev</span><span class="op">$</span><span class="va">att.egt</span><span class="op">)</span>, <span class="fu">gap</span><span class="op">(</span><span class="va">ev</span><span class="op">$</span><span class="va">se</span><span class="op">[</span><span class="va">me</span><span class="op">]</span>, <span class="va">ref_ev</span><span class="op">$</span><span class="va">se.egt</span><span class="op">)</span>,</span>
+<span>  <span class="fu">gap</span><span class="op">(</span><span class="va">gtu</span><span class="op">$</span><span class="va">att</span><span class="op">[</span><span class="va">mu</span><span class="op">]</span>, <span class="va">ref_u</span><span class="op">$</span><span class="va">att</span><span class="op">)</span>, <span class="fu">gap</span><span class="op">(</span><span class="va">gtu</span><span class="op">$</span><span class="va">se</span><span class="op">[</span><span class="va">mu</span><span class="op">]</span>, <span class="va">ref_u</span><span class="op">$</span><span class="va">se</span><span class="op">)</span>,</span>
+<span>  <span class="fu">gap</span><span class="op">(</span><span class="va">evu</span><span class="op">$</span><span class="va">estimate</span><span class="op">[</span><span class="va">meu</span><span class="op">]</span>, <span class="va">ref_u_ev</span><span class="op">$</span><span class="va">att.egt</span><span class="op">)</span>, <span class="fu">gap</span><span class="op">(</span><span class="va">evu</span><span class="op">$</span><span class="va">se</span><span class="op">[</span><span class="va">meu</span><span class="op">]</span>, <span class="va">ref_u_ev</span><span class="op">$</span><span class="va">se.egt</span><span class="op">)</span>,</span>
+<span>  <span class="fu">gap</span><span class="op">(</span><span class="va">overall</span><span class="op">$</span><span class="va">estimate</span>, <span class="va">ref_simple</span><span class="op">$</span><span class="va">overall.att</span><span class="op">)</span>, <span class="fu">gap</span><span class="op">(</span><span class="va">overall</span><span class="op">$</span><span class="va">se</span>, <span class="va">ref_simple</span><span class="op">$</span><span class="va">overall.se</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  what <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Group-time estimates"</span>, <span class="st">"Group-time standard errors"</span>,</span>
+<span>           <span class="st">"Event-study estimates"</span>, <span class="st">"Event-study standard errors"</span>,</span>
+<span>           <span class="st">"Group-time estimates, universal base period"</span>, <span class="st">"Group-time standard errors, universal"</span>,</span>
+<span>           <span class="st">"Event-study estimates, universal"</span>, <span class="st">"Event-study standard errors, universal"</span>,</span>
+<span>           <span class="st">"Overall estimate"</span>, <span class="st">"Overall standard error"</span><span class="op">)</span>,</span>
+<span>  d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">signif</a></span><span class="op">(</span><span class="va">diffs</span>, <span class="fl">2</span><span class="op">)</span>, scientific <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Compared"</span>, <span class="st">"Largest difference"</span><span class="op">)</span>, align <span class="op">=</span> <span class="st">"lr"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">Compared</th>
+<th style="text-align: right;">Largest difference</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Group-time estimates</td>
+<td style="text-align: right;">9.7e-16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Group-time standard errors</td>
+<td style="text-align: right;">1.5e-16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Event-study estimates</td>
+<td style="text-align: right;">9.7e-16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Event-study standard errors</td>
+<td style="text-align: right;">1.6e-16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Group-time estimates, universal base period</td>
+<td style="text-align: right;">9.7e-16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Group-time standard errors, universal</td>
+<td style="text-align: right;">2.0e-16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Event-study estimates, universal</td>
+<td style="text-align: right;">9.7e-16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Event-study standard errors, universal</td>
+<td style="text-align: right;">1.6e-16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Overall estimate</td>
+<td style="text-align: right;">2.9e-16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Overall standard error</td>
+<td style="text-align: right;">1.9e-17</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The largest difference is 9.7e-16, so the two packages give the same numbers, apart from the last digits a computer stores. That does not prove either is right: <code>didgpu_cs()</code> adapts its inner estimators from <code>DRDID</code>, which <code>did</code> also uses, so a mistake there would appear in both. The <a href="../chapters/12a-verification.html">agreement page</a> explains what agreement does and does not show, and runs the same comparison for other options. Nor does it say anything about whether the method’s assumptions hold here.</p>
+</section><section id="what-could-make-this-wrong" class="level2" data-number="10.7"><h2 data-number="10.7" class="anchored" data-anchor-id="what-could-make-this-wrong">
+<span class="header-section-number">10.7</span> What could make this wrong</h2>
+<ul>
+<li>Counties may have been on different paths. Parallel trends cannot be tested after the increase. Before it, the one-year changes fall steadily, which is what a different path could look like, while the joint pre-test does not reject parallel trends. That is as far as these data go.</li>
+<li>Nothing else is adjusted for. Counties where the minimum wage rose may differ in other ways, such as population, that affect how teen employment moves. <code>mpdta</code> includes log population, <code>lpop</code>, and <code>didgpu_cs(..., covariates = "lpop")</code> would allow the path a county is expected to follow to depend on its population; the <a href="../chapters/04-callaway-santanna.html">Callaway-Sant’Anna chapter</a> shows how covariates enter.</li>
+<li>Counties are not independent. Minimum wages are set by states, and counties in one state share the same policy and often the same economic shocks. <code>countyreal</code> is a county FIPS code, whose first digits give the state: 490 of the 500 values appear in the county FIPS list of the <code>maps</code> package, and the other 10 are Virginia codes of 515 and above, which FIPS gives to Virginia’s independent cities and that list leaves out. By that code, the counties come from 29 states: 16 in the never-raised group, 1 in the 2004 group, 3 in the 2006 group, 9 in the 2007 group. The 2004 group is a single state, Illinois, and the estimates two and three years after an increase rest on that group alone. The standard errors on this page treat the 500 counties as independent, so with this few states they may be too small. The chapter on <a href="../chapters/11-bootstrap-and-clustering.html">standard errors and clustering</a> explains why.</li>
+</ul></section><section id="practice" class="level2" data-number="10.8"><h2 data-number="10.8" class="anchored" data-anchor-id="practice">
+<span class="header-section-number">10.8</span> Practice</h2>
+<p><strong>1.</strong> The estimates above compare each group with counties where the minimum wage never rose. <code>control_group = "notyet"</code> also uses counties where it rises later, in the years before it does. Does that change the overall estimate much?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_ny</span> <span class="op">&lt;-</span> <span class="fu">didgpu_cs</span><span class="op">(</span><span class="va">mpdta</span>, <span class="st">"lemp"</span>, <span class="st">"countyreal"</span>, <span class="st">"year"</span>, <span class="st">"D"</span>,</span>
+<span>                    control_group <span class="op">=</span> <span class="st">"notyet"</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">overall_ny</span> <span class="op">&lt;-</span> <span class="fu">didgpu_cs_aggregate</span><span class="op">(</span><span class="va">fit_ny</span>, <span class="st">"overall"</span><span class="op">)</span><span class="op">$</span><span class="va">aggregation</span></span>
+<span><span class="va">ref_ny</span> <span class="op">&lt;-</span> <span class="fu">did</span><span class="fu">::</span><span class="fu"><a href="https://bcallaway11.github.io/did/reference/aggte.html">aggte</a></span><span class="op">(</span><span class="fu">did</span><span class="fu">::</span><span class="fu"><a href="https://bcallaway11.github.io/did/reference/att_gt.html">att_gt</a></span><span class="op">(</span>yname <span class="op">=</span> <span class="st">"lemp"</span>, tname <span class="op">=</span> <span class="st">"year"</span>, idname <span class="op">=</span> <span class="st">"countyreal"</span>,</span>
+<span>                                 gname <span class="op">=</span> <span class="st">"first.treat"</span>, data <span class="op">=</span> <span class="va">mpdta</span>, est_method <span class="op">=</span> <span class="st">"dr"</span>,</span>
+<span>                                 control_group <span class="op">=</span> <span class="st">"notyettreated"</span>, bstrap <span class="op">=</span> <span class="cn">FALSE</span>, cband <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>                     type <span class="op">=</span> <span class="st">"simple"</span>, bstrap <span class="op">=</span> <span class="cn">FALSE</span>, cband <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">f4</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%.4f"</span>, <span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Never raised"</span>, <span class="st">"Not yet raised"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">f4</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">overall</span><span class="op">$</span><span class="va">estimate</span>, <span class="va">overall_ny</span><span class="op">$</span><span class="va">estimate</span><span class="op">)</span><span class="op">)</span>, <span class="fu">f4</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">overall</span><span class="op">$</span><span class="va">se</span>, <span class="va">overall_ny</span><span class="op">$</span><span class="va">se</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu">f4</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">ref_simple</span><span class="op">$</span><span class="va">overall.att</span>, <span class="va">ref_ny</span><span class="op">$</span><span class="va">overall.att</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Comparison counties"</span>, <span class="st">"Overall estimate"</span>, <span class="st">"Standard error"</span>, <span class="st">"did, same setting"</span><span class="op">)</span>,</span>
+<span>  align <span class="op">=</span> <span class="st">"lrrr"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 24%">
+<col style="width: 21%">
+<col style="width: 25%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Comparison counties</th>
+<th style="text-align: right;">Overall estimate</th>
+<th style="text-align: right;">Standard error</th>
+<th style="text-align: right;">did, same setting</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Never raised</td>
+<td style="text-align: right;">-0.0400</td>
+<td style="text-align: right;">0.0120</td>
+<td style="text-align: right;">-0.0400</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Not yet raised</td>
+<td style="text-align: right;">-0.0398</td>
+<td style="text-align: right;">0.0121</td>
+<td style="text-align: right;">-0.0398</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The overall estimate moves from -0.0400 to -0.0398, a change of 0.0002, against a standard error of 0.012, and <code>did</code> gives the same numbers. So the answer barely changes. Using more counties as comparisons adds information, but it also relies on counties where the minimum wage rises later having been on the same path before it did.</p>
+</div>
+</div>
+</div>
+<p><strong>2.</strong> A classmate reads the overall estimate of -0.040 as “employment fell by 4.0 percent”. How close is that, and what is the exact conversion?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A difference in logs of <span class="math inline">\(d\)</span> is a proportional change of <span class="math inline">\(e^{d} - 1\)</span>, where <span class="math inline">\(e \approx 2.718\)</span> is the base of natural logarithms (<code><a href="https://rdrr.io/r/base/Log.html">exp()</a></code> in R). Here that is <span class="math inline">\(e^{-0.040} - 1\)</span>, or -3.92%, against the classmate’s -4.00%. For small estimates like this one, reading logs as percent is close enough; for an estimate of -0.5 it would say a 50% fall, where the exact figure is 39%.</p>
+</div>
+</div>
+</div>
+</section><section id="references" class="level2" data-number="10.9"><h2 data-number="10.9" class="anchored" data-anchor-id="references">
+<span class="header-section-number">10.9</span> References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-callaway2021difference" class="csl-entry" role="listitem">
+Callaway, Brantly, and Pedro H. C. Sant’Anna. 2021. <span>“Difference-in-Differences with Multiple Time Periods.”</span> <em>Journal of Econometrics</em> 225 (2): 200–230. <a href="https://doi.org/10.1016/j.jeconom.2020.12.001">https://doi.org/10.1016/j.jeconom.2020.12.001</a>.
+</div>
+</div>
+
+
+</section></main><!-- /main --><script>
+// "Copy page as Markdown": copies this page's content for pasting into an
+// editor or an AI assistant. Uses the page's .llms.md file when the site has
+// one, and otherwise converts the rendered page.
+(function () {
+  function txt(n) { return (n.textContent || "").replace(/\s+/g, " ").trim(); }
+  function inline(n) {
+    var out = "";
+    n.childNodes.forEach(function (c) {
+      if (c.nodeType === 3) { out += c.textContent.replace(/\s+/g, " "); return; }
+      if (c.nodeType !== 1) return;
+      var t = c.tagName;
+      if (t === "CODE") out += "`" + c.textContent + "`";
+      else if (t === "A") { var h = c.getAttribute("href") || ""; var s = inline(c);
+        out += (h && !h.startsWith("#") && s) ? "[" + s + "](" + new URL(h, location.href).href + ")" : s; }
+      else if (t === "STRONG" || t === "B") out += "**" + inline(c) + "**";
+      else if (t === "EM" || t === "I") out += "*" + inline(c) + "*";
+      else if (c.classList.contains("math")) out += c.textContent;
+      else if (t !== "BUTTON" && t !== "SCRIPT") out += inline(c);
+    });
+    return out;
+  }
+  function block(n, out) {
+    n.childNodes.forEach(function (c) {
+      if (c.nodeType !== 1) return;
+      var t = c.tagName;
+      if (c.matches(".didgpu-copy-md, script, style, nav, .anchorjs-link, .code-copy-button")) return;
+      if (/^H[1-6]$/.test(t)) {
+        var h = c.cloneNode(true); h.querySelectorAll(".header-section-number, .anchorjs-link").forEach(function (x) { x.remove(); });
+        out.push("#".repeat(+t[1]) + " " + txt(h)); out.push("");
+      }
+      else if (t === "P") { out.push(inline(c).trim()); out.push(""); }
+      else if (t === "PRE") {
+        var lang = c.classList.contains("r") || c.querySelector(".r") ? "r" : "";
+        out.push("```" + lang); out.push(c.textContent.replace(/\n$/, "")); out.push("```"); out.push("");
+      }
+      else if (t === "UL" || t === "OL") {
+        var i = 0;
+        c.querySelectorAll(":scope > li").forEach(function (li) { i++; out.push((t === "OL" ? i + ". " : "- ") + inline(li).trim()); });
+        out.push("");
+      }
+      else if (t === "TABLE") {
+        var rows = Array.from(c.querySelectorAll("tr")).map(function (r) {
+          return "| " + Array.from(r.children).map(function (td) { return inline(td).trim().replace(/\|/g, "\\|"); }).join(" | ") + " |";
+        });
+        if (rows.length) { var k = c.querySelector("tr").children.length;
+          rows.splice(1, 0, "|" + " --- |".repeat(k)); out.push(rows.join("\n")); out.push(""); }
+      }
+      else if (t === "IMG") { out.push("![" + (c.getAttribute("alt") || "") + "](" + c.src + ")"); out.push(""); }
+      else block(c, out);
+    });
+  }
+  function pageMarkdown() {
+    var main = document.querySelector("main#quarto-document-content") || document.querySelector("main");
+    var out = ["Source: " + location.href, ""];
+    block(main, out);
+    return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  }
+  function copy(text, btn, status) {
+    var done = function () { status.textContent = "Copied"; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy page as Markdown"; status.textContent = ""; }, 2000); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+    else { fallback(text); done(); }
+  }
+  function fallback(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var host = document.querySelector("#quarto-margin-sidebar") || document.querySelector("main");
+    if (!host) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "didgpu-copy-md"; btn.textContent = "Copy page as Markdown";
+    var status = document.createElement("span"); status.className = "visually-hidden"; status.setAttribute("aria-live", "polite");
+    btn.addEventListener("click", function () {
+      var mdUrl = location.pathname.replace(/\/$/, "/index.html").replace(/\.html$/, ".llms.md");
+      fetch(mdUrl).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) { copy(t, btn, status); })
+        .catch(function () { copy(pageMarkdown(), btn, status); });
+    });
+    var wrap = document.createElement("div"); wrap.appendChild(btn); wrap.appendChild(status);
+    if (host.id === "quarto-margin-sidebar") host.insertBefore(wrap, host.firstChild); else host.appendChild(wrap);
+  });
+})();
+</script><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/didgpu\.joshuadammons\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+      <a href="../chapters/L4-event-study-plots.html" class="pagination-link" aria-label="How to read an event-study plot">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/03-dynamic-did.html" class="pagination-link" aria-label="Dynamic DiD: `didgpu()`">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/L5-minimum-wage-data.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

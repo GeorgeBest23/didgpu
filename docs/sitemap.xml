@@ -2,102 +2,122 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://didgpu.joshuadammons.com/index.html</loc>
-    <lastmod>2026-12-31T22:08:58.591Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.637Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/01-installation.html</loc>
-    <lastmod>2026-12-31T20:28:32.189Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.626Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/02-quickstart.html</loc>
-    <lastmod>2026-12-31T22:11:47.954Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.627Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/02a-key-terms.html</loc>
-    <lastmod>2026-12-31T22:08:29.441Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.627Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/02b-choosing-estimator.html</loc>
-    <lastmod>2026-12-31T22:11:47.977Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.627Z</lastmod>
+  </url>
+  <url>
+    <loc>https://didgpu.joshuadammons.com/chapters/L1-four-numbers.html</loc>
+    <lastmod>2027-01-02T04:40:39.629Z</lastmod>
+  </url>
+  <url>
+    <loc>https://didgpu.joshuadammons.com/chapters/L2-parallel-trends.html</loc>
+    <lastmod>2027-01-02T04:40:39.629Z</lastmod>
+  </url>
+  <url>
+    <loc>https://didgpu.joshuadammons.com/chapters/L3-staggered-timing.html</loc>
+    <lastmod>2027-01-02T04:40:39.629Z</lastmod>
+  </url>
+  <url>
+    <loc>https://didgpu.joshuadammons.com/chapters/L4-event-study-plots.html</loc>
+    <lastmod>2027-01-02T04:40:39.629Z</lastmod>
+  </url>
+  <url>
+    <loc>https://didgpu.joshuadammons.com/chapters/L5-minimum-wage-data.html</loc>
+    <lastmod>2027-01-02T04:40:39.629Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/03-dynamic-did.html</loc>
-    <lastmod>2026-12-31T22:11:47.970Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.627Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/04-callaway-santanna.html</loc>
-    <lastmod>2026-12-31T22:11:47.973Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.627Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/05-fect-ifect-mc.html</loc>
-    <lastmod>2026-12-31T22:09:18.040Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.627Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/06-static-did.html</loc>
-    <lastmod>2026-12-31T22:11:47.975Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.627Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/07-continuous-treatment.html</loc>
-    <lastmod>2026-12-31T22:09:56.655Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/08-gpu-and-performance.html</loc>
-    <lastmod>2026-12-31T22:10:01.818Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/09-sensitivity-honestdid.html</loc>
-    <lastmod>2026-12-31T20:28:09.686Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/10-reproducibility-checkpointing.html</loc>
-    <lastmod>2026-12-31T20:28:09.688Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/11-bootstrap-and-clustering.html</loc>
-    <lastmod>2026-12-31T19:52:11.743Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/12a-verification.html</loc>
-    <lastmod>2026-12-31T22:10:15.463Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/12-methodology.html</loc>
-    <lastmod>2026-12-31T19:52:34.205Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/13-faq.html</loc>
-    <lastmod>2026-12-31T22:09:56.661Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/chapters/14-changelog.html</loc>
-    <lastmod>2026-12-31T22:16:56.461Z</lastmod>
+    <lastmod>2027-01-02T04:40:39.628Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/reference/index.html</loc>
-    <lastmod>2026-12-31T22:18:29.089Z</lastmod>
+    <lastmod>2027-01-02T04:40:40.646Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/reference/estimate.html</loc>
-    <lastmod>2026-12-31T22:18:29.032Z</lastmod>
+    <lastmod>2027-01-02T04:40:40.594Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/reference/results.html</loc>
-    <lastmod>2026-12-31T22:18:29.053Z</lastmod>
+    <lastmod>2027-01-02T04:40:40.614Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/reference/diagnostics-and-sensitivity.html</loc>
-    <lastmod>2026-12-31T22:18:29.070Z</lastmod>
+    <lastmod>2027-01-02T04:40:40.630Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/reference/checkpoints.html</loc>
-    <lastmod>2026-12-31T22:18:29.077Z</lastmod>
+    <lastmod>2027-01-02T04:40:40.636Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/reference/data.html</loc>
-    <lastmod>2026-12-31T22:18:29.086Z</lastmod>
+    <lastmod>2027-01-02T04:40:40.644Z</lastmod>
   </url>
   <url>
     <loc>https://didgpu.joshuadammons.com/reference/backends.html</loc>
-    <lastmod>2026-12-31T22:18:29.088Z</lastmod>
+    <lastmod>2027-01-02T04:40:40.646Z</lastmod>
   </url>
 </urlset>

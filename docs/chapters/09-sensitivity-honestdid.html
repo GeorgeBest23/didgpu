@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>12&nbsp; Sensitivity analysis – didgpu</title>
+<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<title>17&nbsp; Sensitivity analysis – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -99,9 +100,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-e802c99a660e717d1bae857eb3fac32b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-313b9d286a22aec5b6737afb8a9c787a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a5610b0fc28c62f8214990280f4e3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-98e33a708c5a72aa0bc825bb3b5e74d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4735979ddca0a9ead1f593a5f403c40c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -127,12 +128,12 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script><link rel="stylesheet" href="../assets/fonts/fonts.css">
-<meta property="og:title" content="12&nbsp; Sensitivity analysis – didgpu">
-<meta property="og:description" content="">
+<meta property="og:title" content="17&nbsp; Sensitivity analysis – didgpu">
+<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
-<meta name="twitter:title" content="12&nbsp; Sensitivity analysis – didgpu">
-<meta name="twitter:description" content="">
+<meta name="twitter:title" content="17&nbsp; Sensitivity analysis – didgpu">
+<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -361,8 +362,8 @@ div.csl-indent {
 <span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../chapters/08-gpu-and-performance.html"> 
-<span class="menu-text">GPU</span></a>
+    <a class="nav-link" href="../chapters/L1-four-numbers.html"> 
+<span class="menu-text">Learn DiD</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../chapters/13-faq.html"> 
@@ -383,7 +384,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html">Advanced</a></li><li class="breadcrumb-item"><a href="../chapters/09-sensitivity-honestdid.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html">Advanced</a></li><li class="breadcrumb-item"><a href="../chapters/09-sensitivity-honestdid.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -435,7 +436,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimators</span></a>
+ <span class="menu-text">Learn DiD</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -443,32 +444,32 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
+  <a href="../chapters/L1-four-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">DiD with four numbers</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
+  <a href="../chapters/L2-parallel-trends.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">When trends differ</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
+  <a href="../chapters/L3-staggered-timing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Staggered timing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  <a href="../chapters/L4-event-study-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reading event-study plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
+  <a href="../chapters/L5-minimum-wage-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">A real example</span></span></a>
   </div>
 </li>
       </ul>
@@ -476,7 +477,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Advanced</span></a>
+ <span class="menu-text">Estimators</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -484,26 +485,32 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
+  <a href="../chapters/03-dynamic-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Dynamic DiD: <code>didgpu()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
+  <a href="../chapters/04-callaway-santanna.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Callaway-Sant’Anna: <code>didgpu_cs()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
+  <a href="../chapters/05-fect-ifect-mc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Counterfactual estimators: <code>didgpu_fect()</code></span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
+  <a href="../chapters/06-static-did.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Instantaneous effects: <code>didgpu_did_static()</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-continuous-treatment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuous treatments</span></span></a>
   </div>
 </li>
       </ul>
@@ -511,7 +518,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">Advanced</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -519,26 +526,26 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  <a href="../chapters/08-gpu-and-performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  <a href="../chapters/09-sensitivity-honestdid.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  <a href="../chapters/10-reproducibility-checkpointing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  <a href="../chapters/11-bootstrap-and-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Standard errors, bootstraps and clustering</span></span></a>
   </div>
 </li>
       </ul>
@@ -546,7 +553,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Function reference</span></a>
+ <span class="menu-text">Reference</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -554,44 +561,79 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/12a-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Agreement with the reference packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Methodology notes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">FAQ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Function reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Function reference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/estimate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Estimators</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Results and plots</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/diagnostics-and-sensitivity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Tests, sensitivity and comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/checkpoints.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Checkpoints</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Data and planning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reference/backends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Backends and GPU</span></span></a>
   </div>
 </li>
       </ul>
@@ -604,16 +646,16 @@ div.csl-indent {
         <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#bounds-on-violations-of-parallel-trends" id="toc-bounds-on-violations-of-parallel-trends" class="nav-link active" data-scroll-target="#bounds-on-violations-of-parallel-trends"><span class="header-section-number">12.1</span> Bounds on violations of parallel trends</a></li>
-  <li><a href="#an-equivalence-test-on-the-placebos" id="toc-an-equivalence-test-on-the-placebos" class="nav-link" data-scroll-target="#an-equivalence-test-on-the-placebos"><span class="header-section-number">12.2</span> An equivalence test on the placebos</a></li>
-  <li><a href="#correcting-with-a-proxy" id="toc-correcting-with-a-proxy" class="nav-link" data-scroll-target="#correcting-with-a-proxy"><span class="header-section-number">12.3</span> Correcting with a proxy</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">12.4</span> References</a></li>
+<li><a href="#bounds-on-violations-of-parallel-trends" id="toc-bounds-on-violations-of-parallel-trends" class="nav-link active" data-scroll-target="#bounds-on-violations-of-parallel-trends"><span class="header-section-number">17.1</span> Bounds on violations of parallel trends</a></li>
+  <li><a href="#an-equivalence-test-on-the-placebos" id="toc-an-equivalence-test-on-the-placebos" class="nav-link" data-scroll-target="#an-equivalence-test-on-the-placebos"><span class="header-section-number">17.2</span> An equivalence test on the placebos</a></li>
+  <li><a href="#correcting-with-a-proxy" id="toc-correcting-with-a-proxy" class="nav-link" data-scroll-target="#correcting-with-a-proxy"><span class="header-section-number">17.3</span> Correcting with a proxy</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">17.4</span> References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/09-sensitivity-honestdid.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html">Advanced</a></li><li class="breadcrumb-item"><a href="../chapters/09-sensitivity-honestdid.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-gpu-and-performance.html">Advanced</a></li><li class="breadcrumb-item"><a href="../chapters/09-sensitivity-honestdid.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span></a></li></ol></nav><div class="quarto-title">
 <h1 class="title">
-<span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span>
+<span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Sensitivity analysis</span>
 </h1>
 </div>
 
@@ -628,7 +670,7 @@ div.csl-indent {
   
 
 
-</header><p>Placebo estimates near zero do not prove parallel trends, and a significant placebo does not by itself tell you how much it matters. didgpu has two tools for asking how far the conclusions depend on the assumption: <code>didgpu_honest_did()</code>, which implements <span class="citation" data-cites="rambachan2023more">Rambachan and Roth (<a href="02-quickstart.html#ref-rambachan2023more" role="doc-biblioref">2023</a>)</span>, and <code>didgpu_equivalence()</code>, an equivalence test on the placebos. A third function, <code>didgpu_freyaldenhoven()</code>, estimates an event study that corrects for confounding trends using a proxy variable, as in <span class="citation" data-cites="freyaldenhoven2019pretrends">Freyaldenhoven et al. (<a href="02-quickstart.html#ref-freyaldenhoven2019pretrends" role="doc-biblioref">2019</a>)</span>.</p>
+</header><p>Placebo estimates near zero do not prove parallel trends, and a significant placebo does not by itself tell you how much it matters. didgpu has two tools for asking how far the conclusions depend on the assumption: <code>didgpu_honest_did()</code>, which implements <span class="citation" data-cites="rambachan2023more">Rambachan and Roth (<a href="#ref-rambachan2023more" role="doc-biblioref">2023</a>)</span>, and <code>didgpu_equivalence()</code>, an equivalence test on the placebos. A third function, <code>didgpu_freyaldenhoven()</code>, estimates an event study that corrects for confounding trends using a proxy variable, as in <span class="citation" data-cites="freyaldenhoven2019pretrends">Freyaldenhoven et al. (<a href="#ref-freyaldenhoven2019pretrends" role="doc-biblioref">2019</a>)</span>.</p>
 <p>The examples use the fit from <a href="../chapters/03-dynamic-did.html">Dynamic DiD</a>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">panel</span> <span class="op">&lt;-</span> <span class="fu">didgpu_simulate_panel</span><span class="op">(</span></span>
@@ -639,9 +681,9 @@ div.csl-indent {
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">didgpu</span><span class="op">(</span><span class="va">panel</span>, <span class="st">"Y"</span>, <span class="st">"unit"</span>, <span class="st">"period"</span>, <span class="st">"D"</span>,</span>
 <span>              effects <span class="op">=</span> <span class="fl">5</span>, placebo <span class="op">=</span> <span class="fl">3</span>, graph_off <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="bounds-on-violations-of-parallel-trends" class="level2" data-number="12.1"><h2 data-number="12.1" class="anchored" data-anchor-id="bounds-on-violations-of-parallel-trends">
-<span class="header-section-number">12.1</span> Bounds on violations of parallel trends</h2>
-<p><span class="citation" data-cites="rambachan2023more">Rambachan and Roth (<a href="02-quickstart.html#ref-rambachan2023more" role="doc-biblioref">2023</a>)</span> replace the assumption that trends are exactly parallel after treatment with a bound on how far they can diverge, and compute confidence intervals that are valid under that bound. With relative magnitudes (<code>method = "RM"</code>, the default), the post-treatment violation can be at most <code>Mbar</code> times the largest violation seen between consecutive pre-treatment periods. <code>Mbar = 0</code> is exact parallel trends.</p>
+<section id="bounds-on-violations-of-parallel-trends" class="level2" data-number="17.1"><h2 data-number="17.1" class="anchored" data-anchor-id="bounds-on-violations-of-parallel-trends">
+<span class="header-section-number">17.1</span> Bounds on violations of parallel trends</h2>
+<p><span class="citation" data-cites="rambachan2023more">Rambachan and Roth (<a href="#ref-rambachan2023more" role="doc-biblioref">2023</a>)</span> replace the assumption that trends are exactly parallel after treatment with a bound on how far they can diverge, and compute confidence intervals that are valid under that bound. With relative magnitudes (<code>method = "RM"</code>, the default), the post-treatment violation can be at most <code>Mbar</code> times the largest violation seen between consecutive pre-treatment periods. <code>Mbar = 0</code> is exact parallel trends.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">hd</span> <span class="op">&lt;-</span> <span class="fu">didgpu_honest_did</span><span class="op">(</span><span class="va">fit</span>, event_post <span class="op">=</span> <span class="fl">1</span>, Mbar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.5</span>, <span class="fl">1</span>, <span class="fl">1.5</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">hd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -667,8 +709,8 @@ Breakdown (smallest Mbar at which CI includes 0): 1.500</code></pre>
 </div>
 <p><code>method = "M"</code> uses the smoothness restriction instead, which bounds how much the slope of the trend can change from one period to the next, in units of the outcome. Other options of the HonestDiD package, such as <code>monotonicityDirection</code>, can be passed through <code>...</code>.</p>
 <p><code>didgpu_honest_did()</code> takes a <code>didgpu()</code> fit with at least one placebo or a <code>didgpu_cs()</code> fit with <code>base_period = "universal"</code>, as the HonestDiD authors recommend for <code>did</code>. It needs the <code>HonestDiD</code> package.</p>
-</section><section id="an-equivalence-test-on-the-placebos" class="level2" data-number="12.2"><h2 data-number="12.2" class="anchored" data-anchor-id="an-equivalence-test-on-the-placebos">
-<span class="header-section-number">12.2</span> An equivalence test on the placebos</h2>
+</section><section id="an-equivalence-test-on-the-placebos" class="level2" data-number="17.2"><h2 data-number="17.2" class="anchored" data-anchor-id="an-equivalence-test-on-the-placebos">
+<span class="header-section-number">17.2</span> An equivalence test on the placebos</h2>
 <p>A placebo test asks whether the pre-treatment effects are zero, so a noisy estimate passes and a precise one near zero can fail. An equivalence test reverses the question: it asks whether each placebo is within a margin <code>delta</code> of zero, which you choose as the largest pre-trend you would consider negligible. <code>didgpu_equivalence()</code> runs two one-sided tests at each horizon.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eq</span> <span class="op">&lt;-</span> <span class="fu">didgpu_equivalence</span><span class="op">(</span><span class="va">fit</span>, delta <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
@@ -695,16 +737,68 @@ i.e. it is positive evidence the pre-trend lies within +/- delta.</code></pre>
 </div>
 </div>
 <p>All placebos are within <code>delta</code> jointly only if each one passes. <code>breakdown_delta</code> is the smallest margin for which they all would.</p>
-</section><section id="correcting-with-a-proxy" class="level2" data-number="12.3"><h2 data-number="12.3" class="anchored" data-anchor-id="correcting-with-a-proxy">
-<span class="header-section-number">12.3</span> Correcting with a proxy</h2>
-<p>When a confounder drives both the policy and the outcome, its trend can be absorbed if you observe a proxy for it that the policy does not affect. <code>didgpu_freyaldenhoven()</code> estimates the event study of <span class="citation" data-cites="freyaldenhoven2019pretrends">Freyaldenhoven et al. (<a href="02-quickstart.html#ref-freyaldenhoven2019pretrends" role="doc-biblioref">2019</a>)</span>: with <code>estimator = "FHS"</code>, it instruments the proxy with a lead of the policy. It takes the panel, not a fitted model, and reimplements <code>eventstudyr::EventStudy()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fhs</span> <span class="op">&lt;-</span> <span class="fu">didgpu_freyaldenhoven</span><span class="op">(</span><span class="va">df</span>, outcome <span class="op">=</span> <span class="st">"y"</span>, policy <span class="op">=</span> <span class="st">"z"</span>, id <span class="op">=</span> <span class="st">"id"</span>,</span>
-<span>                             time <span class="op">=</span> <span class="st">"t"</span>, estimator <span class="op">=</span> <span class="st">"FHS"</span>, proxy <span class="op">=</span> <span class="st">"x_r"</span>,</span>
-<span>                             pre <span class="op">=</span> <span class="fl">0</span>, post <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="va">fhs</span><span class="op">$</span><span class="va">coefficients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>estimator = "OLS"</code> gives the event study without the correction.</p>
-</section><section id="references" class="level2" data-number="12.4"><h2 data-number="12.4" class="anchored" data-anchor-id="references">
-<span class="header-section-number">12.4</span> References</h2>
+</section><section id="correcting-with-a-proxy" class="level2" data-number="17.3"><h2 data-number="17.3" class="anchored" data-anchor-id="correcting-with-a-proxy">
+<span class="header-section-number">17.3</span> Correcting with a proxy</h2>
+<p>When a confounder drives both the policy and the outcome, its trend can be absorbed if you observe a proxy for it that the policy does not affect. <code>didgpu_freyaldenhoven()</code> estimates the event study of <span class="citation" data-cites="freyaldenhoven2019pretrends">Freyaldenhoven et al. (<a href="#ref-freyaldenhoven2019pretrends" role="doc-biblioref">2019</a>)</span>: with <code>estimator = "FHS"</code>, it instruments the proxy with a lead of the policy. It takes the panel, not a fitted model, and reimplements <code><a href="https://rdrr.io/pkg/eventstudyr/man/EventStudy.html">eventstudyr::EventStudy()</a></code>.</p>
+<p>The example uses the simulated panel that comes with the <code>eventstudyr</code> package (<code>install.packages("eventstudyr")</code>), in which <code>z</code> is the policy, <code>y_base</code> the outcome, <code>x_r</code> the proxy, <code>id</code> the unit and <code>t</code> the period. Three arguments need explaining:</p>
+<ul>
+<li>
+<code>proxy</code> is a variable that the confounder moves but the policy does not.</li>
+<li>
+<code>pre</code> is the number of periods before the policy changes in which the outcome may already respond to it (anticipation). <code>pre = 0</code> assumes none.</li>
+<li>
+<code>post</code> is the number of periods after the change that get their own coefficient.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">es_data</span> <span class="op">&lt;-</span> <span class="fu">eventstudyr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/eventstudyr/man/example_data.html">example_data</a></span></span>
+<span><span class="va">fhs</span> <span class="op">&lt;-</span> <span class="fu">didgpu_freyaldenhoven</span><span class="op">(</span><span class="va">es_data</span>, outcome <span class="op">=</span> <span class="st">"y_base"</span>, policy <span class="op">=</span> <span class="st">"z"</span>,</span>
+<span>                             id <span class="op">=</span> <span class="st">"id"</span>, time <span class="op">=</span> <span class="st">"t"</span>, estimator <span class="op">=</span> <span class="st">"FHS"</span>,</span>
+<span>                             proxy <span class="op">=</span> <span class="st">"x_r"</span>, pre <span class="op">=</span> <span class="fl">0</span>, post <span class="op">=</span> <span class="fl">3</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">fhs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Freyaldenhoven-Hansen-Shapiro (2019) event study [FHS]
+  1650 obs, 50 units; normalized term: z_fd_lead1; proxy = x_r, proxyIV = z_fd_lead2
+
+           Estimate     SE   LB.CI  UB.CI
+z_lead3    -0.20325 0.4863 -1.1563 0.7498
+z_fd_lead3 -0.08621 0.3239 -0.7210 0.5486
+z_fd        0.08202 0.1566 -0.2249 0.3890
+z_fd_lag1   0.16125 0.2227 -0.2752 0.5977
+z_fd_lag2   0.10109 0.2889 -0.4652 0.6674
+z_fd_lag3  -0.16066 0.4207 -0.9851 0.6638
+z_lag4     -0.11312 0.4731 -1.0404 0.8141
+x_r         0.35103 0.6775 -0.9769 1.6789
+
+  FHS: proxy instrumented to purge a pre-trend confound.</code></pre>
+</div>
+</div>
+<p>Each row is one coefficient of the event study. <code>z_fd</code> is the period in which the policy changes, <code>z_fd_lag1</code> to <code>z_fd_lag3</code> the three periods after it, and <code>z_fd_lead3</code> a period before it. <code>z_fd_lead1</code>, the period just before the change, is the reference period, fixed at zero, so it has no row. <code>z_fd_lead2</code>, the lead two periods before the change, is the instrument for the proxy; <code>didgpu_freyaldenhoven()</code> picks the lead with the strongest first stage unless you set <code>proxyIV</code>, and the instrument gets no coefficient of its own. <code>z_lead3</code> and <code>z_lag4</code> pool the periods further out, and <code>x_r</code> is the coefficient on the proxy.</p>
+<p><code>estimator = "OLS"</code> gives the event study without the correction:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ols</span> <span class="op">&lt;-</span> <span class="fu">didgpu_freyaldenhoven</span><span class="op">(</span><span class="va">es_data</span>, outcome <span class="op">=</span> <span class="st">"y_base"</span>, policy <span class="op">=</span> <span class="st">"z"</span>,</span>
+<span>                             id <span class="op">=</span> <span class="st">"id"</span>, time <span class="op">=</span> <span class="st">"t"</span>, estimator <span class="op">=</span> <span class="st">"OLS"</span>,</span>
+<span>                             pre <span class="op">=</span> <span class="fl">0</span>, post <span class="op">=</span> <span class="fl">3</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">ols</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Freyaldenhoven-Hansen-Shapiro (2019) event study [OLS]
+  1650 obs, 50 units; normalized term: z_fd_lead1
+
+           Estimate     SE    LB.CI  UB.CI
+z_lead3     0.09987 0.1432 -0.18085 0.3806
+z_fd_lead3  0.10371 0.1618 -0.21338 0.4208
+z_fd_lead2  0.08810 0.1748 -0.25448 0.4307
+z_fd        0.06676 0.1332 -0.19430 0.3278
+z_fd_lag1   0.29070 0.1767 -0.05558 0.6370
+z_fd_lag2   0.26808 0.1538 -0.03344 0.5696
+z_fd_lag3   0.08162 0.1830 -0.27698 0.4402
+z_lag4      0.17584 0.1270 -0.07308 0.4248
+
+  OLS = plain TWFE event study (no confound correction).</code></pre>
+</div>
+</div>
+<p>Without the proxy there is nothing to instrument, so the OLS table has a coefficient for <code>z_fd_lead2</code> and none for <code>x_r</code>; the other rows are the same periods as above.</p>
+</section><section id="references" class="level2" data-number="17.4"><h2 data-number="17.4" class="anchored" data-anchor-id="references">
+<span class="header-section-number">17.4</span> References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-freyaldenhoven2019pretrends" class="csl-entry" role="listitem">
 Freyaldenhoven, Simon, Christian Hansen, and Jesse M. Shapiro. 2019. <span>“Pre-Event Trends in the Panel Event-Study Design.”</span> <em>American Economic Review</em> 109 (9): 3307–38. <a href="https://doi.org/10.1257/aer.20180609">https://doi.org/10.1257/aer.20180609</a>.
@@ -1213,17 +1307,28 @@ Rambachan, Ashesh, and Jonathan Roth. 2023. <span>“A More Credible Approach to
   });
   </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
       <a href="../chapters/08-gpu-and-performance.html" class="pagination-link" aria-label="GPU and performance">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">GPU and performance</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">GPU and performance</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/10-reproducibility-checkpointing.html" class="pagination-link" aria-label="Reproducibility and checkpointing">
-        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducibility and checkpointing</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>By Joshua Ammons and George Agbesi</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/09-sensitivity-honestdid.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
-
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/JoshuaAmmons/didgpu/edit/main/chapters/09-sensitivity-honestdid.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JoshuaAmmons/didgpu/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>
