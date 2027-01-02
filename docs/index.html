@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="author" content="Joshua Ammons">
 <meta name="author" content="George Agbesi">
-<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<meta name="description" content="Run difference-in-differences on big panels, right on your laptop: a fraction of the memory DIDmultiplegtDYN needs, faster bootstraps for the dynamic estimator, and six published estimators in one package. No GPU needed.">
 <title>didgpu</title>
 <style>
 /* Default styles provided by pandoc.
@@ -139,13 +139,13 @@ window.Quarto = {
 };
 </script><link rel="stylesheet" href="assets/fonts/fonts.css">
 <meta property="og:title" content="didgpu">
-<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<meta property="og:description" content="Run difference-in-differences on big panels, right on your laptop: a fraction of the memory DIDmultiplegtDYN needs, faster bootstraps for the dynamic estimator, and six published estimators in one package. No GPU needed.">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="didgpu">
-<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<meta name="twitter:description" content="Run difference-in-differences on big panels, right on your laptop: a fraction of the memory DIDmultiplegtDYN needs, faster bootstraps for the dynamic estimator, and six published estimators in one package. No GPU needed.">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image-height" content="630">
@@ -665,7 +665,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().
+    Run difference-in-differences on big panels, right on your laptop: a fraction of the memory DIDmultiplegtDYN needs, faster bootstraps for the dynamic estimator, and six published estimators in one package. No GPU needed.
   </div>
 </div>
 
@@ -695,9 +695,10 @@ window.Quarto = {
 </header><div class="didgpu-hero">
 <section id="didgpu" class="level1 unnumbered unlisted"><h1 class="unnumbered unlisted">didgpu</h1>
 <p class="lead">
-Difference-in-differences in R for large panels and long runs. In the benchmarks, R reserved no more than a tenth as much memory for <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu.html">didgpu()</a></code> as for the original package, and the bootstrap finished in a fraction of the time. A long run can resume after a crash.
+Run difference-in-differences on big panels, right on your laptop.
 </p>
-<p>Six published estimators behind one interface, each checked against the R package of its authors. An NVIDIA GPU is optional: it speeds up one job, the bootstrap of <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu_cs.html">didgpu_cs()</a></code>.</p>
+<p>Big panels can eat up your computer’s memory, and bootstrapping them can be slow. <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu.html">didgpu()</a></code> was built to fix both. With 100,000 units, it took about 1.3 GB of memory, while <code>DIDmultiplegtDYN</code>, the package it’s based on, took about 22 GB. With 1,000 units, 100 bootstrap draws finished in <a href="#speed-and-memory">28 seconds instead of 9 minutes</a>.</p>
+<p>You also get six published estimators in one package, so you can try another method without learning a new tool. <a href="./chapters/12a-verification.html">Five are checked</a> against their authors’ own R packages. You don’t need a GPU.</p>
 <div class="didgpu-actions">
 <p><a href="./chapters/02-quickstart.html" class="btn btn-primary">Get started</a> <a href="./chapters/L1-four-numbers.html" class="btn btn-outline-primary">New to difference-in-differences? Start here</a> <a href="./chapters/02b-choosing-estimator.html" class="btn btn-outline-primary">Choose an estimator</a> <a href="https://github.com/JoshuaAmmons/didgpu" class="didgpu-gh">Source on GitHub</a></p>
 </div>
@@ -707,10 +708,10 @@ By Joshua Ammons and George Agbesi
 </section><p><img src="assets/logo.png" alt="didgpu logo: a small event-study plot inside a hexagon"></p>
 </div>
 <section id="what-it-does" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="what-it-does">What it does</h2>
-<p>Difference-in-differences estimates the effect of a policy or event by comparing how outcomes changed for the units it affected with how they changed, over the same periods, for units it did not affect. When units are treated at different times, or the effect changes over time, the usual two-way fixed effects regression can give a misleading answer. didgpu implements six estimators designed for those cases, behind one interface, and checks each one against the R package written by the estimator’s authors. If the terms are new to you, start with <a href="./chapters/02a-key-terms.html">Key terms</a>.</p>
+<p>Difference-in-differences estimates the effect of a policy or event by comparing how outcomes changed for the units it affected with how they changed, over the same periods, for units it did not affect. When units are treated at different times, or the effect changes over time, the usual two-way fixed effects regression can give a misleading answer. didgpu implements six estimators designed for those cases, behind one interface. Five of them are checked against the R packages written by their authors. If the terms are new to you, start with <a href="./chapters/02a-key-terms.html">Key terms</a>.</p>
 </section><section id="install" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="install">Install</h2>
 <div class="cell" data-layout-align="center">
-<p>didgpu is not on CRAN yet: when this page was built, on 1 January 2027, <code>install.packages("didgpu")</code> found no such package. Install it from r-universe, which builds the latest version on GitHub:</p>
+<p>didgpu is not on CRAN yet: when this page was built, on 2 January 2027, <code>install.packages("didgpu")</code> found no such package. Install it from r-universe, which builds the latest version on GitHub:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"didgpu"</span>, repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"https://joshuaammons.r-universe.dev"</span>,</span>
 <span>                                     <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -769,7 +770,7 @@ By Joshua Ammons and George Agbesi
 <p>On 1,000 units, the R process reserved 0.6 GB of memory running <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu.html">didgpu()</a></code> and 6.6 GB running <code>DIDmultiplegtDYN</code>; on 100,000 units, 1.3 GB and 22 GB.</p>
 <p><a href="./chapters/08-gpu-and-performance.html">See the benchmarks</a></p>
 </section><section id="long-runs-that-survive-a-crash" class="level3 unnumbered didgpu-card"><h3 class="unnumbered anchored" data-anchor-id="long-runs-that-survive-a-crash">Long runs that survive a crash</h3>
-<p>Bootstraps can save each draw to disk. If a run stops, the same call continues from the last saved draw, with the same result.</p>
+<p>Set <code>checkpoint_dir</code>, and <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu.html">didgpu()</a></code> and <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu_fect.html">didgpu_fect()</a></code> can save their bootstrap draws to disk. If a run stops, the same call continues from the last saved draw, with the same result.</p>
 <p><a href="./chapters/10-reproducibility-checkpointing.html">See checkpointing</a></p>
 </section>
 </div>
@@ -826,7 +827,7 @@ By Joshua Ammons and George Agbesi
 </div>
 </section><section id="agreement-and-benchmarks" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="agreement-and-benchmarks">Agreement and benchmarks</h2>
 <section id="agreement" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="agreement">Agreement</h3>
-<p><a href="./chapters/12a-verification.html">Agreement with the reference packages</a> runs didgpu and each reference package on the same simulated panels with matching options and reports the largest difference. This build of the book ran on 1 January 2027, on macOS Tahoe 26.6.2 (Apple M1 Pro) with R version 4.6.1 (2026-06-24), didgpu 0.2.3, <code>DIDmultiplegtDYN</code> 2.4.2, <code>did</code> 2.5.1, <code>fect</code> 2.4.5, <code>contdid</code> 0.1.3 and <code>DIDmultiplegt</code> 2.1.0, with analytic standard errors throughout. Every difference was below <span class="math inline">\(10^{-14}\)</span>; that page stops the build if one is not. The comparisons cover the examples in this book and a few common options; the package’s tests cover more. Known differences are documented on the help pages: for instance, <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu_twfe.html">didgpu_twfe()</a></code> handles leads and lags outside the data differently from <code>fixest</code>.</p>
+<p><a href="./chapters/12a-verification.html">Agreement with the reference packages</a> runs didgpu and each reference package on the same simulated panels with matching options and reports the largest difference. This build of the book ran on 2 January 2027, on macOS Tahoe 26.6.2 (Apple M1 Pro) with R version 4.6.1 (2026-06-24), didgpu 0.2.3, <code>DIDmultiplegtDYN</code> 2.4.2, <code>did</code> 2.5.1, <code>fect</code> 2.4.5, <code>contdid</code> 0.1.3 and <code>DIDmultiplegt</code> 2.1.0, with analytic standard errors throughout. Every difference was below <span class="math inline">\(10^{-14}\)</span>; that page stops the build if one is not. The comparisons cover the examples in this book and a few common options; the package’s tests cover more. Known differences are documented on the help pages: for instance, <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu_twfe.html">didgpu_twfe()</a></code> handles leads and lags outside the data differently from <code>fixest</code>.</p>
 </section><section id="speed-and-memory" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="speed-and-memory">Speed and memory</h3>
 <p>Measured on 20 December 2026, before version 0.2.2, on a laptop with a Core Ultra 9 275HX and an RTX PRO 5000 Blackwell GPU, R 4.6.0, on simulated staggered panels with 12 periods. Times are medians; memory is the peak the R process reserved (its committed memory, as Windows reports it), which can be more than it actually touched.</p>
 <p>Each didgpu column is one value of the <code>backend</code> argument. Without a CUDA build, <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu.html">didgpu()</a></code> uses <code>"cpu"</code> and <code><a href="https://rdrr.io/pkg/didgpu/man/didgpu_cs.html">didgpu_cs()</a></code> runs as <code>"r"</code>.</p>

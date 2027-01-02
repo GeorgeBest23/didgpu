@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<meta name="description" content="Run difference-in-differences on big panels, right on your laptop: a fraction of the memory DIDmultiplegtDYN needs, faster bootstraps for the dynamic estimator, and six published estimators in one package. No GPU needed.">
 <title>9&nbsp; How to read an event-study plot – didgpu</title>
 <style>
 /* Default styles provided by pandoc.
@@ -113,11 +113,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script><link rel="stylesheet" href="../assets/fonts/fonts.css">
 <meta property="og:title" content="9&nbsp; How to read an event-study plot – didgpu">
-<meta property="og:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<meta property="og:description" content="Run difference-in-differences on big panels, right on your laptop: a fraction of the memory DIDmultiplegtDYN needs, faster bootstraps for the dynamic estimator, and six published estimators in one package. No GPU needed.">
 <meta property="og:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta property="og:site_name" content="didgpu">
 <meta name="twitter:title" content="9&nbsp; How to read an event-study plot – didgpu">
-<meta name="twitter:description" content="Difference-in-differences in R for large panels and long runs: a fraction of the memory the original package reserves, faster bootstraps for the dynamic estimator, and runs that resume after a crash. A GPU optionally speeds up the bootstrap of didgpu_cs().">
+<meta name="twitter:description" content="Run difference-in-differences on big panels, right on your laptop: a fraction of the memory DIDmultiplegtDYN needs, faster bootstraps for the dynamic estimator, and six published estimators in one package. No GPU needed.">
 <meta name="twitter:image" content="https://didgpu.joshuadammons.com/chapters/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -703,7 +703,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>       y <span class="op">=</span> <span class="st">"Estimate"</span>, colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme</span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="fig-event-studies" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two event-study plots, one above the other, with periods relative to the last period before treatment from -3 to 5 and 95% confidence intervals. Top, parallel trends holds: placebos 0.01, -0.04, 0.01; effects 0.53, 0.99, 1.24, 1.00, 0.83. Bottom, treated units trend upward: placebos -0.09, -0.26, -0.39; effects 0.63, 1.22, 1.62, 1.54, 1.56. True effects, marked with crosses: 0.5, 1, 1.2, 1, 0.8." data-fig-align="center">
+<div id="fig-event-studies" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Two event-study plots, one above the other, with periods relative to the last period before treatment from -3 to 5 and 95% confidence intervals. Top, parallel trends holds: placebos 0.01, -0.04, 0.01; effects 0.53, 0.99, 1.24, 1.00, 0.83. Bottom, treated units trend upward: placebos -0.09, -0.26, -0.39; effects 0.63, 1.22, 1.62, 1.54, 1.56. True effects, marked with crosses: 0.5, 1, 1.2, 1, 0.8.">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-event-studies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="L4-event-study-plots_files/figure-html/fig-event-studies-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;9.1: Top: the placebos sit near zero, the largest 0.04 in absolute value, and the effects are close to the true effects (orange crosses). Bottom: the placebos move further from zero the further back they go, all three of their intervals exclude zero, and every effect is overstated, by more the longer treatment has lasted."><img src="L4-event-study-plots_files/figure-html/fig-event-studies-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Two event-study plots, one above the other, with periods relative to the last period before treatment from -3 to 5 and 95% confidence intervals. Top, parallel trends holds: placebos 0.01, -0.04, 0.01; effects 0.53, 0.99, 1.24, 1.00, 0.83. Bottom, treated units trend upward: placebos -0.09, -0.26, -0.39; effects 0.63, 1.22, 1.62, 1.54, 1.56. True effects, marked with crosses: 0.5, 1, 1.2, 1, 0.8."></a>
 </div>
